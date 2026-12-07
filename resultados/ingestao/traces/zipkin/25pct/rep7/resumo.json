@@ -1,0 +1,72 @@
+{
+  "execucao": {
+    "experimento": "ingestao",
+    "par": "traces",
+    "ferramenta": "zipkin",
+    "condicao": "25pct",
+    "repeticao": 7,
+    "aquecimento_s": 120,
+    "medir_disco": false,
+    "demo": false
+  },
+  "versoes": {
+    "ES_VERSION": "9.5.5",
+    "LOKI_VERSION": "3.7.8",
+    "PROM_VERSION": "v3.13.3",
+    "VM_VERSION": "v1.154.0",
+    "JAEGER_VERSION": "2.21.0",
+    "ZIPKIN_VERSION": "3.6.1",
+    "OTELCOL_VERSION": "0.159.0",
+    "AVALANCHE_VERSION": "v0.7.0",
+    "TELEMETRYGEN_VERSION": "v0.159.0",
+    "DEMO_VERSION": "3.1.0",
+    "FLOG_IMAGE": "mingrammer/flog@sha256:44180f8610fab7d4c29ff233a79e19cf28bd425c1737aa59c72c1f66613fdf41",
+    "LOCUST_VERSION": "2.46.7",
+    "CADVISOR_VERSION": "v0.55.1",
+    "DEMO_TAG": "3.1.0"
+  },
+  "inicio_carga": 1793630681.89276,
+  "fim_carga": 1793631402.8505561,
+  "enviados": 2972200,
+  "falhas_collector": 0,
+  "armazenados": 2972200,
+  "perda_pct": 0.0,
+  "recursos_backend": {
+    "elasticsearch-elasticsearch-1": {
+      "amostras": 621,
+      "duracao_s": 620.0,
+      "cpu_pct": 26.9,
+      "memoria_mediana_mib": 4850.3,
+      "memoria_max_mib": 4889.8
+    },
+    "zipkin-zipkin-1": {
+      "amostras": 621,
+      "duracao_s": 620.0,
+      "cpu_pct": 13.0,
+      "memoria_mediana_mib": 2150.9,
+      "memoria_max_mib": 2189.2
+    }
+  },
+  "recursos_collector": {
+    "collector-otelcol-1": {
+      "amostras": 621,
+      "duracao_s": 620.0,
+      "cpu_pct": 12.7,
+      "memoria_mediana_mib": 255.2,
+      "memoria_max_mib": 261.3
+    }
+  },
+  "carga": {
+    "alvo": 4125,
+    "aceita": 4128,
+    "entregue": 4127,
+    "entregue_ultimo_minuto": 4125,
+    "itens_entregues": 2949600,
+    "cpu_instancia3_pct": 5,
+    "falhas": 0,
+    "recusados": 0,
+    "fila_max": 1,
+    "capacidade_fila": 1000,
+    "sustentada": true
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "execucao": {
+    "experimento": "ingestao",
+    "par": "metricas",
+    "ferramenta": "prometheus",
+    "condicao": "75pct",
+    "repeticao": 2,
+    "aquecimento_s": 120,
+    "medir_disco": false,
+    "demo": false
+  },
+  "versoes": {
+    "ES_VERSION": "9.5.5",
+    "LOKI_VERSION": "3.7.8",
+    "PROM_VERSION": "v3.13.3",
+    "VM_VERSION": "v1.154.0",
+    "JAEGER_VERSION": "2.21.0",
+    "ZIPKIN_VERSION": "3.6.1",
+    "OTELCOL_VERSION": "0.159.0",
+    "AVALANCHE_VERSION": "v0.7.0",
+    "TELEMETRYGEN_VERSION": "v0.159.0",
+    "DEMO_VERSION": "3.1.0",
+    "FLOG_IMAGE": "mingrammer/flog@sha256:44180f8610fab7d4c29ff233a79e19cf28bd425c1737aa59c72c1f66613fdf41",
+    "LOCUST_VERSION": "2.46.7",
+    "CADVISOR_VERSION": "v0.55.1",
+    "DEMO_TAG": "3.1.0"
+  },
+  "inicio_carga": 1793439150.060418,
+  "fim_carga": 1793439873.614978,
+  "armazenados": 100000,
+  "recursos_backend": {
+    "prometheus-prometheus-1": {
+      "amostras": 624,
+      "duracao_s": 623.0,
+      "cpu_pct": 276.9,
+      "memoria_mediana_mib": 788.7,
+      "memoria_max_mib": 1080.1
+    }
+  },
+  "carga": {
+    "alvo": 478469,
+    "aceita": 478462,
+    "entregue": 478462,
+    "entregue_ultimo_minuto": 478029,
+    "itens_entregues": 342761000,
+    "cpu_instancia3_pct": 37,
+    "erros": 0,
+    "esperas_insercao": 0,
+    "sustentada": true,
+    "intervalo_ms": 209
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "repeticoes": 120,
+  "incompleto": false,
+  "medianas_por_bloco": [
+    {
+      "busca_servico": 54.017,
+      "busca_atributo": 17.959,
+      "busca_identificador": 7.0
+    },
+    {
+      "busca_servico": 36.805,
+      "busca_atributo": 11.482,
+      "busca_identificador": 4.823
+    },
+    {
+      "busca_servico": 37.21,
+      "busca_atributo": 11.018,
+      "busca_identificador": 4.248
+    },
+    {
+      "busca_servico": 33.367,
+      "busca_atributo": 9.748,
+      "busca_identificador": 3.776
+    },
+    {
+      "busca_servico": 33.025,
+      "busca_atributo": 9.644,
+      "busca_identificador": 3.719
+    },
+    {
+      "busca_servico": 32.172,
+      "busca_atributo": 9.236,
+      "busca_identificador": 3.635
+    },
+    {
+      "busca_servico": 32.355,
+      "busca_atributo": 8.846,
+      "busca_identificador": 3.638
+    },
+    {
+      "busca_servico": 31.285,
+      "busca_atributo": 8.686,
+      "busca_identificador": 3.352
+    },
+    {
+      "busca_servico": 31.036,
+      "busca_atributo": 8.349,
+      "busca_identificador": 3.25
+    },
+    {
+      "busca_servico": 30.318,
+      "busca_atributo": 7.936,
+      "busca_identificador": 3.099
+    },
+    {
+      "busca_servico": 30.615,
+      "busca_atributo": 8.201,
+      "busca_identificador": 3.103
+    },
+    {
+      "busca_servico": 30.768,
+      "busca_atributo": 8.247,
+      "busca_identificador": 3.08
+    }
+  ]
+}

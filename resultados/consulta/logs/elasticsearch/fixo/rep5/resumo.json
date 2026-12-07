@@ -1,0 +1,86 @@
+{
+  "execucao": {
+    "experimento": "consulta",
+    "par": "logs",
+    "ferramenta": "elasticsearch",
+    "condicao": "fixo",
+    "repeticao": 5,
+    "aquecimento_s": 0,
+    "medir_disco": false,
+    "demo": false
+  },
+  "versoes": {
+    "ES_VERSION": "9.5.5",
+    "LOKI_VERSION": "3.7.8",
+    "PROM_VERSION": "v3.13.3",
+    "VM_VERSION": "v1.154.0",
+    "JAEGER_VERSION": "2.21.0",
+    "ZIPKIN_VERSION": "3.6.1",
+    "OTELCOL_VERSION": "0.159.0",
+    "AVALANCHE_VERSION": "v0.7.0",
+    "TELEMETRYGEN_VERSION": "v0.159.0",
+    "DEMO_VERSION": "3.1.0",
+    "FLOG_IMAGE": "mingrammer/flog@sha256:44180f8610fab7d4c29ff233a79e19cf28bd425c1737aa59c72c1f66613fdf41",
+    "LOCUST_VERSION": "2.46.7",
+    "CADVISOR_VERSION": "v0.55.1",
+    "DEMO_TAG": "3.1.0"
+  },
+  "inicio_carga": 1793565125.803823,
+  "fim_carga": 1793565178.8248997,
+  "enviados": 1000000,
+  "falhas_collector": 0,
+  "armazenados": 1000000,
+  "perda_pct": 0.0,
+  "recursos_backend": {
+    "elasticsearch-elasticsearch-1": {
+      "amostras": 74,
+      "duracao_s": 73.0,
+      "cpu_pct": 114.1,
+      "memoria_mediana_mib": 6843.0,
+      "memoria_max_mib": 6845.9
+    }
+  },
+  "recursos_collector": {
+    "collector-otelcol-1": {
+      "amostras": 74,
+      "duracao_s": 73.0,
+      "cpu_pct": 11.4,
+      "memoria_mediana_mib": 241.8,
+      "memoria_max_mib": 376.8
+    },
+    "sleepy_gagarin": {
+      "amostras": 2,
+      "duracao_s": 1.0,
+      "cpu_pct": 0.0,
+      "memoria_mediana_mib": 1.6,
+      "memoria_max_mib": 1.6
+    }
+  },
+  "ingestao_s": 36,
+  "espera_memoria_s": 0,
+  "consultas_s": 17,
+  "consultas": {
+    "filtro_rotulo": {
+      "repeticoes": 30,
+      "falhas": 0,
+      "mediana_ms": 125.2,
+      "p95_ms": 126.5,
+      "media_ms": 125.4,
+      "variacao_pct": -0.3,
+      "spearman": -0.432
+    },
+    "busca_textual": {
+      "repeticoes": 30,
+      "falhas": 0,
+      "mediana_ms": 134.7,
+      "p95_ms": 136.1,
+      "media_ms": 134.9,
+      "variacao_pct": -0.3,
+      "spearman": -0.348
+    }
+  },
+  "aquecimento": {
+    "repeticoes": 30,
+    "incompleto": false
+  }
+}

@@ -3,4 +3,11 @@ demo/opentelemetry-demo/
 __pycache__/
 .DS_Store
 ambiente.env
-resultados/
+resultados/_descartadas
+resultados/_falhas
+resultados/piloto**
+resultados/teste**
+resultados/rampa
+resultados/diagnostico-loki.*
+resultados/*.log
+resultados/**/gerador*.log

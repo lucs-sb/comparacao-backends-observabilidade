@@ -1,0 +1,55 @@
+{
+  "execucao": {
+    "experimento": "cardinalidade",
+    "par": "metricas",
+    "ferramenta": "victoriametrics",
+    "condicao": "1milhao",
+    "repeticao": 9,
+    "aquecimento_s": 120,
+    "medir_disco": false,
+    "demo": false
+  },
+  "versoes": {
+    "ES_VERSION": "9.5.5",
+    "LOKI_VERSION": "3.7.8",
+    "PROM_VERSION": "v3.13.3",
+    "VM_VERSION": "v1.154.0",
+    "JAEGER_VERSION": "2.21.0",
+    "ZIPKIN_VERSION": "3.6.1",
+    "OTELCOL_VERSION": "0.159.0",
+    "AVALANCHE_VERSION": "v0.7.0",
+    "TELEMETRYGEN_VERSION": "v0.159.0",
+    "DEMO_VERSION": "3.1.0",
+    "FLOG_IMAGE": "mingrammer/flog@sha256:44180f8610fab7d4c29ff233a79e19cf28bd425c1737aa59c72c1f66613fdf41",
+    "LOCUST_VERSION": "2.46.7",
+    "CADVISOR_VERSION": "v0.55.1",
+    "DEMO_TAG": "3.1.0"
+  },
+  "inicio_carga": 1793677568.2772722,
+  "fim_carga": 1793678289.881666,
+  "armazenados": 1000000,
+  "recursos_backend": {
+    "victoriametrics-victoriametrics-1": {
+      "amostras": 622,
+      "duracao_s": 621.0,
+      "cpu_pct": 12.9,
+      "memoria_mediana_mib": 698.7,
+      "memoria_max_mib": 946.0
+    }
+  },
+  "carga": {
+    "alvo": 66667,
+    "aceita": 67156,
+    "entregue": 67156,
+    "entregue_ultimo_minuto": 67732,
+    "itens_entregues": 47000000,
+    "cpu_instancia3_pct": 17,
+    "erros": 0,
+    "esperas_insercao": 1273,
+    "sustentada": true,
+    "series": 1000000,
+    "intervalo_ms": 15000,
+    "valores_s": 15
+  },
+  "series_confirmadas": true
+}

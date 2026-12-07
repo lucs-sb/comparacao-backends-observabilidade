@@ -1,0 +1,46 @@
+{
+  "repeticoes": 80,
+  "incompleto": false,
+  "medianas_por_bloco": [
+    {
+      "busca_servico": 47.293,
+      "busca_atributo": 16.801,
+      "busca_identificador": 6.548
+    },
+    {
+      "busca_servico": 39.693,
+      "busca_atributo": 11.987,
+      "busca_identificador": 4.934
+    },
+    {
+      "busca_servico": 40.182,
+      "busca_atributo": 13.178,
+      "busca_identificador": 5.908
+    },
+    {
+      "busca_servico": 36.96,
+      "busca_atributo": 11.504,
+      "busca_identificador": 4.145
+    },
+    {
+      "busca_servico": 35.641,
+      "busca_atributo": 10.511,
+      "busca_identificador": 4.024
+    },
+    {
+      "busca_servico": 33.261,
+      "busca_atributo": 9.533,
+      "busca_identificador": 3.494
+    },
+    {
+      "busca_servico": 32.622,
+      "busca_atributo": 9.386,
+      "busca_identificador": 3.404
+    },
+    {
+      "busca_servico": 32.501,
+      "busca_atributo": 9.237,
+      "busca_identificador": 3.335
+    }
+  ]
+}

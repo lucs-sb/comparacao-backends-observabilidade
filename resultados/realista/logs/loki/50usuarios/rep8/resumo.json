@@ -1,0 +1,252 @@
+{
+  "execucao": {
+    "experimento": "realista",
+    "par": "logs",
+    "ferramenta": "loki",
+    "condicao": "50usuarios",
+    "repeticao": 8,
+    "aquecimento_s": 120,
+    "medir_disco": true,
+    "demo": true
+  },
+  "versoes": {
+    "ES_VERSION": "9.5.5",
+    "LOKI_VERSION": "3.7.8",
+    "PROM_VERSION": "v3.13.3",
+    "VM_VERSION": "v1.154.0",
+    "JAEGER_VERSION": "2.21.0",
+    "ZIPKIN_VERSION": "3.6.1",
+    "OTELCOL_VERSION": "0.159.0",
+    "AVALANCHE_VERSION": "v0.7.0",
+    "TELEMETRYGEN_VERSION": "v0.159.0",
+    "DEMO_VERSION": "3.1.0",
+    "FLOG_IMAGE": "mingrammer/flog@sha256:44180f8610fab7d4c29ff233a79e19cf28bd425c1737aa59c72c1f66613fdf41",
+    "LOCUST_VERSION": "2.46.7",
+    "CADVISOR_VERSION": "v0.55.1",
+    "DEMO_TAG": "3.1.0"
+  },
+  "disco_vazio_kib": 68,
+  "inicio_carga": 1793660574.8262696,
+  "fim_carga": 1793661299.9407265,
+  "enviados": 147758,
+  "falhas_collector": 0,
+  "armazenados": 147758,
+  "perda_pct": 0.0,
+  "espera_acomodacao_s": 208,
+  "disco_final_kib": 9664,
+  "disco_liquido_kib": 9596,
+  "disco_estavel": true,
+  "espera_disco_s": 31,
+  "disco_por_pasta_kib": {
+    "chunks": 9572,
+    "compactor": 4,
+    "rules": 4,
+    "rules-temp": 4,
+    "tsdb-shipper-active": 52,
+    "tsdb-shipper-cache": 16,
+    "wal": 8
+  },
+  "recursos_backend": {
+    "loki-loki-1": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 2.9,
+      "memoria_mediana_mib": 234.0,
+      "memoria_max_mib": 264.7
+    }
+  },
+  "recursos_demo": {
+    "accounting": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.5,
+      "memoria_mediana_mib": 198.1,
+      "memoria_max_mib": 200.9
+    },
+    "ad": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 1.4,
+      "memoria_mediana_mib": 343.5,
+      "memoria_max_mib": 350.4
+    },
+    "agent": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 15.5,
+      "memoria_mediana_mib": 267.0,
+      "memoria_max_mib": 292.5
+    },
+    "astronomy-db": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 5.2,
+      "memoria_mediana_mib": 96.0,
+      "memoria_max_mib": 100.7
+    },
+    "cart": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 1.4,
+      "memoria_mediana_mib": 110.1,
+      "memoria_max_mib": 113.1
+    },
+    "checkout": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.9,
+      "memoria_mediana_mib": 22.8,
+      "memoria_max_mib": 33.8
+    },
+    "currency": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 1.0,
+      "memoria_mediana_mib": 26.4,
+      "memoria_max_mib": 31.1
+    },
+    "email": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 2.0,
+      "memoria_mediana_mib": 89.8,
+      "memoria_max_mib": 98.0
+    },
+    "flagd": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 1.5,
+      "memoria_mediana_mib": 130.4,
+      "memoria_max_mib": 141.3
+    },
+    "flagd-ui": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.7,
+      "memoria_mediana_mib": 163.3,
+      "memoria_max_mib": 164.4
+    },
+    "fraud-detection": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.8,
+      "memoria_mediana_mib": 304.4,
+      "memoria_max_mib": 316.3
+    },
+    "frontend": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 16.7,
+      "memoria_mediana_mib": 179.8,
+      "memoria_max_mib": 188.2
+    },
+    "frontend-proxy": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 6.2,
+      "memoria_mediana_mib": 87.0,
+      "memoria_max_mib": 92.1
+    },
+    "image-provider": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.9,
+      "memoria_mediana_mib": 26.9,
+      "memoria_max_mib": 31.3
+    },
+    "kafka": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 2.3,
+      "memoria_mediana_mib": 651.4,
+      "memoria_max_mib": 659.1
+    },
+    "load-generator": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 169.5,
+      "memoria_mediana_mib": 2654.1,
+      "memoria_max_mib": 3103.0
+    },
+    "mcp": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.1,
+      "memoria_mediana_mib": 171.7,
+      "memoria_max_mib": 171.9
+    },
+    "otel-collector": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 4.7,
+      "memoria_mediana_mib": 305.0,
+      "memoria_max_mib": 310.1
+    },
+    "payment": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 11.2,
+      "memoria_mediana_mib": 122.0,
+      "memoria_max_mib": 157.4
+    },
+    "product-catalog": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 4.1,
+      "memoria_mediana_mib": 24.0,
+      "memoria_max_mib": 34.9
+    },
+    "quote": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 1.1,
+      "memoria_mediana_mib": 39.4,
+      "memoria_max_mib": 44.7
+    },
+    "recommendation": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 3.6,
+      "memoria_mediana_mib": 76.5,
+      "memoria_max_mib": 80.9
+    },
+    "shipping": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.7,
+      "memoria_mediana_mib": 18.4,
+      "memoria_max_mib": 23.4
+    },
+    "telemetry-docs": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.6,
+      "memoria_mediana_mib": 28.6,
+      "memoria_max_mib": 33.5
+    },
+    "valkey-cart": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.7,
+      "memoria_mediana_mib": 9.0,
+      "memoria_max_mib": 13.6
+    }
+  },
+  "locust": {
+    "usuarios": 50,
+    "requisicoes": 7513,
+    "falhas": 0,
+    "taxa_falhas": 0.0,
+    "requisicoes_por_s": 10.4,
+    "erros": []
+  },
+  "telemetria_recebida": {
+    "log_records": 146712,
+    "spans": 494200,
+    "metric_points": 86223
+  },
+  "recebidos_backend": 147758,
+  "deduplicados": 0,
+  "perda_real_pct": 0.0,
+  "bytes_por_item": 66.5
+}

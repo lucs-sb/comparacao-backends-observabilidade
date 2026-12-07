@@ -1,0 +1,1377 @@
+30/10 22:21:16 início: 400 execuções pendentes de 400, semente 20261030
+30/10 22:21:16 [1/400] faltam cerca de 107.8 h
+30/10 22:21:16 > ingestao prometheus 50pct rep1 (tentativa 1)
+    [prometheus 50pct rep1] 319000 itens/s por 720 s
+    [prometheus 50pct rep1] limpando o ambiente
+    [prometheus 50pct rep1] subindo cAdvisor e backend
+    [prometheus 50pct rep1] aplicando a carga
+    [prometheus 50pct rep1] descarregando e contando
+    [prometheus 50pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/metricas/prometheus/50pct/rep1
+    [prometheus 50pct rep1] entregue 319446 de 319489/s, último minuto 319421/s, sustentada, perda sem Collector
+30/10 22:33:49   concluída em 12.6 min
+30/10 22:33:49 [2/400] faltam cerca de 107.6 h
+30/10 22:33:49 > realista jaeger 50usuarios rep1 (tentativa 1)
+    [jaeger 50usuarios rep1] limpando o ambiente
+    [jaeger 50usuarios rep1] subindo cAdvisor e backend
+    [jaeger 50usuarios rep1] subindo a Demo
+    [jaeger 50usuarios rep1] aplicando a carga
+    [jaeger 50usuarios rep1] descarregando, contando e medindo o disco
+    [jaeger 50usuarios rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/realista/traces/jaeger/50usuarios/rep1
+    [jaeger 50usuarios rep1] enviados 498933, armazenados 498933, perda 0.0%, disco 573204 KiB, 1176.43 bytes por item, falhas do Locust 0
+30/10 22:51:09   concluída em 17.3 min
+30/10 22:51:09 [3/400] faltam cerca de 107.3 h
+30/10 22:51:09 > ingestao zipkin 25pct rep1 (tentativa 1)
+    [zipkin 25pct rep1] 4125 itens/s por 720 s
+    [zipkin 25pct rep1] limpando o ambiente
+    [zipkin 25pct rep1] subindo cAdvisor e backend
+    [zipkin 25pct rep1] subindo o Collector com traces-zipkin.yaml
+    [zipkin 25pct rep1] aplicando a carga
+    [zipkin 25pct rep1] descarregando e contando
+    [zipkin 25pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/traces/zipkin/25pct/rep1
+    [zipkin 25pct rep1] entregue 4129 de 4125/s, último minuto 4126/s, sustentada, perda 0.0%
+30/10 23:04:11   concluída em 13.0 min
+30/10 23:04:11 [4/400] faltam cerca de 107.0 h
+30/10 23:04:11 > realista elasticsearch 50usuarios rep1 (tentativa 1)
+    [elasticsearch 50usuarios rep1] limpando o ambiente
+    [elasticsearch 50usuarios rep1] subindo cAdvisor e backend
+    [elasticsearch 50usuarios rep1] subindo a Demo
+    [elasticsearch 50usuarios rep1] aplicando a carga
+    [elasticsearch 50usuarios rep1] descarregando, contando e medindo o disco
+    [elasticsearch 50usuarios rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/realista/logs/elasticsearch/50usuarios/rep1
+    [elasticsearch 50usuarios rep1] enviados 149403, armazenados 149403, perda 0.0%, disco 51108 KiB, 350.29 bytes por item, falhas do Locust 0
+30/10 23:21:33   concluída em 17.4 min
+30/10 23:21:33 [5/400] faltam cerca de 106.7 h
+30/10 23:21:33 > ingestao prometheus 75pct rep1 (tentativa 1)
+    [prometheus 75pct rep1] 478500 itens/s por 720 s
+    [prometheus 75pct rep1] limpando o ambiente
+    [prometheus 75pct rep1] subindo cAdvisor e backend
+    [prometheus 75pct rep1] aplicando a carga
+    [prometheus 75pct rep1] descarregando e contando
+    [prometheus 75pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/metricas/prometheus/75pct/rep1
+    [prometheus 75pct rep1] entregue 478481 de 478469/s, último minuto 478872/s, sustentada, perda sem Collector
+30/10 23:34:11   concluída em 12.6 min
+30/10 23:34:11 [6/400] faltam cerca de 106.5 h
+30/10 23:34:11 > ingestao prometheus 25pct rep1 (tentativa 1)
+    [prometheus 25pct rep1] 159500 itens/s por 720 s
+    [prometheus 25pct rep1] limpando o ambiente
+    [prometheus 25pct rep1] subindo cAdvisor e backend
+    [prometheus 25pct rep1] aplicando a carga
+    [prometheus 25pct rep1] descarregando e contando
+    [prometheus 25pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/metricas/prometheus/25pct/rep1
+    [prometheus 25pct rep1] entregue 159493 de 159490/s, último minuto 159370/s, sustentada, perda sem Collector
+30/10 23:46:43   concluída em 12.5 min
+30/10 23:46:43 [7/400] faltam cerca de 106.2 h
+30/10 23:46:43 > ingestao loki 75pct rep1 (tentativa 1)
+    [loki 75pct rep1] 43875 itens/s por 720 s
+    [loki 75pct rep1] limpando o ambiente
+    [loki 75pct rep1] subindo cAdvisor e backend
+    [loki 75pct rep1] subindo o Collector com logs-loki.yaml
+    [loki 75pct rep1] aplicando a carga
+    [loki 75pct rep1] descarregando e contando
+    [loki 75pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/loki/75pct/rep1
+    [loki 75pct rep1] entregue 43467 de 43875/s, último minuto 43505/s, sustentada, perda -0.206%
+31/10 00:00:00   concluída em 13.3 min
+31/10 00:00:00 [8/400] faltam cerca de 106.0 h
+31/10 00:00:00 > realista loki 50usuarios rep1 (tentativa 1)
+    [loki 50usuarios rep1] limpando o ambiente
+    [loki 50usuarios rep1] subindo cAdvisor e backend
+    [loki 50usuarios rep1] subindo a Demo
+    [loki 50usuarios rep1] aplicando a carga
+    [loki 50usuarios rep1] descarregando, contando e medindo o disco
+    [loki 50usuarios rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/realista/logs/loki/50usuarios/rep1
+    [loki 50usuarios rep1] enviados 150248, armazenados 150248, perda 0.0%, disco 17384 KiB, 118.48 bytes por item, falhas do Locust 0
+31/10 00:17:49   concluída em 17.8 min
+31/10 00:17:49 [9/400] faltam cerca de 105.7 h
+31/10 00:17:49 > ingestao victoriametrics 50pct rep1 (tentativa 1)
+    [victoriametrics 50pct rep1] 319000 itens/s por 720 s
+    [victoriametrics 50pct rep1] limpando o ambiente
+    [victoriametrics 50pct rep1] subindo cAdvisor e backend
+    [victoriametrics 50pct rep1] aplicando a carga
+    [victoriametrics 50pct rep1] descarregando e contando
+    [victoriametrics 50pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/metricas/victoriametrics/50pct/rep1
+    [victoriametrics 50pct rep1] entregue 319473 de 319489/s, último minuto 319718/s, sustentada, perda sem Collector
+31/10 00:30:20   concluída em 12.5 min
+31/10 00:30:20 [10/400] faltam cerca de 105.4 h
+31/10 00:30:20 > ingestao jaeger 25pct rep1 (tentativa 1)
+    [jaeger 25pct rep1] 4125 itens/s por 720 s
+    [jaeger 25pct rep1] limpando o ambiente
+    [jaeger 25pct rep1] subindo cAdvisor e backend
+    [jaeger 25pct rep1] subindo o Collector com traces-jaeger.yaml
+    [jaeger 25pct rep1] aplicando a carga
+    [jaeger 25pct rep1] descarregando e contando
+    [jaeger 25pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/traces/jaeger/25pct/rep1
+    [jaeger 25pct rep1] entregue 4127 de 4125/s, último minuto 4125/s, sustentada, perda 0.0%
+31/10 00:43:16   concluída em 12.9 min
+31/10 00:43:16 [11/400] faltam cerca de 105.2 h
+31/10 00:43:16 > ingestao loki 25pct rep1 (tentativa 1)
+    [loki 25pct rep1] 14625 itens/s por 720 s
+    [loki 25pct rep1] limpando o ambiente
+    [loki 25pct rep1] subindo cAdvisor e backend
+    [loki 25pct rep1] subindo o Collector com logs-loki.yaml
+    [loki 25pct rep1] aplicando a carga
+    [loki 25pct rep1] descarregando e contando
+    [loki 25pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/loki/25pct/rep1
+    [loki 25pct rep1] entregue 14537 de 14625/s, último minuto 14535/s, sustentada, perda 0.0%
+31/10 00:56:20   concluída em 13.1 min
+31/10 00:56:20 [12/400] faltam cerca de 104.9 h
+31/10 00:56:20 > ingestao victoriametrics 75pct rep1 (tentativa 1)
+    [victoriametrics 75pct rep1] 478500 itens/s por 720 s
+    [victoriametrics 75pct rep1] limpando o ambiente
+    [victoriametrics 75pct rep1] subindo cAdvisor e backend
+    [victoriametrics 75pct rep1] aplicando a carga
+    [victoriametrics 75pct rep1] descarregando e contando
+    [victoriametrics 75pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/metricas/victoriametrics/75pct/rep1
+    [victoriametrics 75pct rep1] entregue 478474 de 478469/s, último minuto 478507/s, sustentada, perda sem Collector
+31/10 01:08:51   concluída em 12.5 min
+31/10 01:08:51 [13/400] faltam cerca de 104.6 h
+31/10 01:08:51 > ingestao loki 50pct rep1 (tentativa 1)
+    [loki 50pct rep1] 29250 itens/s por 720 s
+    [loki 50pct rep1] limpando o ambiente
+    [loki 50pct rep1] subindo cAdvisor e backend
+    [loki 50pct rep1] subindo o Collector com logs-loki.yaml
+    [loki 50pct rep1] aplicando a carga
+    [loki 50pct rep1] descarregando e contando
+    [loki 50pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/loki/50pct/rep1
+    [loki 50pct rep1] entregue 29033 de 29250/s, último minuto 29014/s, sustentada, perda 0.0%
+31/10 01:21:58   concluída em 13.1 min
+31/10 01:21:58 [14/400] faltam cerca de 104.4 h
+31/10 01:21:58 > cardinalidade prometheus 500mil rep1 (tentativa 1)
+    [prometheus 500mil rep1] 500000 séries, 66667 amostras/s por 720 s
+    [prometheus 500mil rep1] limpando o ambiente
+    [prometheus 500mil rep1] subindo cAdvisor e backend
+    [prometheus 500mil rep1] aplicando a carga
+    [prometheus 500mil rep1] descarregando e contando
+    [prometheus 500mil rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/cardinalidade/metricas/prometheus/500mil/rep1
+    [prometheus 500mil rep1] entregue 67061 de 66667/s, sustentada, erros 0, séries guardadas 500000 (confere), CPU 47%, memória máxima 2064 MiB
+31/10 01:34:30   concluída em 12.5 min
+31/10 01:34:30 [15/400] faltam cerca de 104.2 h
+31/10 01:34:30 > saturacao elasticsearch degraus rep1 (tentativa 1)
+    [elasticsearch degraus rep1] limpando o ambiente
+    [elasticsearch degraus rep1] subindo cAdvisor e backend
+    [elasticsearch degraus rep1] subindo o Collector com logs-es.yaml
+    [elasticsearch degraus rep1] aplicando a carga
+      degrau 1: 29250 itens/s por 180 s
+        aceita 29050, enviada 28923, fila 1 para 2, instância 3 16%: ok
+      degrau 2: 35100 itens/s por 180 s
+        aceita 34919, enviada 34953, fila 2 para 2, instância 3 17%: ok
+      degrau 3: 40950 itens/s por 180 s
+        aceita 40690, enviada 40961, fila 3 para 2, instância 3 20%: ok
+      degrau 4: 46800 itens/s por 180 s
+        aceita 46373, enviada 46604, fila 3 para 2, instância 3 23%: ok
+      degrau 5: 52650 itens/s por 180 s
+        aceita 52209, enviada 52142, fila 3 para 3, instância 3 25%: ok
+      degrau 6: 58500 itens/s por 180 s
+        aceita 57774, enviada 57803, fila 6 para 3, instância 3 26%: ok
+      degrau 7: 64350 itens/s por 180 s
+        aceita 63552, enviada 63612, fila 3 para 3, instância 3 29%: ok
+      degrau 8: 70200 itens/s por 180 s
+        aceita 67204, enviada 67484, fila 8 para 4, instância 3 30%: ok
+      degrau 9: 76050 itens/s por 180 s
+        aceita 65271, enviada 65253, fila 4 para 10, instância 3 30%: saturado
+    [elasticsearch degraus rep1] descarregando e contando
+    [elasticsearch degraus rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/logs/elasticsearch/degraus/rep1
+    
+    vazão máxima: 67204 itens/s, parada por: saturado, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/logs/elasticsearch/degraus/rep1
+31/10 02:02:30   concluída em 28.0 min
+31/10 02:02:30 [16/400] faltam cerca de 103.7 h
+31/10 02:02:30 > cardinalidade victoriametrics 1milhao rep1 (tentativa 1)
+    [victoriametrics 1milhao rep1] 1000000 séries, 66667 amostras/s por 720 s
+    [victoriametrics 1milhao rep1] limpando o ambiente
+    [victoriametrics 1milhao rep1] subindo cAdvisor e backend
+    [victoriametrics 1milhao rep1] aplicando a carga
+    [victoriametrics 1milhao rep1] descarregando e contando
+    [victoriametrics 1milhao rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/cardinalidade/metricas/victoriametrics/1milhao/rep1
+    [victoriametrics 1milhao rep1] entregue 67158 de 66667/s, sustentada, erros 0, séries guardadas 1000000 (confere), CPU 13%, memória máxima 950 MiB
+31/10 02:15:02   concluída em 12.5 min
+31/10 02:15:02 [17/400] faltam cerca de 103.5 h
+31/10 02:15:02 > cardinalidade victoriametrics 100mil rep1 (tentativa 1)
+    [victoriametrics 100mil rep1] 100000 séries, 66667 amostras/s por 720 s
+    [victoriametrics 100mil rep1] limpando o ambiente
+    [victoriametrics 100mil rep1] subindo cAdvisor e backend
+    [victoriametrics 100mil rep1] aplicando a carga
+    [victoriametrics 100mil rep1] descarregando e contando
+    [victoriametrics 100mil rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/cardinalidade/metricas/victoriametrics/100mil/rep1
+    [victoriametrics 100mil rep1] entregue 66663 de 66667/s, sustentada, erros 0, séries guardadas 100000 (confere), CPU 12%, memória máxima 193 MiB
+31/10 02:27:32   concluída em 12.5 min
+31/10 02:27:32 [18/400] faltam cerca de 103.2 h
+31/10 02:27:32 > consulta jaeger fixo rep1 (tentativa 1)
+    [jaeger fixo rep1] limpando o ambiente
+    [jaeger fixo rep1] subindo cAdvisor e backend
+    [jaeger fixo rep1] subindo o Collector com traces-jaeger.yaml
+    [jaeger fixo rep1] aplicando a carga
+    [jaeger fixo rep1] 500050 itens guardados em 72 s, acomodando e consultando
+    [jaeger fixo rep1] descarregando e contando
+    [jaeger fixo rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/consulta/traces/jaeger/fixo/rep1
+    [jaeger fixo rep1] aquecimento de 50 repetições
+    [jaeger fixo rep1] busca_servico: 30 repetições, 0 falhas, mediana 76.2 ms, p95 92.4 ms, variação -8.2%
+    [jaeger fixo rep1] busca_atributo: 30 repetições, 0 falhas, mediana 9.9 ms, p95 11.0 ms, variação -2.1%
+    [jaeger fixo rep1] busca_identificador: 30 repetições, 0 falhas, mediana 2.7 ms, p95 2.9 ms, variação -2.2%
+31/10 02:30:01   concluída em 2.5 min
+31/10 02:30:01 [19/400] faltam cerca de 103.2 h
+31/10 02:30:01 > ingestao elasticsearch 75pct rep1 (tentativa 1)
+    [elasticsearch 75pct rep1] 43875 itens/s por 720 s
+    [elasticsearch 75pct rep1] limpando o ambiente
+    [elasticsearch 75pct rep1] subindo cAdvisor e backend
+    [elasticsearch 75pct rep1] subindo o Collector com logs-es.yaml
+    [elasticsearch 75pct rep1] aplicando a carga
+    [elasticsearch 75pct rep1] descarregando e contando
+    [elasticsearch 75pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/elasticsearch/75pct/rep1
+    [elasticsearch 75pct rep1] entregue 43474 de 43875/s, último minuto 43489/s, sustentada, perda 0.0%
+31/10 02:42:58   concluída em 12.9 min
+31/10 02:42:58 [20/400] faltam cerca de 103.0 h
+31/10 02:42:58 > cardinalidade prometheus 100mil rep1 (tentativa 1)
+    [prometheus 100mil rep1] 100000 séries, 66667 amostras/s por 720 s
+    [prometheus 100mil rep1] limpando o ambiente
+    [prometheus 100mil rep1] subindo cAdvisor e backend
+    [prometheus 100mil rep1] aplicando a carga
+    [prometheus 100mil rep1] descarregando e contando
+    [prometheus 100mil rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/cardinalidade/metricas/prometheus/100mil/rep1
+    [prometheus 100mil rep1] entregue 66647 de 66667/s, sustentada, erros 0, séries guardadas 100000 (confere), CPU 40%, memória máxima 570 MiB
+31/10 02:55:31   concluída em 12.5 min
+31/10 02:55:31 [21/400] faltam cerca de 102.8 h
+31/10 02:55:31 > cardinalidade victoriametrics 500mil rep1 (tentativa 1)
+    [victoriametrics 500mil rep1] 500000 séries, 66667 amostras/s por 720 s
+    [victoriametrics 500mil rep1] limpando o ambiente
+    [victoriametrics 500mil rep1] subindo cAdvisor e backend
+    [victoriametrics 500mil rep1] aplicando a carga
+    [victoriametrics 500mil rep1] descarregando e contando
+    [victoriametrics 500mil rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/cardinalidade/metricas/victoriametrics/500mil/rep1
+    [victoriametrics 500mil rep1] entregue 66885 de 66667/s, sustentada, erros 0, séries guardadas 500000 (confere), CPU 13%, memória máxima 514 MiB
+31/10 03:08:01   concluída em 12.5 min
+31/10 03:08:01 [22/400] faltam cerca de 102.5 h
+31/10 03:08:01 > saturacao loki degraus rep1 (tentativa 1)
+    [loki degraus rep1] limpando o ambiente
+    [loki degraus rep1] subindo cAdvisor e backend
+    [loki degraus rep1] subindo o Collector com logs-loki.yaml
+    [loki degraus rep1] aplicando a carga
+      degrau 1: 60000 itens/s por 180 s
+        aceita 59533, enviada 59444, fila 1 para 1, instância 3 27%: ok
+      degrau 2: 72000 itens/s por 180 s
+        aceita 71116, enviada 71214, fila 9 para 1, instância 3 33%: ok
+      degrau 3: 84000 itens/s por 180 s
+        aceita 83202, enviada 83130, fila 2 para 2, instância 3 38%: ok
+      degrau 4: 96000 itens/s por 180 s
+        aceita 94542, enviada 102648, fila 39 para 2, instância 3 42%: ok
+      degrau 5: 108000 itens/s por 180 s
+        aceita 27635, enviada 44692, fila 39 para 360, instância 3 33%: recusado
+    [loki degraus rep1] descarregando e contando
+    [loki degraus rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/logs/loki/degraus/rep1
+    
+    vazão máxima: 94542 itens/s, parada por: recusado, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/logs/loki/degraus/rep1
+31/10 03:24:43   concluída em 16.7 min
+31/10 03:24:43 [23/400] faltam cerca de 102.0 h
+31/10 03:24:43 > consulta zipkin fixo rep1 (tentativa 1)
+    [zipkin fixo rep1] limpando o ambiente
+    [zipkin fixo rep1] subindo cAdvisor e backend
+    [zipkin fixo rep1] subindo o Collector com traces-zipkin.yaml
+    [zipkin fixo rep1] aplicando a carga
+    [zipkin fixo rep1] 500050 itens guardados em 73 s, acomodando e consultando
+    [zipkin fixo rep1] descarregando e contando
+    [zipkin fixo rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/consulta/traces/zipkin/fixo/rep1
+    [zipkin fixo rep1] aquecimento de 70 repetições
+    [zipkin fixo rep1] busca_servico: 30 repetições, 0 falhas, mediana 32.2 ms, p95 34.0 ms, variação -1.9%
+    [zipkin fixo rep1] busca_atributo: 30 repetições, 0 falhas, mediana 8.6 ms, p95 9.8 ms, variação -7.6%
+    [zipkin fixo rep1] busca_identificador: 30 repetições, 0 falhas, mediana 3.2 ms, p95 4.6 ms, variação -7.7%
+31/10 03:27:00   concluída em 2.3 min
+31/10 03:27:00 [24/400] faltam cerca de 102.0 h
+31/10 03:27:00 > saturacao victoriametrics degraus rep1 (tentativa 1)
+    [victoriametrics degraus rep1] limpando o ambiente
+    [victoriametrics degraus rep1] subindo cAdvisor e backend
+    [victoriametrics degraus rep1] aplicando a carga
+      degrau 1: 1052632 amostras/s por 180 s (100000 séries a cada 95 ms)
+        aceita 1036315, gravada 1036206, erros 0, esperas 50, CPU do gerador 239%, instância 3 61%: ok
+      degrau 2: 1265823 amostras/s por 180 s (100000 séries a cada 79 ms)
+        aceita 1235289, gravada 1235325, erros 0, esperas 364, CPU do gerador 276%, instância 3 70%: ok
+      degrau 3: 1470588 amostras/s por 180 s (100000 séries a cada 68 ms)
+        aceita 1417955, gravada 1417955, erros 0, esperas 334, CPU do gerador 305%, instância 3 78%: ok
+      degrau 4: 1666667 amostras/s por 180 s (100000 séries a cada 60 ms)
+        aceita 1579205, gravada 1579205, erros 0, esperas 817, CPU do gerador 333%, instância 3 85%: saturado
+    [victoriametrics degraus rep1] descarregando e contando
+    [victoriametrics degraus rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/metricas/victoriametrics/degraus/rep1
+    
+    vazão máxima: 1417955 itens/s, parada por: saturado, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/metricas/victoriametrics/degraus/rep1
+31/10 03:39:00   concluída em 12.0 min
+31/10 03:39:00 [25/400] faltam cerca de 101.5 h
+31/10 03:39:00 > consulta elasticsearch fixo rep1 (tentativa 1)
+    [elasticsearch fixo rep1] limpando o ambiente
+    [elasticsearch fixo rep1] subindo cAdvisor e backend
+    [elasticsearch fixo rep1] subindo o Collector com consulta-es.yaml
+    [elasticsearch fixo rep1] aplicando a carga
+    [elasticsearch fixo rep1] 1000000 itens guardados em 36 s, acomodando e consultando
+    [elasticsearch fixo rep1] descarregando e contando
+    [elasticsearch fixo rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/consulta/logs/elasticsearch/fixo/rep1
+    [elasticsearch fixo rep1] aquecimento de 20 repetições
+    [elasticsearch fixo rep1] filtro_rotulo: 30 repetições, 0 falhas, mediana 122.5 ms, p95 123.2 ms, variação -0.4%
+    [elasticsearch fixo rep1] busca_textual: 30 repetições, 0 falhas, mediana 134.8 ms, p95 136.0 ms, variação -0.7%
+31/10 03:40:42   concluída em 1.7 min
+31/10 03:40:42 [26/400] faltam cerca de 101.5 h
+31/10 03:40:42 > consulta loki fixo rep1 (tentativa 1)
+    [loki fixo rep1] limpando o ambiente
+    [loki fixo rep1] subindo cAdvisor e backend
+    [loki fixo rep1] subindo o Collector com consulta-loki.yaml
+    [loki fixo rep1] aplicando a carga
+    [loki fixo rep1] 1000000 itens guardados em 5 s, acomodando e consultando
+    [loki fixo rep1] descarregando e contando
+    [loki fixo rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/consulta/logs/loki/fixo/rep1
+    [loki fixo rep1] aquecimento de 30 repetições
+    [loki fixo rep1] filtro_rotulo: 30 repetições, 0 falhas, mediana 12.8 ms, p95 15.2 ms, variação -0.5%
+    [loki fixo rep1] busca_textual: 30 repetições, 0 falhas, mediana 324.5 ms, p95 338.2 ms, variação 0.2%
+31/10 03:42:02   concluída em 1.3 min
+31/10 03:42:02 [27/400] faltam cerca de 101.4 h
+31/10 03:42:02 > saturacao prometheus degraus rep1 (tentativa 1)
+    [prometheus degraus rep1] limpando o ambiente
+    [prometheus degraus rep1] subindo cAdvisor e backend
+    [prometheus degraus rep1] aplicando a carga
+      degrau 1: 319489 amostras/s por 180 s (100000 séries a cada 313 ms)
+        aceita 319264, gravada 319264, erros 0, esperas 0, CPU do gerador 109%, instância 3 28%: ok
+      degrau 2: 383142 amostras/s por 180 s (100000 séries a cada 261 ms)
+        aceita 383477, gravada 383477, erros 0, esperas 0, CPU do gerador 121%, instância 3 31%: ok
+      degrau 3: 446429 amostras/s por 180 s (100000 séries a cada 224 ms)
+        aceita 446469, gravada 446469, erros 0, esperas 0, CPU do gerador 132%, instância 3 34%: ok
+      degrau 4: 510204 amostras/s por 180 s (100000 séries a cada 196 ms)
+        aceita 510327, gravada 510327, erros 0, esperas 0, CPU do gerador 146%, instância 3 38%: ok
+      degrau 5: 574713 amostras/s por 180 s (100000 séries a cada 174 ms)
+        aceita 574557, gravada 574557, erros 0, esperas 0, CPU do gerador 156%, instância 3 40%: ok
+      degrau 6: 636943 amostras/s por 180 s (100000 séries a cada 157 ms)
+        aceita 636554, gravada 636554, erros 0, esperas 0, CPU do gerador 171%, instância 3 44%: ok
+      degrau 7: 704225 amostras/s por 180 s (100000 séries a cada 142 ms)
+        aceita 655817, gravada 655817, erros 0, esperas 0, CPU do gerador 177%, instância 3 46%: saturado
+    [prometheus degraus rep1] descarregando e contando
+    [prometheus degraus rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/metricas/prometheus/degraus/rep1
+    
+    vazão máxima: 636554 itens/s, parada por: saturado, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/metricas/prometheus/degraus/rep1
+31/10 04:02:50   concluída em 20.8 min
+31/10 04:02:50 [28/400] faltam cerca de 100.9 h
+31/10 04:02:50 > ingestao jaeger 50pct rep1 (tentativa 1)
+    [jaeger 50pct rep1] 8250 itens/s por 720 s
+    [jaeger 50pct rep1] limpando o ambiente
+    [jaeger 50pct rep1] subindo cAdvisor e backend
+    [jaeger 50pct rep1] subindo o Collector com traces-jaeger.yaml
+    [jaeger 50pct rep1] aplicando a carga
+    [jaeger 50pct rep1] descarregando e contando
+    [jaeger 50pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/traces/jaeger/50pct/rep1
+    [jaeger 50pct rep1] entregue 8255 de 8250/s, último minuto 8260/s, sustentada, perda 0.0%
+31/10 04:15:49   concluída em 13.0 min
+31/10 04:15:49 [29/400] faltam cerca de 100.7 h
+31/10 04:15:49 > ingestao elasticsearch 25pct rep1 (tentativa 1)
+    [elasticsearch 25pct rep1] 14625 itens/s por 720 s
+    [elasticsearch 25pct rep1] limpando o ambiente
+    [elasticsearch 25pct rep1] subindo cAdvisor e backend
+    [elasticsearch 25pct rep1] subindo o Collector com logs-es.yaml
+    [elasticsearch 25pct rep1] aplicando a carga
+    [elasticsearch 25pct rep1] descarregando e contando
+    [elasticsearch 25pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/elasticsearch/25pct/rep1
+    [elasticsearch 25pct rep1] entregue 14540 de 14625/s, último minuto 14535/s, sustentada, perda 0.0%
+31/10 04:28:53   concluída em 13.1 min
+31/10 04:28:53 [30/400] faltam cerca de 100.4 h
+31/10 04:28:53 > ingestao elasticsearch 50pct rep1 (tentativa 1)
+    [elasticsearch 50pct rep1] 29250 itens/s por 720 s
+    [elasticsearch 50pct rep1] limpando o ambiente
+    [elasticsearch 50pct rep1] subindo cAdvisor e backend
+    [elasticsearch 50pct rep1] subindo o Collector com logs-es.yaml
+    [elasticsearch 50pct rep1] aplicando a carga
+    [elasticsearch 50pct rep1] descarregando e contando
+    [elasticsearch 50pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/elasticsearch/50pct/rep1
+    [elasticsearch 50pct rep1] entregue 29046 de 29250/s, último minuto 29047/s, sustentada, perda 0.0%
+31/10 04:41:47   concluída em 12.9 min
+31/10 04:41:47 [31/400] faltam cerca de 100.2 h
+31/10 04:41:47 > saturacao zipkin degraus rep1 (tentativa 1)
+    [zipkin degraus rep1] limpando o ambiente
+    [zipkin degraus rep1] subindo cAdvisor e backend
+    [zipkin degraus rep1] subindo o Collector com traces-zipkin.yaml
+    [zipkin degraus rep1] aplicando a carga
+      degrau 1: 24000 itens/s por 180 s
+        aceita 23940, enviada 23942, fila 0 para 1, instância 3 16%: ok
+      degrau 2: 28800 itens/s por 180 s
+        aceita 28794, enviada 28734, fila 1 para 1, instância 3 19%: ok
+      degrau 3: 33600 itens/s por 180 s
+        aceita 33594, enviada 0, fila 1 para 405, instância 3 21%: saturado
+    [zipkin degraus rep1] descarregando e contando
+    [zipkin degraus rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/traces/zipkin/degraus/rep1
+    
+    vazão máxima: 28794 itens/s, parada por: saturado, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/traces/zipkin/degraus/rep1
+31/10 04:52:00   memória esgotada em zipkin-zipkin-1 no degrau final, registrada no resumo
+31/10 04:52:00   concluída em 10.2 min
+31/10 04:52:00 [32/400] faltam cerca de 99.7 h
+31/10 04:52:00 > ingestao zipkin 75pct rep1 (tentativa 1)
+    [zipkin 75pct rep1] 12375 itens/s por 720 s
+    [zipkin 75pct rep1] limpando o ambiente
+    [zipkin 75pct rep1] subindo cAdvisor e backend
+    [zipkin 75pct rep1] subindo o Collector com traces-zipkin.yaml
+    [zipkin 75pct rep1] aplicando a carga
+    [zipkin 75pct rep1] descarregando e contando
+    [zipkin 75pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/traces/zipkin/75pct/rep1
+    [zipkin 75pct rep1] entregue 12366 de 12375/s, último minuto 12373/s, sustentada, perda 0.0%
+31/10 05:05:21   concluída em 13.4 min
+31/10 05:05:21 [33/400] faltam cerca de 99.4 h
+31/10 05:05:21 > ingestao zipkin 50pct rep1 (tentativa 1)
+    [zipkin 50pct rep1] 8250 itens/s por 720 s
+    [zipkin 50pct rep1] limpando o ambiente
+    [zipkin 50pct rep1] subindo cAdvisor e backend
+    [zipkin 50pct rep1] subindo o Collector com traces-zipkin.yaml
+    [zipkin 50pct rep1] aplicando a carga
+    [zipkin 50pct rep1] descarregando e contando
+    [zipkin 50pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/traces/zipkin/50pct/rep1
+    [zipkin 50pct rep1] entregue 8256 de 8250/s, último minuto 8257/s, sustentada, perda 0.0%
+31/10 05:18:26   concluída em 13.1 min
+31/10 05:18:26 [34/400] faltam cerca de 99.2 h
+31/10 05:18:26 > realista zipkin 50usuarios rep1 (tentativa 1)
+    [zipkin 50usuarios rep1] limpando o ambiente
+    [zipkin 50usuarios rep1] subindo cAdvisor e backend
+    [zipkin 50usuarios rep1] subindo a Demo
+    [zipkin 50usuarios rep1] aplicando a carga
+    [zipkin 50usuarios rep1] descarregando, contando e medindo o disco
+    [zipkin 50usuarios rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/realista/traces/zipkin/50usuarios/rep1
+    [zipkin 50usuarios rep1] enviados 499668, armazenados 499668, perda 0.0%, disco 272528 KiB, 558.51 bytes por item, falhas do Locust 1
+31/10 05:35:57   concluída em 17.5 min
+31/10 05:35:57 [35/400] faltam cerca de 98.9 h
+31/10 05:35:57 > saturacao jaeger degraus rep1 (tentativa 1)
+    [jaeger degraus rep1] limpando o ambiente
+    [jaeger degraus rep1] subindo cAdvisor e backend
+    [jaeger degraus rep1] subindo o Collector com traces-jaeger.yaml
+    [jaeger degraus rep1] aplicando a carga
+      degrau 1: 8250 itens/s por 180 s
+        aceita 8256, enviada 8258, fila 0 para 0, instância 3 8%: ok
+      degrau 2: 9900 itens/s por 180 s
+        aceita 9903, enviada 9912, fila 0 para 0, instância 3 9%: ok
+      degrau 3: 11550 itens/s por 180 s
+        aceita 11549, enviada 11563, fila 0 para 0, instância 3 9%: ok
+      degrau 4: 13200 itens/s por 180 s
+        aceita 13197, enviada 13262, fila 1 para 0, instância 3 11%: ok
+      degrau 5: 14850 itens/s por 180 s
+        aceita 14844, enviada 14811, fila 0 para 0, instância 3 12%: ok
+      degrau 6: 16500 itens/s por 180 s
+        aceita 16511, enviada 16540, fila 2 para 0, instância 3 12%: ok
+      degrau 7: 18150 itens/s por 180 s
+        aceita 18140, enviada 17123, fila 0 para 71, instância 3 13%: saturado
+    [jaeger degraus rep1] descarregando e contando
+    [jaeger degraus rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/traces/jaeger/degraus/rep1
+    
+    vazão máxima: 16511 itens/s, parada por: saturado, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/traces/jaeger/degraus/rep1
+31/10 05:58:05   concluída em 22.1 min
+31/10 05:58:05 [36/400] faltam cerca de 98.4 h
+31/10 05:58:05 > cardinalidade prometheus 1milhao rep1 (tentativa 1)
+    [prometheus 1milhao rep1] 1000000 séries, 66667 amostras/s por 720 s
+    [prometheus 1milhao rep1] limpando o ambiente
+    [prometheus 1milhao rep1] subindo cAdvisor e backend
+    [prometheus 1milhao rep1] aplicando a carga
+    [prometheus 1milhao rep1] descarregando e contando
+    [prometheus 1milhao rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/cardinalidade/metricas/prometheus/1milhao/rep1
+    [prometheus 1milhao rep1] entregue 66936 de 66667/s, sustentada, erros 0, séries guardadas 1000000 (confere), CPU 56%, memória máxima 3706 MiB
+31/10 06:10:46   concluída em 12.7 min
+31/10 06:10:46 [37/400] faltam cerca de 98.2 h
+31/10 06:10:46 > ingestao victoriametrics 25pct rep1 (tentativa 1)
+    [victoriametrics 25pct rep1] 159500 itens/s por 720 s
+    [victoriametrics 25pct rep1] limpando o ambiente
+    [victoriametrics 25pct rep1] subindo cAdvisor e backend
+    [victoriametrics 25pct rep1] aplicando a carga
+    [victoriametrics 25pct rep1] descarregando e contando
+    [victoriametrics 25pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/metricas/victoriametrics/25pct/rep1
+    [victoriametrics 25pct rep1] entregue 159451 de 159490/s, último minuto 159100/s, sustentada, perda sem Collector
+31/10 06:23:16   concluída em 12.5 min
+31/10 06:23:16 [38/400] faltam cerca de 97.9 h
+31/10 06:23:16 > realista victoriametrics 50usuarios rep1 (tentativa 1)
+    [victoriametrics 50usuarios rep1] limpando o ambiente
+    [victoriametrics 50usuarios rep1] subindo cAdvisor e backend
+    [victoriametrics 50usuarios rep1] subindo a Demo
+    [victoriametrics 50usuarios rep1] aplicando a carga
+    [victoriametrics 50usuarios rep1] descarregando, contando e medindo o disco
+    [victoriametrics 50usuarios rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/realista/metricas/victoriametrics/50usuarios/rep1
+    [victoriametrics 50usuarios rep1] enviados 112251, armazenados 6510, perda -, disco 2548 KiB, 23.24 bytes por item, falhas do Locust 1
+31/10 06:40:34   concluída em 17.3 min
+31/10 06:40:34 [39/400] faltam cerca de 97.6 h
+31/10 06:40:34 > ingestao jaeger 75pct rep1 (tentativa 1)
+    [jaeger 75pct rep1] 12375 itens/s por 720 s
+    [jaeger 75pct rep1] limpando o ambiente
+    [jaeger 75pct rep1] subindo cAdvisor e backend
+    [jaeger 75pct rep1] subindo o Collector com traces-jaeger.yaml
+    [jaeger 75pct rep1] aplicando a carga
+    [jaeger 75pct rep1] descarregando e contando
+    [jaeger 75pct rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/traces/jaeger/75pct/rep1
+    [jaeger 75pct rep1] entregue 12368 de 12375/s, último minuto 12339/s, sustentada, perda 0.0%
+31/10 06:53:31   concluída em 13.0 min
+31/10 06:53:31 [40/400] faltam cerca de 97.3 h
+31/10 06:53:31 > realista prometheus 50usuarios rep1 (tentativa 1)
+    [prometheus 50usuarios rep1] limpando o ambiente
+    [prometheus 50usuarios rep1] subindo cAdvisor e backend
+    [prometheus 50usuarios rep1] subindo a Demo
+    [prometheus 50usuarios rep1] aplicando a carga
+    [prometheus 50usuarios rep1] descarregando, contando e medindo o disco
+    [prometheus 50usuarios rep1] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/realista/metricas/prometheus/50usuarios/rep1
+    [prometheus 50usuarios rep1] enviados 110856, armazenados 6425, perda -, disco 1272 KiB, 11.75 bytes por item, falhas do Locust 1
+31/10 07:10:03   concluída em 16.5 min
+31/10 07:10:03 [41/400] faltam cerca de 97.0 h
+31/10 07:10:03 > realista jaeger 50usuarios rep2 (tentativa 1)
+    [jaeger 50usuarios rep2] limpando o ambiente
+    [jaeger 50usuarios rep2] subindo cAdvisor e backend
+    [jaeger 50usuarios rep2] subindo a Demo
+    [jaeger 50usuarios rep2] aplicando a carga
+    [jaeger 50usuarios rep2] descarregando, contando e medindo o disco
+    [jaeger 50usuarios rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/realista/traces/jaeger/50usuarios/rep2
+    [jaeger 50usuarios rep2] enviados 500185, armazenados 500185, perda 0.0%, disco 587744 KiB, 1203.25 bytes por item, falhas do Locust 1
+31/10 07:27:24   concluída em 17.4 min
+31/10 07:27:24 [42/400] faltam cerca de 96.8 h
+31/10 07:27:24 > ingestao victoriametrics 25pct rep2 (tentativa 1)
+    [victoriametrics 25pct rep2] 159500 itens/s por 720 s
+    [victoriametrics 25pct rep2] limpando o ambiente
+    [victoriametrics 25pct rep2] subindo cAdvisor e backend
+    [victoriametrics 25pct rep2] aplicando a carga
+    [victoriametrics 25pct rep2] descarregando e contando
+    [victoriametrics 25pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/metricas/victoriametrics/25pct/rep2
+    [victoriametrics 25pct rep2] entregue 159517 de 159490/s, último minuto 159859/s, sustentada, perda sem Collector
+31/10 07:39:57   concluída em 12.5 min
+31/10 07:39:57 [43/400] faltam cerca de 96.5 h
+31/10 07:39:57 > consulta zipkin fixo rep2 (tentativa 1)
+    [zipkin fixo rep2] limpando o ambiente
+    [zipkin fixo rep2] subindo cAdvisor e backend
+    [zipkin fixo rep2] subindo o Collector com traces-zipkin.yaml
+    [zipkin fixo rep2] aplicando a carga
+    [zipkin fixo rep2] 500050 itens guardados em 73 s, acomodando e consultando
+    [zipkin fixo rep2] descarregando e contando
+    [zipkin fixo rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/consulta/traces/zipkin/fixo/rep2
+    [zipkin fixo rep2] aquecimento de 30 repetições
+    [zipkin fixo rep2] busca_servico: 30 repetições, 0 falhas, mediana 34.9 ms, p95 36.6 ms, variação -5.7%
+    [zipkin fixo rep2] busca_atributo: 30 repetições, 0 falhas, mediana 9.8 ms, p95 10.5 ms, variação -7.6%
+    [zipkin fixo rep2] busca_identificador: 30 repetições, 0 falhas, mediana 4.0 ms, p95 4.7 ms, variação -7.1%
+31/10 07:42:13   concluída em 2.3 min
+31/10 07:42:13 [44/400] faltam cerca de 96.5 h
+31/10 07:42:13 > ingestao victoriametrics 75pct rep2 (tentativa 1)
+    [victoriametrics 75pct rep2] 478500 itens/s por 720 s
+    [victoriametrics 75pct rep2] limpando o ambiente
+    [victoriametrics 75pct rep2] subindo cAdvisor e backend
+    [victoriametrics 75pct rep2] aplicando a carga
+    [victoriametrics 75pct rep2] descarregando e contando
+    [victoriametrics 75pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/metricas/victoriametrics/75pct/rep2
+    [victoriametrics 75pct rep2] entregue 478413 de 478469/s, último minuto 478150/s, sustentada, perda sem Collector
+31/10 07:54:48   concluída em 12.6 min
+31/10 07:54:48 [45/400] faltam cerca de 96.2 h
+31/10 07:54:48 > ingestao elasticsearch 25pct rep2 (tentativa 1)
+    [elasticsearch 25pct rep2] 14625 itens/s por 720 s
+    [elasticsearch 25pct rep2] limpando o ambiente
+    [elasticsearch 25pct rep2] subindo cAdvisor e backend
+    [elasticsearch 25pct rep2] subindo o Collector com logs-es.yaml
+    [elasticsearch 25pct rep2] aplicando a carga
+    [elasticsearch 25pct rep2] descarregando e contando
+    [elasticsearch 25pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/elasticsearch/25pct/rep2
+    [elasticsearch 25pct rep2] entregue 14532 de 14625/s, último minuto 14538/s, sustentada, perda 0.0%
+31/10 08:07:43   concluída em 12.9 min
+31/10 08:07:43 [46/400] faltam cerca de 96.0 h
+31/10 08:07:43 > realista victoriametrics 50usuarios rep2 (tentativa 1)
+    [victoriametrics 50usuarios rep2] limpando o ambiente
+    [victoriametrics 50usuarios rep2] subindo cAdvisor e backend
+    [victoriametrics 50usuarios rep2] subindo a Demo
+    [victoriametrics 50usuarios rep2] aplicando a carga
+    [victoriametrics 50usuarios rep2] descarregando, contando e medindo o disco
+    [victoriametrics 50usuarios rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/realista/metricas/victoriametrics/50usuarios/rep2
+    [victoriametrics 50usuarios rep2] enviados 111350, armazenados 6631, perda -, disco 2900 KiB, 26.67 bytes por item, falhas do Locust 1
+31/10 08:24:45   concluída em 17.0 min
+31/10 08:24:45 [47/400] faltam cerca de 95.7 h
+31/10 08:24:45 > ingestao prometheus 50pct rep2 (tentativa 1)
+    [prometheus 50pct rep2] 319000 itens/s por 720 s
+    [prometheus 50pct rep2] limpando o ambiente
+    [prometheus 50pct rep2] subindo cAdvisor e backend
+    [prometheus 50pct rep2] aplicando a carga
+    [prometheus 50pct rep2] descarregando e contando
+    [prometheus 50pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/metricas/prometheus/50pct/rep2
+    [prometheus 50pct rep2] entregue 319492 de 319489/s, último minuto 319534/s, sustentada, perda sem Collector
+31/10 08:37:18   concluída em 12.6 min
+31/10 08:37:18 [48/400] faltam cerca de 95.4 h
+31/10 08:37:18 > ingestao loki 25pct rep2 (tentativa 1)
+    [loki 25pct rep2] 14625 itens/s por 720 s
+    [loki 25pct rep2] limpando o ambiente
+    [loki 25pct rep2] subindo cAdvisor e backend
+    [loki 25pct rep2] subindo o Collector com logs-loki.yaml
+    [loki 25pct rep2] aplicando a carga
+    [loki 25pct rep2] descarregando e contando
+    [loki 25pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/loki/25pct/rep2
+    [loki 25pct rep2] entregue 14529 de 14625/s, último minuto 14477/s, sustentada, perda 0.0%
+31/10 08:50:20   concluída em 13.0 min
+31/10 08:50:20 [49/400] faltam cerca de 95.1 h
+31/10 08:50:20 > realista prometheus 50usuarios rep2 (tentativa 1)
+    [prometheus 50usuarios rep2] limpando o ambiente
+    [prometheus 50usuarios rep2] subindo cAdvisor e backend
+    [prometheus 50usuarios rep2] subindo a Demo
+    [prometheus 50usuarios rep2] aplicando a carga
+    [prometheus 50usuarios rep2] descarregando, contando e medindo o disco
+    [prometheus 50usuarios rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/realista/metricas/prometheus/50usuarios/rep2
+    [prometheus 50usuarios rep2] enviados 110966, armazenados 6446, perda -, disco 1272 KiB, 11.74 bytes por item, falhas do Locust 1
+31/10 09:06:49   concluída em 16.5 min
+31/10 09:06:49 [50/400] faltam cerca de 94.8 h
+31/10 09:06:49 > ingestao jaeger 75pct rep2 (tentativa 1)
+    [jaeger 75pct rep2] 12375 itens/s por 720 s
+    [jaeger 75pct rep2] limpando o ambiente
+    [jaeger 75pct rep2] subindo cAdvisor e backend
+    [jaeger 75pct rep2] subindo o Collector com traces-jaeger.yaml
+    [jaeger 75pct rep2] aplicando a carga
+    [jaeger 75pct rep2] descarregando e contando
+    [jaeger 75pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/traces/jaeger/75pct/rep2
+    [jaeger 75pct rep2] entregue 12367 de 12375/s, último minuto 12379/s, sustentada, perda 0.0%
+31/10 09:19:48   concluída em 13.0 min
+31/10 09:19:48 [51/400] faltam cerca de 94.6 h
+31/10 09:19:48 > ingestao victoriametrics 50pct rep2 (tentativa 1)
+    [victoriametrics 50pct rep2] 319000 itens/s por 720 s
+    [victoriametrics 50pct rep2] limpando o ambiente
+    [victoriametrics 50pct rep2] subindo cAdvisor e backend
+    [victoriametrics 50pct rep2] aplicando a carga
+    [victoriametrics 50pct rep2] descarregando e contando
+    [victoriametrics 50pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/metricas/victoriametrics/50pct/rep2
+    [victoriametrics 50pct rep2] entregue 319445 de 319489/s, último minuto 319671/s, sustentada, perda sem Collector
+31/10 09:32:22   concluída em 12.6 min
+31/10 09:32:22 [52/400] faltam cerca de 94.3 h
+31/10 09:32:22 > ingestao prometheus 75pct rep2 (tentativa 1)
+    [prometheus 75pct rep2] 478500 itens/s por 720 s
+    [prometheus 75pct rep2] limpando o ambiente
+    [prometheus 75pct rep2] subindo cAdvisor e backend
+    [prometheus 75pct rep2] aplicando a carga
+    [prometheus 75pct rep2] descarregando e contando
+    [prometheus 75pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/metricas/prometheus/75pct/rep2
+    [prometheus 75pct rep2] entregue 478462 de 478469/s, último minuto 478029/s, sustentada, perda sem Collector
+31/10 09:44:59   concluída em 12.6 min
+31/10 09:44:59 [53/400] faltam cerca de 94.1 h
+31/10 09:44:59 > realista elasticsearch 50usuarios rep2 (tentativa 1)
+    [elasticsearch 50usuarios rep2] limpando o ambiente
+    [elasticsearch 50usuarios rep2] subindo cAdvisor e backend
+    [elasticsearch 50usuarios rep2] subindo a Demo
+    [elasticsearch 50usuarios rep2] aplicando a carga
+    [elasticsearch 50usuarios rep2] descarregando, contando e medindo o disco
+    [elasticsearch 50usuarios rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/realista/logs/elasticsearch/50usuarios/rep2
+    [elasticsearch 50usuarios rep2] enviados 150590, armazenados 150590, perda 0.0%, disco 51340 KiB, 349.11 bytes por item, falhas do Locust 1
+31/10 10:02:19   concluída em 17.3 min
+31/10 10:02:19 [54/400] faltam cerca de 93.8 h
+31/10 10:02:19 > ingestao elasticsearch 50pct rep2 (tentativa 1)
+    [elasticsearch 50pct rep2] 29250 itens/s por 720 s
+    [elasticsearch 50pct rep2] limpando o ambiente
+    [elasticsearch 50pct rep2] subindo cAdvisor e backend
+    [elasticsearch 50pct rep2] subindo o Collector com logs-es.yaml
+    [elasticsearch 50pct rep2] aplicando a carga
+    [elasticsearch 50pct rep2] descarregando e contando
+    [elasticsearch 50pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/elasticsearch/50pct/rep2
+    [elasticsearch 50pct rep2] entregue 29052 de 29250/s, último minuto 29039/s, sustentada, perda 0.0%
+31/10 10:15:15   concluída em 12.9 min
+31/10 10:15:15 [55/400] faltam cerca de 93.5 h
+31/10 10:15:15 > consulta loki fixo rep2 (tentativa 1)
+    [loki fixo rep2] limpando o ambiente
+    [loki fixo rep2] subindo cAdvisor e backend
+    [loki fixo rep2] subindo o Collector com consulta-loki.yaml
+    [loki fixo rep2] aplicando a carga
+    [loki fixo rep2] 1000000 itens guardados em 5 s, acomodando e consultando
+    [loki fixo rep2] descarregando e contando
+    [loki fixo rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/consulta/logs/loki/fixo/rep2
+    [loki fixo rep2] aquecimento de 30 repetições
+    [loki fixo rep2] filtro_rotulo: 30 repetições, 0 falhas, mediana 12.5 ms, p95 15.2 ms, variação -19.9%
+    [loki fixo rep2] busca_textual: 30 repetições, 0 falhas, mediana 320.2 ms, p95 334.3 ms, variação -53.6%
+31/10 10:16:32   concluída em 1.3 min
+31/10 10:16:32 [56/400] faltam cerca de 93.5 h
+31/10 10:16:32 > ingestao jaeger 50pct rep2 (tentativa 1)
+    [jaeger 50pct rep2] 8250 itens/s por 720 s
+    [jaeger 50pct rep2] limpando o ambiente
+    [jaeger 50pct rep2] subindo cAdvisor e backend
+    [jaeger 50pct rep2] subindo o Collector com traces-jaeger.yaml
+    [jaeger 50pct rep2] aplicando a carga
+    [jaeger 50pct rep2] descarregando e contando
+    [jaeger 50pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/traces/jaeger/50pct/rep2
+    [jaeger 50pct rep2] entregue 8255 de 8250/s, último minuto 8256/s, sustentada, perda 0.0%
+31/10 10:29:31   concluída em 13.0 min
+31/10 10:29:31 [57/400] faltam cerca de 93.2 h
+31/10 10:29:31 > ingestao zipkin 75pct rep2 (tentativa 1)
+    [zipkin 75pct rep2] 12375 itens/s por 720 s
+    [zipkin 75pct rep2] limpando o ambiente
+    [zipkin 75pct rep2] subindo cAdvisor e backend
+    [zipkin 75pct rep2] subindo o Collector com traces-zipkin.yaml
+    [zipkin 75pct rep2] aplicando a carga
+    [zipkin 75pct rep2] descarregando e contando
+    [zipkin 75pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/traces/zipkin/75pct/rep2
+    [zipkin 75pct rep2] entregue 12369 de 12375/s, último minuto 12334/s, sustentada, perda 0.0%
+31/10 10:42:33   concluída em 13.0 min
+31/10 10:42:33 [58/400] faltam cerca de 93.0 h
+31/10 10:42:33 > consulta jaeger fixo rep2 (tentativa 1)
+    [jaeger fixo rep2] limpando o ambiente
+    [jaeger fixo rep2] subindo cAdvisor e backend
+    [jaeger fixo rep2] subindo o Collector com traces-jaeger.yaml
+    [jaeger fixo rep2] aplicando a carga
+    [jaeger fixo rep2] 500050 itens guardados em 72 s, acomodando e consultando
+    [jaeger fixo rep2] descarregando e contando
+    [jaeger fixo rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/consulta/traces/jaeger/fixo/rep2
+    [jaeger fixo rep2] aquecimento de 90 repetições
+    [jaeger fixo rep2] busca_servico: 30 repetições, 0 falhas, mediana 69.8 ms, p95 74.2 ms, variação -4.9%
+    [jaeger fixo rep2] busca_atributo: 30 repetições, 0 falhas, mediana 9.5 ms, p95 10.6 ms, variação -2.0%
+    [jaeger fixo rep2] busca_identificador: 30 repetições, 0 falhas, mediana 2.7 ms, p95 2.9 ms, variação -1.8%
+31/10 10:45:19   concluída em 2.8 min
+31/10 10:45:19 [59/400] faltam cerca de 92.9 h
+31/10 10:45:19 > cardinalidade victoriametrics 100mil rep2 (tentativa 1)
+    [victoriametrics 100mil rep2] 100000 séries, 66667 amostras/s por 720 s
+    [victoriametrics 100mil rep2] limpando o ambiente
+    [victoriametrics 100mil rep2] subindo cAdvisor e backend
+    [victoriametrics 100mil rep2] aplicando a carga
+    [victoriametrics 100mil rep2] descarregando e contando
+    [victoriametrics 100mil rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/cardinalidade/metricas/victoriametrics/100mil/rep2
+    [victoriametrics 100mil rep2] entregue 66662 de 66667/s, sustentada, erros 0, séries guardadas 100000 (confere), CPU 12%, memória máxima 179 MiB
+31/10 10:57:51   concluída em 12.5 min
+31/10 10:57:51 [60/400] faltam cerca de 92.7 h
+31/10 10:57:51 > consulta elasticsearch fixo rep2 (tentativa 1)
+    [elasticsearch fixo rep2] limpando o ambiente
+    [elasticsearch fixo rep2] subindo cAdvisor e backend
+    [elasticsearch fixo rep2] subindo o Collector com consulta-es.yaml
+    [elasticsearch fixo rep2] aplicando a carga
+    [elasticsearch fixo rep2] 1000000 itens guardados em 36 s, acomodando e consultando
+    [elasticsearch fixo rep2] descarregando e contando
+    [elasticsearch fixo rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/consulta/logs/elasticsearch/fixo/rep2
+    [elasticsearch fixo rep2] aquecimento de 20 repetições
+    [elasticsearch fixo rep2] filtro_rotulo: 30 repetições, 0 falhas, mediana 126.2 ms, p95 127.2 ms, variação -0.6%
+    [elasticsearch fixo rep2] busca_textual: 30 repetições, 0 falhas, mediana 135.3 ms, p95 136.3 ms, variação -0.5%
+31/10 10:59:33   concluída em 1.7 min
+31/10 10:59:33 [61/400] faltam cerca de 92.7 h
+31/10 10:59:33 > saturacao elasticsearch degraus rep2 (tentativa 1)
+    [elasticsearch degraus rep2] limpando o ambiente
+    [elasticsearch degraus rep2] subindo cAdvisor e backend
+    [elasticsearch degraus rep2] subindo o Collector com logs-es.yaml
+    [elasticsearch degraus rep2] aplicando a carga
+      degrau 1: 29250 itens/s por 180 s
+        aceita 29014, enviada 29131, fila 1 para 1, instância 3 16%: ok
+      degrau 2: 35100 itens/s por 180 s
+        aceita 34936, enviada 34904, fila 2 para 2, instância 3 17%: ok
+      degrau 3: 40950 itens/s por 180 s
+        aceita 40669, enviada 40959, fila 2 para 2, instância 3 20%: ok
+      degrau 4: 46800 itens/s por 180 s
+        aceita 46390, enviada 46579, fila 3 para 2, instância 3 23%: ok
+      degrau 5: 52650 itens/s por 180 s
+        aceita 52217, enviada 52437, fila 4 para 2, instância 3 25%: ok
+      degrau 6: 58500 itens/s por 180 s
+        aceita 57854, enviada 58695, fila 3 para 2, instância 3 26%: ok
+      degrau 7: 64350 itens/s por 180 s
+        aceita 63092, enviada 63136, fila 3 para 3, instância 3 29%: ok
+      degrau 8: 70200 itens/s por 180 s
+        aceita 65695, enviada 65996, fila 9 para 6, instância 3 30%: saturado
+    [elasticsearch degraus rep2] descarregando e contando
+    [elasticsearch degraus rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/logs/elasticsearch/degraus/rep2
+    
+    vazão máxima: 63092 itens/s, parada por: saturado, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/logs/elasticsearch/degraus/rep2
+31/10 11:24:34   concluída em 25.0 min
+31/10 11:24:34 [62/400] faltam cerca de 92.2 h
+31/10 11:24:34 > ingestao prometheus 25pct rep2 (tentativa 1)
+    [prometheus 25pct rep2] 159500 itens/s por 720 s
+    [prometheus 25pct rep2] limpando o ambiente
+    [prometheus 25pct rep2] subindo cAdvisor e backend
+    [prometheus 25pct rep2] aplicando a carga
+    [prometheus 25pct rep2] descarregando e contando
+    [prometheus 25pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/metricas/prometheus/25pct/rep2
+    [prometheus 25pct rep2] entregue 159478 de 159490/s, último minuto 159489/s, sustentada, perda sem Collector
+31/10 11:37:10   concluída em 12.6 min
+31/10 11:37:10 [63/400] faltam cerca de 91.9 h
+31/10 11:37:10 > cardinalidade prometheus 100mil rep2 (tentativa 1)
+    [prometheus 100mil rep2] 100000 séries, 66667 amostras/s por 720 s
+    [prometheus 100mil rep2] limpando o ambiente
+    [prometheus 100mil rep2] subindo cAdvisor e backend
+    [prometheus 100mil rep2] aplicando a carga
+    [prometheus 100mil rep2] descarregando e contando
+    [prometheus 100mil rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/cardinalidade/metricas/prometheus/100mil/rep2
+    [prometheus 100mil rep2] entregue 66653 de 66667/s, sustentada, erros 0, séries guardadas 100000 (confere), CPU 38%, memória máxima 531 MiB
+31/10 11:49:42   concluída em 12.5 min
+31/10 11:49:42 [64/400] faltam cerca de 91.7 h
+31/10 11:49:42 > realista zipkin 50usuarios rep2 (tentativa 1)
+    [zipkin 50usuarios rep2] limpando o ambiente
+    [zipkin 50usuarios rep2] subindo cAdvisor e backend
+    [zipkin 50usuarios rep2] subindo a Demo
+    [zipkin 50usuarios rep2] aplicando a carga
+    [zipkin 50usuarios rep2] descarregando, contando e medindo o disco
+    [zipkin 50usuarios rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/realista/traces/zipkin/50usuarios/rep2
+    [zipkin 50usuarios rep2] enviados 507376, armazenados 507376, perda 0.0%, disco 285392 KiB, 575.99 bytes por item, falhas do Locust 1
+31/10 12:07:08   concluída em 17.4 min
+31/10 12:07:08 [65/400] faltam cerca de 91.4 h
+31/10 12:07:08 > cardinalidade victoriametrics 500mil rep2 (tentativa 1)
+    [victoriametrics 500mil rep2] 500000 séries, 66667 amostras/s por 720 s
+    [victoriametrics 500mil rep2] limpando o ambiente
+    [victoriametrics 500mil rep2] subindo cAdvisor e backend
+    [victoriametrics 500mil rep2] aplicando a carga
+    [victoriametrics 500mil rep2] descarregando e contando
+    [victoriametrics 500mil rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/cardinalidade/metricas/victoriametrics/500mil/rep2
+    [victoriametrics 500mil rep2] entregue 67164 de 66667/s, sustentada, erros 0, séries guardadas 500000 (confere), CPU 13%, memória máxima 483 MiB
+31/10 12:19:43   concluída em 12.6 min
+31/10 12:19:43 [66/400] faltam cerca de 91.2 h
+31/10 12:19:43 > cardinalidade prometheus 500mil rep2 (tentativa 1)
+    [prometheus 500mil rep2] 500000 séries, 66667 amostras/s por 720 s
+    [prometheus 500mil rep2] limpando o ambiente
+    [prometheus 500mil rep2] subindo cAdvisor e backend
+    [prometheus 500mil rep2] aplicando a carga
+    [prometheus 500mil rep2] descarregando e contando
+    [prometheus 500mil rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/cardinalidade/metricas/prometheus/500mil/rep2
+    [prometheus 500mil rep2] entregue 67142 de 66667/s, sustentada, erros 0, séries guardadas 500000 (confere), CPU 50%, memória máxima 1912 MiB
+31/10 12:32:16   concluída em 12.6 min
+31/10 12:32:16 [67/400] faltam cerca de 91.0 h
+31/10 12:32:16 > saturacao jaeger degraus rep2 (tentativa 1)
+    [jaeger degraus rep2] limpando o ambiente
+    [jaeger degraus rep2] subindo cAdvisor e backend
+    [jaeger degraus rep2] subindo o Collector com traces-jaeger.yaml
+    [jaeger degraus rep2] aplicando a carga
+      degrau 1: 8250 itens/s por 180 s
+        aceita 8256, enviada 8256, fila 0 para 0, instância 3 7%: ok
+      degrau 2: 9900 itens/s por 180 s
+        aceita 9902, enviada 9913, fila 0 para 0, instância 3 9%: ok
+      degrau 3: 11550 itens/s por 180 s
+        aceita 11550, enviada 11602, fila 0 para 0, instância 3 10%: ok
+      degrau 4: 13200 itens/s por 180 s
+        aceita 13200, enviada 13213, fila 0 para 0, instância 3 11%: ok
+      degrau 5: 14850 itens/s por 180 s
+        aceita 14844, enviada 15141, fila 0 para 0, instância 3 12%: ok
+      degrau 6: 16500 itens/s por 180 s
+        aceita 16513, enviada 16544, fila 0 para 0, instância 3 12%: ok
+      degrau 7: 18150 itens/s por 180 s
+        aceita 18146, enviada 18182, fila 0 para 2, instância 3 13%: ok
+      degrau 8: 19800 itens/s por 180 s
+        aceita 19798, enviada 18479, fila 4 para 90, instância 3 14%: saturado
+    [jaeger degraus rep2] descarregando e contando
+    [jaeger degraus rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/traces/jaeger/degraus/rep2
+    
+    vazão máxima: 18146 itens/s, parada por: saturado, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/traces/jaeger/degraus/rep2
+31/10 12:57:23   concluída em 25.1 min
+31/10 12:57:23 [68/400] faltam cerca de 90.5 h
+31/10 12:57:23 > ingestao loki 50pct rep2 (tentativa 1)
+    [loki 50pct rep2] 29250 itens/s por 720 s
+    [loki 50pct rep2] limpando o ambiente
+    [loki 50pct rep2] subindo cAdvisor e backend
+    [loki 50pct rep2] subindo o Collector com logs-loki.yaml
+    [loki 50pct rep2] aplicando a carga
+    [loki 50pct rep2] descarregando e contando
+    [loki 50pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/loki/50pct/rep2
+    [loki 50pct rep2] entregue 29057 de 29250/s, último minuto 29040/s, sustentada, perda 0.0%
+31/10 13:10:41   concluída em 13.3 min
+31/10 13:10:41 [69/400] faltam cerca de 90.3 h
+31/10 13:10:41 > ingestao zipkin 25pct rep2 (tentativa 1)
+    [zipkin 25pct rep2] 4125 itens/s por 720 s
+    [zipkin 25pct rep2] limpando o ambiente
+    [zipkin 25pct rep2] subindo cAdvisor e backend
+    [zipkin 25pct rep2] subindo o Collector com traces-zipkin.yaml
+    [zipkin 25pct rep2] aplicando a carga
+    [zipkin 25pct rep2] descarregando e contando
+    [zipkin 25pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/traces/zipkin/25pct/rep2
+    [zipkin 25pct rep2] entregue 4128 de 4125/s, último minuto 4126/s, sustentada, perda 0.0%
+31/10 13:23:40   concluída em 13.0 min
+31/10 13:23:40 [70/400] faltam cerca de 90.0 h
+31/10 13:23:40 > cardinalidade prometheus 1milhao rep2 (tentativa 1)
+    [prometheus 1milhao rep2] 1000000 séries, 66667 amostras/s por 720 s
+    [prometheus 1milhao rep2] limpando o ambiente
+    [prometheus 1milhao rep2] subindo cAdvisor e backend
+    [prometheus 1milhao rep2] aplicando a carga
+    [prometheus 1milhao rep2] descarregando e contando
+    [prometheus 1milhao rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/cardinalidade/metricas/prometheus/1milhao/rep2
+    [prometheus 1milhao rep2] entregue 66885 de 66667/s, sustentada, erros 0, séries guardadas 1000000 (confere), CPU 53%, memória máxima 3175 MiB
+31/10 13:36:19   concluída em 12.7 min
+31/10 13:36:19 [71/400] faltam cerca de 89.8 h
+31/10 13:36:19 > saturacao zipkin degraus rep2 (tentativa 1)
+    [zipkin degraus rep2] limpando o ambiente
+    [zipkin degraus rep2] subindo cAdvisor e backend
+    [zipkin degraus rep2] subindo o Collector com traces-zipkin.yaml
+    [zipkin degraus rep2] aplicando a carga
+      degrau 1: 24000 itens/s por 180 s
+        aceita 23942, enviada 23949, fila 2 para 1, instância 3 16%: ok
+      degrau 2: 28800 itens/s por 180 s
+        aceita 28793, enviada 28733, fila 1 para 1, instância 3 19%: ok
+      degrau 3: 33600 itens/s por 180 s
+        aceita 33596, enviada 33549, fila 1 para 2, instância 3 21%: ok
+      degrau 4: 38400 itens/s por 180 s
+        aceita 16726, enviada 0, fila 3 para 522, instância 3 22%: saturado
+    [zipkin degraus rep2] descarregando e contando
+    [zipkin degraus rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/traces/zipkin/degraus/rep2
+    
+    vazão máxima: 33596 itens/s, parada por: saturado, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/traces/zipkin/degraus/rep2
+31/10 13:49:41   memória esgotada em zipkin-zipkin-1 no degrau final, registrada no resumo
+31/10 13:49:41   concluída em 13.4 min
+31/10 13:49:41 [72/400] faltam cerca de 89.3 h
+31/10 13:49:41 > saturacao victoriametrics degraus rep2 (tentativa 1)
+    [victoriametrics degraus rep2] limpando o ambiente
+    [victoriametrics degraus rep2] subindo cAdvisor e backend
+    [victoriametrics degraus rep2] aplicando a carga
+      degrau 1: 1052632 amostras/s por 180 s (100000 séries a cada 95 ms)
+        aceita 1034767, gravada 1034767, erros 0, esperas 104, CPU do gerador 239%, instância 3 61%: ok
+      degrau 2: 1265823 amostras/s por 180 s (100000 séries a cada 79 ms)
+        aceita 1233684, gravada 1233648, erros 0, esperas 318, CPU do gerador 272%, instância 3 69%: ok
+      degrau 3: 1470588 amostras/s por 180 s (100000 séries a cada 68 ms)
+        aceita 1418882, gravada 1418845, erros 0, esperas 425, CPU do gerador 304%, instância 3 77%: ok
+      degrau 4: 1666667 amostras/s por 180 s (100000 séries a cada 60 ms)
+        aceita 1581969, gravada 1582005, erros 0, esperas 869, CPU do gerador 333%, instância 3 84%: saturado
+    [victoriametrics degraus rep2] descarregando e contando
+    [victoriametrics degraus rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/metricas/victoriametrics/degraus/rep2
+    
+    vazão máxima: 1418882 itens/s, parada por: saturado, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/metricas/victoriametrics/degraus/rep2
+31/10 14:02:00   concluída em 12.3 min
+31/10 14:02:00 [73/400] faltam cerca de 88.8 h
+31/10 14:02:00 > ingestao loki 75pct rep2 (tentativa 1)
+    [loki 75pct rep2] 43875 itens/s por 720 s
+    [loki 75pct rep2] limpando o ambiente
+    [loki 75pct rep2] subindo cAdvisor e backend
+    [loki 75pct rep2] subindo o Collector com logs-loki.yaml
+    [loki 75pct rep2] aplicando a carga
+    [loki 75pct rep2] descarregando e contando
+    [loki 75pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/loki/75pct/rep2
+    [loki 75pct rep2] entregue 43462 de 43875/s, último minuto 43464/s, sustentada, perda -0.052%
+31/10 14:15:19   concluída em 13.3 min
+31/10 14:15:19 [74/400] faltam cerca de 88.5 h
+31/10 14:15:19 > ingestao jaeger 25pct rep2 (tentativa 1)
+    [jaeger 25pct rep2] 4125 itens/s por 720 s
+    [jaeger 25pct rep2] limpando o ambiente
+    [jaeger 25pct rep2] subindo cAdvisor e backend
+    [jaeger 25pct rep2] subindo o Collector com traces-jaeger.yaml
+    [jaeger 25pct rep2] aplicando a carga
+    [jaeger 25pct rep2] descarregando e contando
+    [jaeger 25pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/traces/jaeger/25pct/rep2
+    [jaeger 25pct rep2] entregue 4129 de 4125/s, último minuto 4124/s, sustentada, perda 0.0%
+31/10 14:28:21   concluída em 13.0 min
+31/10 14:28:21 [75/400] faltam cerca de 88.3 h
+31/10 14:28:21 > realista loki 50usuarios rep2 (tentativa 1)
+    [loki 50usuarios rep2] limpando o ambiente
+    [loki 50usuarios rep2] subindo cAdvisor e backend
+    [loki 50usuarios rep2] subindo a Demo
+    [loki 50usuarios rep2] aplicando a carga
+    [loki 50usuarios rep2] descarregando, contando e medindo o disco
+    [loki 50usuarios rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/realista/logs/loki/50usuarios/rep2
+    [loki 50usuarios rep2] enviados 150383, armazenados 150383, perda 0.0%, disco 16716 KiB, 113.82 bytes por item, falhas do Locust 1
+31/10 14:46:14   concluída em 17.9 min
+31/10 14:46:14 [76/400] faltam cerca de 88.0 h
+31/10 14:46:14 > ingestao zipkin 50pct rep2 (tentativa 1)
+    [zipkin 50pct rep2] 8250 itens/s por 720 s
+    [zipkin 50pct rep2] limpando o ambiente
+    [zipkin 50pct rep2] subindo cAdvisor e backend
+    [zipkin 50pct rep2] subindo o Collector com traces-zipkin.yaml
+    [zipkin 50pct rep2] aplicando a carga
+    [zipkin 50pct rep2] descarregando e contando
+    [zipkin 50pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/traces/zipkin/50pct/rep2
+    [zipkin 50pct rep2] entregue 8256 de 8250/s, último minuto 8262/s, sustentada, perda 0.0%
+31/10 14:59:14   concluída em 13.0 min
+31/10 14:59:14 [77/400] faltam cerca de 87.7 h
+31/10 14:59:14 > ingestao elasticsearch 75pct rep2 (tentativa 1)
+    [elasticsearch 75pct rep2] 43875 itens/s por 720 s
+    [elasticsearch 75pct rep2] limpando o ambiente
+    [elasticsearch 75pct rep2] subindo cAdvisor e backend
+    [elasticsearch 75pct rep2] subindo o Collector com logs-es.yaml
+    [elasticsearch 75pct rep2] aplicando a carga
+    [elasticsearch 75pct rep2] descarregando e contando
+    [elasticsearch 75pct rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/elasticsearch/75pct/rep2
+    [elasticsearch 75pct rep2] entregue 43475 de 43875/s, último minuto 43481/s, sustentada, perda 0.0%
+31/10 15:12:12   concluída em 13.0 min
+31/10 15:12:12 [78/400] faltam cerca de 87.5 h
+31/10 15:12:12 > saturacao prometheus degraus rep2 (tentativa 1)
+    [prometheus degraus rep2] limpando o ambiente
+    [prometheus degraus rep2] subindo cAdvisor e backend
+    [prometheus degraus rep2] aplicando a carga
+      degrau 1: 319489 amostras/s por 180 s (100000 séries a cada 313 ms)
+        aceita 319479, gravada 319479, erros 0, esperas 0, CPU do gerador 108%, instância 3 28%: ok
+      degrau 2: 383142 amostras/s por 180 s (100000 séries a cada 261 ms)
+        aceita 383291, gravada 383291, erros 0, esperas 0, CPU do gerador 120%, instância 3 31%: ok
+      degrau 3: 446429 amostras/s por 180 s (100000 séries a cada 224 ms)
+        aceita 446498, gravada 446498, erros 0, esperas 0, CPU do gerador 132%, instância 3 34%: ok
+      degrau 4: 510204 amostras/s por 180 s (100000 séries a cada 196 ms)
+        aceita 510168, gravada 510168, erros 0, esperas 0, CPU do gerador 146%, instância 3 37%: ok
+      degrau 5: 574713 amostras/s por 180 s (100000 séries a cada 174 ms)
+        aceita 575080, gravada 575080, erros 0, esperas 0, CPU do gerador 156%, instância 3 40%: ok
+      degrau 6: 636943 amostras/s por 180 s (100000 séries a cada 157 ms)
+        aceita 636859, gravada 636859, erros 0, esperas 0, CPU do gerador 170%, instância 3 44%: ok
+      degrau 7: 704225 amostras/s por 180 s (100000 séries a cada 142 ms)
+        aceita 647857, gravada 647857, erros 0, esperas 0, CPU do gerador 176%, instância 3 45%: saturado
+    [prometheus degraus rep2] descarregando e contando
+    [prometheus degraus rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/metricas/prometheus/degraus/rep2
+    
+    vazão máxima: 636859 itens/s, parada por: saturado, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/metricas/prometheus/degraus/rep2
+31/10 15:32:53   concluída em 20.7 min
+31/10 15:32:53 [79/400] faltam cerca de 87.0 h
+31/10 15:32:53 > cardinalidade victoriametrics 1milhao rep2 (tentativa 1)
+    [victoriametrics 1milhao rep2] 1000000 séries, 66667 amostras/s por 720 s
+    [victoriametrics 1milhao rep2] limpando o ambiente
+    [victoriametrics 1milhao rep2] subindo cAdvisor e backend
+    [victoriametrics 1milhao rep2] aplicando a carga
+    [victoriametrics 1milhao rep2] descarregando e contando
+    [victoriametrics 1milhao rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/cardinalidade/metricas/victoriametrics/1milhao/rep2
+    [victoriametrics 1milhao rep2] entregue 67157 de 66667/s, sustentada, erros 0, séries guardadas 1000000 (confere), CPU 13%, memória máxima 919 MiB
+31/10 15:45:24   concluída em 12.5 min
+31/10 15:45:24 [80/400] faltam cerca de 86.8 h
+31/10 15:45:24 > saturacao loki degraus rep2 (tentativa 1)
+    [loki degraus rep2] limpando o ambiente
+    [loki degraus rep2] subindo cAdvisor e backend
+    [loki degraus rep2] subindo o Collector com logs-loki.yaml
+    [loki degraus rep2] aplicando a carga
+      degrau 1: 60000 itens/s por 180 s
+        aceita 59539, enviada 59586, fila 1 para 1, instância 3 28%: ok
+      degrau 2: 72000 itens/s por 180 s
+        aceita 71076, enviada 71510, fila 2 para 2, instância 3 32%: ok
+      degrau 3: 84000 itens/s por 180 s
+        aceita 83194, enviada 82982, fila 3 para 8, instância 3 38%: ok
+      degrau 4: 96000 itens/s por 180 s
+        aceita 94608, enviada 104141, fila 2 para 2, instância 3 43%: ok
+      degrau 5: 108000 itens/s por 180 s
+        aceita 29969, enviada 39481, fila 44 para 395, instância 3 33%: recusado
+    [loki degraus rep2] descarregando e contando
+    [loki degraus rep2] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/logs/loki/degraus/rep2
+    
+    vazão máxima: 94608 itens/s, parada por: recusado, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/logs/loki/degraus/rep2
+31/10 16:02:11   concluída em 16.8 min
+31/10 16:02:11 [81/400] faltam cerca de 86.3 h
+31/10 16:02:11 > ingestao loki 50pct rep3 (tentativa 1)
+    [loki 50pct rep3] 29250 itens/s por 720 s
+    [loki 50pct rep3] limpando o ambiente
+    [loki 50pct rep3] subindo cAdvisor e backend
+    [loki 50pct rep3] subindo o Collector com logs-loki.yaml
+    [loki 50pct rep3] aplicando a carga
+    [loki 50pct rep3] descarregando e contando
+    [loki 50pct rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/loki/50pct/rep3
+    [loki 50pct rep3] entregue 29052 de 29250/s, último minuto 29064/s, sustentada, perda 0.0%
+31/10 16:15:20   concluída em 13.2 min
+31/10 16:15:20 [82/400] faltam cerca de 86.0 h
+31/10 16:15:20 > ingestao prometheus 25pct rep3 (tentativa 1)
+    [prometheus 25pct rep3] 159500 itens/s por 720 s
+    [prometheus 25pct rep3] limpando o ambiente
+    [prometheus 25pct rep3] subindo cAdvisor e backend
+    [prometheus 25pct rep3] aplicando a carga
+    [prometheus 25pct rep3] descarregando e contando
+    [prometheus 25pct rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/metricas/prometheus/25pct/rep3
+    [prometheus 25pct rep3] entregue 159461 de 159490/s, último minuto 159314/s, sustentada, perda sem Collector
+31/10 16:27:53   concluída em 12.5 min
+31/10 16:27:53 [83/400] faltam cerca de 85.8 h
+31/10 16:27:53 > saturacao zipkin degraus rep3 (tentativa 1)
+    [zipkin degraus rep3] limpando o ambiente
+    [zipkin degraus rep3] subindo cAdvisor e backend
+    [zipkin degraus rep3] subindo o Collector com traces-zipkin.yaml
+    [zipkin degraus rep3] aplicando a carga
+      degrau 1: 24000 itens/s por 180 s
+        aceita 23937, enviada 23948, fila 0 para 1, instância 3 16%: ok
+      degrau 2: 28800 itens/s por 180 s
+        aceita 28794, enviada 28723, fila 1 para 1, instância 3 19%: ok
+      degrau 3: 33600 itens/s por 180 s
+        aceita 33599, enviada 33299, fila 1 para 3, instância 3 21%: ok
+      degrau 4: 38400 itens/s por 180 s
+    Traceback (most recent call last):
+      File "/home/ubuntu/comparacao-backends-observabilidade/orquestrador/saturacao.py", line 137, in rodar_degraus
+        processo.wait(timeout=max(1, limite - time.time()))
+        ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/usr/lib/python3.14/subprocess.py", line 1279, in wait
+        return self._wait(timeout=timeout)
+               ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+      File "/usr/lib/python3.14/subprocess.py", line 2076, in _wait
+        raise TimeoutExpired(self.args, timeout)
+    subprocess.TimeoutExpired: Command '['docker', 'run', '--rm', '--name', 'tcc-gerador-1', '--network', 'tcc', '--add-host', 'loki:172.31.3.73', '--add-host', 'elasticsearch:172.31.3.73', '--add-host', 'jaeger:172.31.3.73', '--add-host', 'zipkin:172.31.3.73', '--add-host', 'prometheus:172.31.3.73', '--add-host', 'victoriametrics:172.31.3.73', '--add-host', 'otelcol:172.31.1.198', 'ghcr.io/open-telemetry/opentelemetry-collector-contrib/telemetrygen:v0.159.0', 'traces', '--rate', '960', '--workers', '5', '--duration', '180s', '--service', 'frontend-proxy', '--otlp-attributes', 'service.namespace="opentelemetry-demo"', '--otlp-attributes', 'service.version="3.1.0"', '--otlp-attributes', 'deployment.environment.name="experimento"', '--otlp-attributes', 'host.name="tcc-carga"', '--otlp-attributes', 'host.arch="amd64"', '--otlp-attributes', 'os.type="linux"', '--otlp-attributes', 'os.description="Ubuntu 26.04 LTS"', '--otlp-attributes', 'process.pid="1"', '--otlp-attributes', 'process.executable.name="telemetrygen"', '--otlp-attributes', 'process.runtime.name="go"', '--otlp-attributes', 'process.runtime.version="go1.24"', '--otlp-attributes', 'telemetry.sdk.name="opentelemetry"', '--otlp-attributes', 'telemetry.sdk.language="go"', '--otlp-attributes', 'telemetry.sdk.version="1.38.0"', '--otlp-attributes', 'container.id="tcc-gerador"', '--otlp-attributes', 'cloud.provider="aws"', '--child-spans', '4', '--telemetry-attributes', 'http.request.method="GET"', '--telemetry-attributes', 'http.response.status_code="200"', '--telemetry-attributes', 'http.route="/api/products/{id}"', '--telemetry-attributes', 'url.path="/api/products/OLJCESPC7Z"', '--telemetry-attributes', 'server.address="frontend-proxy"', '--telemetry-attributes', 'network.protocol.version="1.1"', '--telemetry-attributes', 'user_agent.original="python-requests/2.32.3"', '--telemetry-attributes', 'app.product.id="OLJCESPC7Z"', '--otlp-endpoint', 'otelcol:4317', '--otlp-insecure']' timed out after 69.85796618461609 seconds
+    
+    During handling of the above exception, another exception occurred:
+    
+    Traceback (most recent call last):
+      File "/home/ubuntu/comparacao-backends-observabilidade/orquestrador/saturacao.py", line 341, in <module>
+        main()
+        ~~~~^^
+      File "/home/ubuntu/comparacao-backends-observabilidade/orquestrador/saturacao.py", line 336, in main
+        executar_saturacao(args.ferramenta, args.experimento, f"degraus{sufixo}", args.repeticao,
+        ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           taxas, args.degrau or 180)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/home/ubuntu/comparacao-backends-observabilidade/orquestrador/saturacao.py", line 302, in executar_saturacao
+        executar(execucao, carga, completar=completar)
+        ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/home/ubuntu/comparacao-backends-observabilidade/orquestrador/execucao.py", line 176, in executar
+        carga()
+        ~~~~~^^
+      File "/home/ubuntu/comparacao-backends-observabilidade/orquestrador/saturacao.py", line 295, in carga
+        conclusao.update(rodar_degraus(par, taxas, duracao, execucao.pasta))
+                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/home/ubuntu/comparacao-backends-observabilidade/orquestrador/saturacao.py", line 140, in rodar_degraus
+        raise RuntimeError(f"os geradores não terminaram no degrau {numero}, "
+                           f"ver gerador_degrau{numero}.log")
+    RuntimeError: os geradores não terminaram no degrau 4, ver gerador_degrau4.log
+31/10 16:41:31   falha, sem resumo.json
+31/10 16:41:31   pasta anterior movida para _falhas/saturacao/traces/zipkin/degraus/rep3-falha-20261031-164131
+31/10 16:42:31 > saturacao zipkin degraus rep3 (tentativa 2)
+    [zipkin degraus rep3] limpando o ambiente
+    [zipkin degraus rep3] subindo cAdvisor e backend
+    [zipkin degraus rep3] subindo o Collector com traces-zipkin.yaml
+    [zipkin degraus rep3] aplicando a carga
+      degrau 1: 24000 itens/s por 180 s
+        aceita 23939, enviada 23943, fila 1 para 1, instância 3 16%: ok
+      degrau 2: 28800 itens/s por 180 s
+        aceita 28793, enviada 28826, fila 1 para 1, instância 3 19%: ok
+      degrau 3: 33600 itens/s por 180 s
+        aceita 33595, enviada 33559, fila 1 para 1, instância 3 22%: ok
+      degrau 4: 38400 itens/s por 180 s
+        aceita 26308, enviada 0, fila 2 para 524, instância 3 22%: saturado
+    [zipkin degraus rep3] descarregando e contando
+    [zipkin degraus rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/traces/zipkin/degraus/rep3
+    
+    vazão máxima: 33595 itens/s, parada por: saturado, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/traces/zipkin/degraus/rep3
+31/10 16:56:31   concluída em 14.0 min
+31/10 16:56:31 [84/400] faltam cerca de 85.2 h
+31/10 16:56:31 > realista victoriametrics 50usuarios rep3 (tentativa 1)
+    [victoriametrics 50usuarios rep3] limpando o ambiente
+    [victoriametrics 50usuarios rep3] subindo cAdvisor e backend
+    [victoriametrics 50usuarios rep3] subindo a Demo
+    [victoriametrics 50usuarios rep3] aplicando a carga
+    [victoriametrics 50usuarios rep3] descarregando, contando e medindo o disco
+    [victoriametrics 50usuarios rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/realista/metricas/victoriametrics/50usuarios/rep3
+    [victoriametrics 50usuarios rep3] enviados 111110, armazenados 6338, perda -, disco 2752 KiB, 25.36 bytes por item, falhas do Locust 0
+31/10 17:13:55   concluída em 17.4 min
+31/10 17:13:55 [85/400] faltam cerca de 85.0 h
+31/10 17:13:55 > ingestao loki 75pct rep3 (tentativa 1)
+    [loki 75pct rep3] 43875 itens/s por 720 s
+    [loki 75pct rep3] limpando o ambiente
+    [loki 75pct rep3] subindo cAdvisor e backend
+    [loki 75pct rep3] subindo o Collector com logs-loki.yaml
+    [loki 75pct rep3] aplicando a carga
+    [loki 75pct rep3] descarregando e contando
+    [loki 75pct rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/loki/75pct/rep3
+    [loki 75pct rep3] entregue 43452 de 43875/s, último minuto 43350/s, sustentada, perda -0.079%
+31/10 17:27:10   concluída em 13.3 min
+31/10 17:27:10 [86/400] faltam cerca de 84.7 h
+31/10 17:27:10 > cardinalidade prometheus 100mil rep3 (tentativa 1)
+    [prometheus 100mil rep3] 100000 séries, 66667 amostras/s por 720 s
+    [prometheus 100mil rep3] limpando o ambiente
+    [prometheus 100mil rep3] subindo cAdvisor e backend
+    [prometheus 100mil rep3] aplicando a carga
+    [prometheus 100mil rep3] descarregando e contando
+    [prometheus 100mil rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/cardinalidade/metricas/prometheus/100mil/rep3
+    [prometheus 100mil rep3] entregue 66650 de 66667/s, sustentada, erros 0, séries guardadas 100000 (confere), CPU 39%, memória máxima 542 MiB
+31/10 17:39:40   concluída em 12.5 min
+31/10 17:39:40 [87/400] faltam cerca de 84.5 h
+31/10 17:39:40 > ingestao elasticsearch 25pct rep3 (tentativa 1)
+    [elasticsearch 25pct rep3] 14625 itens/s por 720 s
+    [elasticsearch 25pct rep3] limpando o ambiente
+    [elasticsearch 25pct rep3] subindo cAdvisor e backend
+    [elasticsearch 25pct rep3] subindo o Collector com logs-es.yaml
+    [elasticsearch 25pct rep3] aplicando a carga
+    [elasticsearch 25pct rep3] descarregando e contando
+    [elasticsearch 25pct rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/elasticsearch/25pct/rep3
+    [elasticsearch 25pct rep3] entregue 14537 de 14625/s, último minuto 14564/s, sustentada, perda 0.0%
+31/10 17:52:35   concluída em 12.9 min
+31/10 17:52:35 [88/400] faltam cerca de 84.2 h
+31/10 17:52:35 > realista jaeger 50usuarios rep3 (tentativa 1)
+    [jaeger 50usuarios rep3] limpando o ambiente
+    [jaeger 50usuarios rep3] subindo cAdvisor e backend
+    [jaeger 50usuarios rep3] subindo a Demo
+    [jaeger 50usuarios rep3] aplicando a carga
+    [jaeger 50usuarios rep3] descarregando, contando e medindo o disco
+    [jaeger 50usuarios rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/realista/traces/jaeger/50usuarios/rep3
+    [jaeger 50usuarios rep3] enviados 502755, armazenados 502755, perda 0.0%, disco 585556 KiB, 1192.65 bytes por item, falhas do Locust 0
+31/10 18:09:58   concluída em 17.4 min
+31/10 18:09:58 [89/400] faltam cerca de 83.9 h
+31/10 18:09:58 > ingestao victoriametrics 75pct rep3 (tentativa 1)
+    [victoriametrics 75pct rep3] 478500 itens/s por 720 s
+    [victoriametrics 75pct rep3] limpando o ambiente
+    [victoriametrics 75pct rep3] subindo cAdvisor e backend
+    [victoriametrics 75pct rep3] aplicando a carga
+    [victoriametrics 75pct rep3] descarregando e contando
+    [victoriametrics 75pct rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/metricas/victoriametrics/75pct/rep3
+    [victoriametrics 75pct rep3] entregue 478477 de 478469/s, último minuto 478880/s, sustentada, perda sem Collector
+31/10 18:22:31   concluída em 12.5 min
+31/10 18:22:31 [90/400] faltam cerca de 83.7 h
+31/10 18:22:31 > ingestao jaeger 50pct rep3 (tentativa 1)
+    [jaeger 50pct rep3] 8250 itens/s por 720 s
+    [jaeger 50pct rep3] limpando o ambiente
+    [jaeger 50pct rep3] subindo cAdvisor e backend
+    [jaeger 50pct rep3] subindo o Collector com traces-jaeger.yaml
+    [jaeger 50pct rep3] aplicando a carga
+    [jaeger 50pct rep3] descarregando e contando
+    [jaeger 50pct rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/traces/jaeger/50pct/rep3
+    [jaeger 50pct rep3] entregue 8255 de 8250/s, último minuto 8258/s, sustentada, perda 0.0%
+31/10 18:35:31   concluída em 13.0 min
+31/10 18:35:31 [91/400] faltam cerca de 83.4 h
+31/10 18:35:31 > saturacao victoriametrics degraus rep3 (tentativa 1)
+    [victoriametrics degraus rep3] limpando o ambiente
+    [victoriametrics degraus rep3] subindo cAdvisor e backend
+    [victoriametrics degraus rep3] aplicando a carga
+      degrau 1: 1052632 amostras/s por 180 s (100000 séries a cada 95 ms)
+        aceita 1034098, gravada 1034098, erros 0, esperas 108, CPU do gerador 241%, instância 3 61%: ok
+      degrau 2: 1265823 amostras/s por 180 s (100000 séries a cada 79 ms)
+        aceita 1231872, gravada 1231872, erros 0, esperas 292, CPU do gerador 274%, instância 3 70%: ok
+      degrau 3: 1470588 amostras/s por 180 s (100000 séries a cada 68 ms)
+        aceita 1420182, gravada 1420182, erros 0, esperas 494, CPU do gerador 306%, instância 3 78%: ok
+      degrau 4: 1666667 amostras/s por 180 s (100000 séries a cada 60 ms)
+        aceita 1586230, gravada 1586230, erros 0, esperas 767, CPU do gerador 332%, instância 3 84%: ok
+      degrau 5: 1886792 amostras/s por 180 s (100000 séries a cada 53 ms)
+        aceita 1740141, gravada 1740177, erros 0, esperas 846, CPU do gerador 356%, instância 3 90%: gerador_limitado
+    [victoriametrics degraus rep3] descarregando e contando
+    [victoriametrics degraus rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/metricas/victoriametrics/degraus/rep3
+    
+    vazão máxima: 1586230 itens/s, parada por: gerador_limitado, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/metricas/victoriametrics/degraus/rep3
+31/10 18:50:21   concluída em 14.8 min
+31/10 18:50:21 [92/400] faltam cerca de 82.9 h
+31/10 18:50:21 > cardinalidade prometheus 500mil rep3 (tentativa 1)
+    [prometheus 500mil rep3] 500000 séries, 66667 amostras/s por 720 s
+    [prometheus 500mil rep3] limpando o ambiente
+    [prometheus 500mil rep3] subindo cAdvisor e backend
+    [prometheus 500mil rep3] aplicando a carga
+    [prometheus 500mil rep3] descarregando e contando
+    [prometheus 500mil rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/cardinalidade/metricas/prometheus/500mil/rep3
+    [prometheus 500mil rep3] entregue 67106 de 66667/s, sustentada, erros 0, séries guardadas 500000 (confere), CPU 49%, memória máxima 1881 MiB
+31/10 19:02:54   concluída em 12.5 min
+31/10 19:02:54 [93/400] faltam cerca de 82.7 h
+31/10 19:02:54 > consulta loki fixo rep3 (tentativa 1)
+    [loki fixo rep3] limpando o ambiente
+    [loki fixo rep3] subindo cAdvisor e backend
+    [loki fixo rep3] subindo o Collector com consulta-loki.yaml
+    [loki fixo rep3] aplicando a carga
+    [loki fixo rep3] 1000000 itens guardados em 6 s, acomodando e consultando
+    [loki fixo rep3] descarregando e contando
+    [loki fixo rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/consulta/logs/loki/fixo/rep3
+    [loki fixo rep3] aquecimento de 20 repetições
+    [loki fixo rep3] filtro_rotulo: 30 repetições, 0 falhas, mediana 10.3 ms, p95 10.8 ms, variação -1.3%
+    [loki fixo rep3] busca_textual: 30 repetições, 0 falhas, mediana 319.2 ms, p95 389.2 ms, variação -18.6%
+31/10 19:04:10   concluída em 1.3 min
+31/10 19:04:10 [94/400] faltam cerca de 82.7 h
+31/10 19:04:10 > ingestao loki 25pct rep3 (tentativa 1)
+    [loki 25pct rep3] 14625 itens/s por 720 s
+    [loki 25pct rep3] limpando o ambiente
+    [loki 25pct rep3] subindo cAdvisor e backend
+    [loki 25pct rep3] subindo o Collector com logs-loki.yaml
+    [loki 25pct rep3] aplicando a carga
+    [loki 25pct rep3] descarregando e contando
+    [loki 25pct rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/loki/25pct/rep3
+    [loki 25pct rep3] entregue 14533 de 14625/s, último minuto 14536/s, sustentada, perda 0.0%
+31/10 19:17:12   concluída em 13.0 min
+31/10 19:17:12 [95/400] faltam cerca de 82.4 h
+31/10 19:17:12 > realista loki 50usuarios rep3 (tentativa 1)
+    [loki 50usuarios rep3] limpando o ambiente
+    [loki 50usuarios rep3] subindo cAdvisor e backend
+    [loki 50usuarios rep3] subindo a Demo
+    [loki 50usuarios rep3] aplicando a carga
+    [loki 50usuarios rep3] descarregando, contando e medindo o disco
+    [loki 50usuarios rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/realista/logs/loki/50usuarios/rep3
+    [loki 50usuarios rep3] enviados 151226, armazenados 151226, perda 0.0%, disco 93076 KiB, 630.25 bytes por item, falhas do Locust 1
+31/10 19:34:30   concluída em 17.3 min
+31/10 19:34:30 [96/400] faltam cerca de 82.1 h
+31/10 19:34:30 > saturacao loki degraus rep3 (tentativa 1)
+    [loki degraus rep3] limpando o ambiente
+    [loki degraus rep3] subindo cAdvisor e backend
+    [loki degraus rep3] subindo o Collector com logs-loki.yaml
+    [loki degraus rep3] aplicando a carga
+      degrau 1: 60000 itens/s por 180 s
+        aceita 59516, enviada 59447, fila 1 para 1, instância 3 28%: ok
+      degrau 2: 72000 itens/s por 180 s
+        aceita 71111, enviada 71064, fila 2 para 2, instância 3 32%: ok
+      degrau 3: 84000 itens/s por 180 s
+        aceita 83182, enviada 82832, fila 2 para 4, instância 3 38%: ok
+      degrau 4: 96000 itens/s por 180 s
+        aceita 94622, enviada 104730, fila 14 para 3, instância 3 42%: ok
+      degrau 5: 108000 itens/s por 180 s
+        aceita 27818, enviada 41566, fila 46 para 380, instância 3 33%: recusado
+    [loki degraus rep3] descarregando e contando
+    [loki degraus rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/logs/loki/degraus/rep3
+    
+    vazão máxima: 94622 itens/s, parada por: recusado, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/logs/loki/degraus/rep3
+31/10 19:51:14   concluída em 16.7 min
+31/10 19:51:14 [97/400] faltam cerca de 81.6 h
+31/10 19:51:14 > ingestao elasticsearch 50pct rep3 (tentativa 1)
+    [elasticsearch 50pct rep3] 29250 itens/s por 720 s
+    [elasticsearch 50pct rep3] limpando o ambiente
+    [elasticsearch 50pct rep3] subindo cAdvisor e backend
+    [elasticsearch 50pct rep3] subindo o Collector com logs-es.yaml
+    [elasticsearch 50pct rep3] aplicando a carga
+    [elasticsearch 50pct rep3] descarregando e contando
+    [elasticsearch 50pct rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/elasticsearch/50pct/rep3
+    [elasticsearch 50pct rep3] entregue 29061 de 29250/s, último minuto 29071/s, sustentada, perda 0.0%
+31/10 20:04:07   concluída em 12.9 min
+31/10 20:04:07 [98/400] faltam cerca de 81.4 h
+31/10 20:04:07 > cardinalidade victoriametrics 100mil rep3 (tentativa 1)
+    [victoriametrics 100mil rep3] 100000 séries, 66667 amostras/s por 720 s
+    [victoriametrics 100mil rep3] limpando o ambiente
+    [victoriametrics 100mil rep3] subindo cAdvisor e backend
+    [victoriametrics 100mil rep3] aplicando a carga
+    [victoriametrics 100mil rep3] descarregando e contando
+    [victoriametrics 100mil rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/cardinalidade/metricas/victoriametrics/100mil/rep3
+    [victoriametrics 100mil rep3] entregue 66663 de 66667/s, sustentada, erros 0, séries guardadas 100000 (confere), CPU 12%, memória máxima 180 MiB
+31/10 20:16:39   concluída em 12.5 min
+31/10 20:16:39 [99/400] faltam cerca de 81.2 h
+31/10 20:16:39 > ingestao jaeger 75pct rep3 (tentativa 1)
+    [jaeger 75pct rep3] 12375 itens/s por 720 s
+    [jaeger 75pct rep3] limpando o ambiente
+    [jaeger 75pct rep3] subindo cAdvisor e backend
+    [jaeger 75pct rep3] subindo o Collector com traces-jaeger.yaml
+    [jaeger 75pct rep3] aplicando a carga
+    [jaeger 75pct rep3] descarregando e contando
+    [jaeger 75pct rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/traces/jaeger/75pct/rep3
+    [jaeger 75pct rep3] entregue 12368 de 12375/s, último minuto 12381/s, sustentada, perda 0.0%
+31/10 20:29:38   concluída em 13.0 min
+31/10 20:29:38 [100/400] faltam cerca de 80.9 h
+31/10 20:29:38 > ingestao zipkin 25pct rep3 (tentativa 1)
+    [zipkin 25pct rep3] 4125 itens/s por 720 s
+    [zipkin 25pct rep3] limpando o ambiente
+    [zipkin 25pct rep3] subindo cAdvisor e backend
+    [zipkin 25pct rep3] subindo o Collector com traces-zipkin.yaml
+    [zipkin 25pct rep3] aplicando a carga
+    [zipkin 25pct rep3] descarregando e contando
+    [zipkin 25pct rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/traces/zipkin/25pct/rep3
+    [zipkin 25pct rep3] entregue 4128 de 4125/s, último minuto 4128/s, sustentada, perda 0.0%
+31/10 20:42:40   concluída em 13.0 min
+31/10 20:42:40 [101/400] faltam cerca de 80.7 h
+31/10 20:42:40 > ingestao elasticsearch 75pct rep3 (tentativa 1)
+    [elasticsearch 75pct rep3] 43875 itens/s por 720 s
+    [elasticsearch 75pct rep3] limpando o ambiente
+    [elasticsearch 75pct rep3] subindo cAdvisor e backend
+    [elasticsearch 75pct rep3] subindo o Collector com logs-es.yaml
+    [elasticsearch 75pct rep3] aplicando a carga
+    [elasticsearch 75pct rep3] descarregando e contando
+    [elasticsearch 75pct rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/logs/elasticsearch/75pct/rep3
+    [elasticsearch 75pct rep3] entregue 43463 de 43875/s, último minuto 43459/s, sustentada, perda 0.0%
+31/10 20:55:38   concluída em 13.0 min
+31/10 20:55:38 [102/400] faltam cerca de 80.4 h
+31/10 20:55:38 > ingestao prometheus 50pct rep3 (tentativa 1)
+    [prometheus 50pct rep3] 319000 itens/s por 720 s
+    [prometheus 50pct rep3] limpando o ambiente
+    [prometheus 50pct rep3] subindo cAdvisor e backend
+    [prometheus 50pct rep3] aplicando a carga
+    [prometheus 50pct rep3] descarregando e contando
+    [prometheus 50pct rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/ingestao/metricas/prometheus/50pct/rep3
+    [prometheus 50pct rep3] entregue 319480 de 319489/s, último minuto 319524/s, sustentada, perda sem Collector
+31/10 21:08:14   concluída em 12.6 min
+31/10 21:08:14 [103/400] faltam cerca de 80.1 h
+31/10 21:08:14 > realista elasticsearch 50usuarios rep3 (tentativa 1)
+    [elasticsearch 50usuarios rep3] limpando o ambiente
+    [elasticsearch 50usuarios rep3] subindo cAdvisor e backend
+    [elasticsearch 50usuarios rep3] subindo a Demo
+    [elasticsearch 50usuarios rep3] aplicando a carga
+    [elasticsearch 50usuarios rep3] descarregando, contando e medindo o disco
+    [elasticsearch 50usuarios rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/realista/logs/elasticsearch/50usuarios/rep3
+    [elasticsearch 50usuarios rep3] enviados 148021, armazenados 148021, perda 0.0%, disco 50304 KiB, 348.0 bytes por item, falhas do Locust 1
+31/10 21:25:34   concluída em 17.3 min
+31/10 21:25:34 [104/400] faltam cerca de 79.8 h
+31/10 21:25:34 > saturacao elasticsearch degraus rep3 (tentativa 1)
+    [elasticsearch degraus rep3] limpando o ambiente
+    [elasticsearch degraus rep3] subindo cAdvisor e backend
+    [elasticsearch degraus rep3] subindo o Collector com logs-es.yaml
+    [elasticsearch degraus rep3] aplicando a carga
+      degrau 1: 29250 itens/s por 180 s
+        aceita 29074, enviada 29068, fila 1 para 1, instância 3 16%: ok
+      degrau 2: 35100 itens/s por 180 s
+        aceita 34920, enviada 34816, fila 1 para 2, instância 3 18%: ok
+      degrau 3: 40950 itens/s por 180 s
+        aceita 40659, enviada 40697, fila 2 para 3, instância 3 20%: ok
+      degrau 4: 46800 itens/s por 180 s
+        aceita 46354, enviada 46516, fila 2 para 2, instância 3 23%: ok
+      degrau 5: 52650 itens/s por 180 s
+        aceita 52193, enviada 52142, fila 3 para 3, instância 3 25%: ok
+      degrau 6: 58500 itens/s por 180 s
+        aceita 57719, enviada 57805, fila 4 para 3, instância 3 26%: ok
+      degrau 7: 64350 itens/s por 180 s
+        aceita 63248, enviada 63127, fila 3 para 4, instância 3 28%: ok
+      degrau 8: 70200 itens/s por 180 s
+        aceita 67372, enviada 67190, fila 9 para 4, instância 3 30%: ok
+      degrau 9: 76050 itens/s por 180 s
+        aceita 64111, enviada 64055, fila 10 para 10, instância 3 30%: saturado
+    [elasticsearch degraus rep3] descarregando e contando
+    [elasticsearch degraus rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/logs/elasticsearch/degraus/rep3
+    
+    vazão máxima: 67372 itens/s, parada por: saturado, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/saturacao/logs/elasticsearch/degraus/rep3
+31/10 21:53:36   concluída em 28.0 min
+31/10 21:53:36 [105/400] faltam cerca de 79.3 h
+31/10 21:53:36 > realista prometheus 50usuarios rep3 (tentativa 1)
+    [prometheus 50usuarios rep3] limpando o ambiente
+    [prometheus 50usuarios rep3] subindo cAdvisor e backend
+    [prometheus 50usuarios rep3] subindo a Demo
+    [prometheus 50usuarios rep3] aplicando a carga
+    [prometheus 50usuarios rep3] descarregando, contando e medindo o disco
+    [prometheus 50usuarios rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/realista/metricas/prometheus/50usuarios/rep3
+    [prometheus 50usuarios rep3] enviados 111208, armazenados 6465, perda -, disco 1284 KiB, 11.82 bytes por item, falhas do Locust 3
+31/10 22:10:09   concluída em 16.5 min
+31/10 22:10:09 [106/400] faltam cerca de 79.0 h
+31/10 22:10:09 > cardinalidade victoriametrics 500mil rep3 (tentativa 1)
+    [victoriametrics 500mil rep3] 500000 séries, 66667 amostras/s por 720 s
+    [victoriametrics 500mil rep3] limpando o ambiente
+    [victoriametrics 500mil rep3] subindo cAdvisor e backend
+    [victoriametrics 500mil rep3] aplicando a carga
+    [victoriametrics 500mil rep3] descarregando e contando
+    [victoriametrics 500mil rep3] concluída, resultados em /home/ubuntu/comparacao-backends-observabilidade/resultados/cardinalidade/metricas/victoriametrics/500mil/rep3
+    [victoriametrics 500mil rep3] entregue 66947 de 66667/s, sustentada, erros 0, séries guardadas 500000 (confere), CPU 13%, memória máxima 498 MiB
+31/10 22:22:38   concluída em 12.5 min
+31/10 22:22:38 limite de 24.0 h atingido, parando antes de ingestao prometheus 75pct rep3
+31/10 22:22:38 fim: 106 concluídas nesta sessão

@@ -1,0 +1,254 @@
+{
+  "execucao": {
+    "experimento": "realista",
+    "par": "traces",
+    "ferramenta": "zipkin",
+    "condicao": "50usuarios",
+    "repeticao": 4,
+    "aquecimento_s": 120,
+    "medir_disco": true,
+    "demo": true
+  },
+  "versoes": {
+    "ES_VERSION": "9.5.5",
+    "LOKI_VERSION": "3.7.8",
+    "PROM_VERSION": "v3.13.3",
+    "VM_VERSION": "v1.154.0",
+    "JAEGER_VERSION": "2.21.0",
+    "ZIPKIN_VERSION": "3.6.1",
+    "OTELCOL_VERSION": "0.159.0",
+    "AVALANCHE_VERSION": "v0.7.0",
+    "TELEMETRYGEN_VERSION": "v0.159.0",
+    "DEMO_VERSION": "3.1.0",
+    "FLOG_IMAGE": "mingrammer/flog@sha256:44180f8610fab7d4c29ff233a79e19cf28bd425c1737aa59c72c1f66613fdf41",
+    "LOCUST_VERSION": "2.46.7",
+    "CADVISOR_VERSION": "v0.55.1",
+    "DEMO_TAG": "3.1.0"
+  },
+  "disco_vazio_kib": 280,
+  "inicio_carga": 1793504070.3213162,
+  "fim_carga": 1793504805.345315,
+  "enviados": 500398,
+  "falhas_collector": 0,
+  "armazenados": 500398,
+  "perda_pct": 0.0,
+  "espera_acomodacao_s": 0,
+  "disco_final_kib": 298824,
+  "disco_liquido_kib": 298544,
+  "disco_estavel": true,
+  "espera_disco_s": 31,
+  "disco_por_pasta_kib": {
+    "_state": 132,
+    "indices": 298676,
+    "node.lock": 0,
+    "nodes": 4,
+    "snapshot_cache": 8
+  },
+  "recursos_backend": {
+    "elasticsearch-elasticsearch-1": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 10.4,
+      "memoria_mediana_mib": 4893.7,
+      "memoria_max_mib": 4900.2
+    },
+    "zipkin-zipkin-1": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 5.1,
+      "memoria_mediana_mib": 2181.9,
+      "memoria_max_mib": 2187.8
+    }
+  },
+  "recursos_demo": {
+    "accounting": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 0.5,
+      "memoria_mediana_mib": 198.2,
+      "memoria_max_mib": 200.0
+    },
+    "ad": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 1.4,
+      "memoria_mediana_mib": 331.2,
+      "memoria_max_mib": 339.3
+    },
+    "agent": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 14.7,
+      "memoria_mediana_mib": 287.7,
+      "memoria_max_mib": 320.3
+    },
+    "astronomy-db": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 5.3,
+      "memoria_mediana_mib": 95.8,
+      "memoria_max_mib": 100.2
+    },
+    "cart": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 1.4,
+      "memoria_mediana_mib": 110.1,
+      "memoria_max_mib": 113.2
+    },
+    "checkout": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 0.9,
+      "memoria_mediana_mib": 27.2,
+      "memoria_max_mib": 33.2
+    },
+    "currency": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 1.0,
+      "memoria_mediana_mib": 25.2,
+      "memoria_max_mib": 30.4
+    },
+    "email": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 2.0,
+      "memoria_mediana_mib": 89.7,
+      "memoria_max_mib": 97.9
+    },
+    "flagd": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 1.5,
+      "memoria_mediana_mib": 134.2,
+      "memoria_max_mib": 137.7
+    },
+    "flagd-ui": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 0.7,
+      "memoria_mediana_mib": 174.1,
+      "memoria_max_mib": 179.0
+    },
+    "fraud-detection": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 0.8,
+      "memoria_mediana_mib": 304.1,
+      "memoria_max_mib": 314.1
+    },
+    "frontend": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 16.7,
+      "memoria_mediana_mib": 180.6,
+      "memoria_max_mib": 187.0
+    },
+    "frontend-proxy": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 6.2,
+      "memoria_mediana_mib": 87.0,
+      "memoria_max_mib": 91.0
+    },
+    "image-provider": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 0.9,
+      "memoria_mediana_mib": 26.8,
+      "memoria_max_mib": 27.9
+    },
+    "kafka": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 2.3,
+      "memoria_mediana_mib": 651.5,
+      "memoria_max_mib": 661.2
+    },
+    "load-generator": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 164.0,
+      "memoria_mediana_mib": 2628.9,
+      "memoria_max_mib": 3145.0
+    },
+    "mcp": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 0.1,
+      "memoria_mediana_mib": 171.4,
+      "memoria_max_mib": 171.8
+    },
+    "otel-collector": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 7.2,
+      "memoria_mediana_mib": 299.0,
+      "memoria_max_mib": 306.8
+    },
+    "payment": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 11.2,
+      "memoria_mediana_mib": 124.4,
+      "memoria_max_mib": 158.2
+    },
+    "product-catalog": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 4.2,
+      "memoria_mediana_mib": 25.1,
+      "memoria_max_mib": 35.2
+    },
+    "quote": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 1.1,
+      "memoria_mediana_mib": 40.9,
+      "memoria_max_mib": 46.6
+    },
+    "recommendation": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 3.6,
+      "memoria_mediana_mib": 76.4,
+      "memoria_max_mib": 80.7
+    },
+    "shipping": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 0.7,
+      "memoria_mediana_mib": 18.4,
+      "memoria_max_mib": 23.1
+    },
+    "telemetry-docs": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 0.6,
+      "memoria_mediana_mib": 23.7,
+      "memoria_max_mib": 28.6
+    },
+    "valkey-cart": {
+      "amostras": 636,
+      "duracao_s": 635.0,
+      "cpu_pct": 0.7,
+      "memoria_mediana_mib": 13.8,
+      "memoria_max_mib": 18.2
+    }
+  },
+  "locust": {
+    "usuarios": 50,
+    "requisicoes": 7730,
+    "falhas": 0,
+    "taxa_falhas": 0.0,
+    "requisicoes_por_s": 10.7,
+    "erros": []
+  },
+  "telemetria_recebida": {
+    "log_records": 148642,
+    "spans": 500189,
+    "metric_points": 89524
+  },
+  "bytes_por_item": 610.93
+}

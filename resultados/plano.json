@@ -1,0 +1,2406 @@
+{
+ "semente": 20261030,
+ "criado": "2026-10-30T22:19:35",
+ "execucoes": [
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "50pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "jaeger",
+   "condicao": "50usuarios",
+   "repeticao": 1
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "25pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "elasticsearch",
+   "condicao": "50usuarios",
+   "repeticao": 1
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "75pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "25pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "75pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "loki",
+   "condicao": "50usuarios",
+   "repeticao": 1
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "50pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "25pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "25pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "75pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "50pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "500mil",
+   "repeticao": 1
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "elasticsearch",
+   "condicao": "degraus",
+   "repeticao": 1
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "1milhao",
+   "repeticao": 1
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "100mil",
+   "repeticao": 1
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "jaeger",
+   "condicao": "fixo",
+   "repeticao": 1
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "75pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "100mil",
+   "repeticao": 1
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "500mil",
+   "repeticao": 1
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "loki",
+   "condicao": "degraus",
+   "repeticao": 1
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "zipkin",
+   "condicao": "fixo",
+   "repeticao": 1
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "victoriametrics",
+   "condicao": "degraus",
+   "repeticao": 1
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "elasticsearch",
+   "condicao": "fixo",
+   "repeticao": 1
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "loki",
+   "condicao": "fixo",
+   "repeticao": 1
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "prometheus",
+   "condicao": "degraus",
+   "repeticao": 1
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "50pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "25pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "50pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "zipkin",
+   "condicao": "degraus",
+   "repeticao": 1
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "75pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "50pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "zipkin",
+   "condicao": "50usuarios",
+   "repeticao": 1
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "jaeger",
+   "condicao": "degraus",
+   "repeticao": 1
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "1milhao",
+   "repeticao": 1
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "25pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "victoriametrics",
+   "condicao": "50usuarios",
+   "repeticao": 1
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "75pct",
+   "repeticao": 1
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "prometheus",
+   "condicao": "50usuarios",
+   "repeticao": 1
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "jaeger",
+   "condicao": "50usuarios",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "25pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "zipkin",
+   "condicao": "fixo",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "75pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "25pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "victoriametrics",
+   "condicao": "50usuarios",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "50pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "25pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "prometheus",
+   "condicao": "50usuarios",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "75pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "50pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "75pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "elasticsearch",
+   "condicao": "50usuarios",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "50pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "loki",
+   "condicao": "fixo",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "50pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "75pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "jaeger",
+   "condicao": "fixo",
+   "repeticao": 2
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "100mil",
+   "repeticao": 2
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "elasticsearch",
+   "condicao": "fixo",
+   "repeticao": 2
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "elasticsearch",
+   "condicao": "degraus",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "25pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "100mil",
+   "repeticao": 2
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "zipkin",
+   "condicao": "50usuarios",
+   "repeticao": 2
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "500mil",
+   "repeticao": 2
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "500mil",
+   "repeticao": 2
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "jaeger",
+   "condicao": "degraus",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "50pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "25pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "1milhao",
+   "repeticao": 2
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "zipkin",
+   "condicao": "degraus",
+   "repeticao": 2
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "victoriametrics",
+   "condicao": "degraus",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "75pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "25pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "loki",
+   "condicao": "50usuarios",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "50pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "75pct",
+   "repeticao": 2
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "prometheus",
+   "condicao": "degraus",
+   "repeticao": 2
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "1milhao",
+   "repeticao": 2
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "loki",
+   "condicao": "degraus",
+   "repeticao": 2
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "50pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "25pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "zipkin",
+   "condicao": "degraus",
+   "repeticao": 3
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "victoriametrics",
+   "condicao": "50usuarios",
+   "repeticao": 3
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "75pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "100mil",
+   "repeticao": 3
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "25pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "jaeger",
+   "condicao": "50usuarios",
+   "repeticao": 3
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "75pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "50pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "victoriametrics",
+   "condicao": "degraus",
+   "repeticao": 3
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "500mil",
+   "repeticao": 3
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "loki",
+   "condicao": "fixo",
+   "repeticao": 3
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "25pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "loki",
+   "condicao": "50usuarios",
+   "repeticao": 3
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "loki",
+   "condicao": "degraus",
+   "repeticao": 3
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "50pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "100mil",
+   "repeticao": 3
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "75pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "25pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "75pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "50pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "elasticsearch",
+   "condicao": "50usuarios",
+   "repeticao": 3
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "elasticsearch",
+   "condicao": "degraus",
+   "repeticao": 3
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "prometheus",
+   "condicao": "50usuarios",
+   "repeticao": 3
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "500mil",
+   "repeticao": 3
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "75pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "prometheus",
+   "condicao": "degraus",
+   "repeticao": 3
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "1milhao",
+   "repeticao": 3
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "25pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "1milhao",
+   "repeticao": 3
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "50pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "jaeger",
+   "condicao": "fixo",
+   "repeticao": 3
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "jaeger",
+   "condicao": "degraus",
+   "repeticao": 3
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "zipkin",
+   "condicao": "fixo",
+   "repeticao": 3
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "25pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "75pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "zipkin",
+   "condicao": "50usuarios",
+   "repeticao": 3
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "50pct",
+   "repeticao": 3
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "elasticsearch",
+   "condicao": "fixo",
+   "repeticao": 3
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "zipkin",
+   "condicao": "50usuarios",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "50pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "loki",
+   "condicao": "50usuarios",
+   "repeticao": 4
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "500mil",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "25pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "50pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "loki",
+   "condicao": "degraus",
+   "repeticao": 4
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "jaeger",
+   "condicao": "50usuarios",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "75pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "zipkin",
+   "condicao": "fixo",
+   "repeticao": 4
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "jaeger",
+   "condicao": "fixo",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "25pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "75pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "500mil",
+   "repeticao": 4
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "jaeger",
+   "condicao": "degraus",
+   "repeticao": 4
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "100mil",
+   "repeticao": 4
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "victoriametrics",
+   "condicao": "50usuarios",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "50pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "elasticsearch",
+   "condicao": "degraus",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "50pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "1milhao",
+   "repeticao": 4
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "elasticsearch",
+   "condicao": "fixo",
+   "repeticao": 4
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "zipkin",
+   "condicao": "degraus",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "75pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "prometheus",
+   "condicao": "50usuarios",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "75pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "25pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "elasticsearch",
+   "condicao": "50usuarios",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "25pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "50pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "100mil",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "75pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "loki",
+   "condicao": "fixo",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "75pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "1milhao",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "50pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "25pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "victoriametrics",
+   "condicao": "degraus",
+   "repeticao": 4
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "25pct",
+   "repeticao": 4
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "prometheus",
+   "condicao": "degraus",
+   "repeticao": 4
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "500mil",
+   "repeticao": 5
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "100mil",
+   "repeticao": 5
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "1milhao",
+   "repeticao": 5
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "victoriametrics",
+   "condicao": "degraus",
+   "repeticao": 5
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "500mil",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "50pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "elasticsearch",
+   "condicao": "degraus",
+   "repeticao": 5
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "zipkin",
+   "condicao": "degraus",
+   "repeticao": 5
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "jaeger",
+   "condicao": "degraus",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "75pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "elasticsearch",
+   "condicao": "50usuarios",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "75pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "100mil",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "50pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "loki",
+   "condicao": "degraus",
+   "repeticao": 5
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "victoriametrics",
+   "condicao": "50usuarios",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "50pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "25pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "1milhao",
+   "repeticao": 5
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "zipkin",
+   "condicao": "fixo",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "50pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "prometheus",
+   "condicao": "50usuarios",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "25pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "75pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "25pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "jaeger",
+   "condicao": "50usuarios",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "75pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "loki",
+   "condicao": "fixo",
+   "repeticao": 5
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "zipkin",
+   "condicao": "50usuarios",
+   "repeticao": 5
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "loki",
+   "condicao": "50usuarios",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "75pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "50pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "50pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "prometheus",
+   "condicao": "degraus",
+   "repeticao": 5
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "elasticsearch",
+   "condicao": "fixo",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "75pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "jaeger",
+   "condicao": "fixo",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "25pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "25pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "25pct",
+   "repeticao": 5
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "prometheus",
+   "condicao": "50usuarios",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "75pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "75pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "75pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "25pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "25pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "1milhao",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "25pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "prometheus",
+   "condicao": "degraus",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "50pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "zipkin",
+   "condicao": "degraus",
+   "repeticao": 6
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "loki",
+   "condicao": "fixo",
+   "repeticao": 6
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "victoriametrics",
+   "condicao": "50usuarios",
+   "repeticao": 6
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "elasticsearch",
+   "condicao": "degraus",
+   "repeticao": 6
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "loki",
+   "condicao": "degraus",
+   "repeticao": 6
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "jaeger",
+   "condicao": "50usuarios",
+   "repeticao": 6
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "jaeger",
+   "condicao": "fixo",
+   "repeticao": 6
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "elasticsearch",
+   "condicao": "50usuarios",
+   "repeticao": 6
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "500mil",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "50pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "elasticsearch",
+   "condicao": "fixo",
+   "repeticao": 6
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "500mil",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "25pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "50pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "100mil",
+   "repeticao": 6
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "victoriametrics",
+   "condicao": "degraus",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "50pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "50pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "50pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "75pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "100mil",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "75pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "zipkin",
+   "condicao": "fixo",
+   "repeticao": 6
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "1milhao",
+   "repeticao": 6
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "loki",
+   "condicao": "50usuarios",
+   "repeticao": 6
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "jaeger",
+   "condicao": "degraus",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "75pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "25pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "25pct",
+   "repeticao": 6
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "zipkin",
+   "condicao": "50usuarios",
+   "repeticao": 6
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "75pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "loki",
+   "condicao": "50usuarios",
+   "repeticao": 7
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "75pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "500mil",
+   "repeticao": 7
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "50pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "jaeger",
+   "condicao": "fixo",
+   "repeticao": 7
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "prometheus",
+   "condicao": "degraus",
+   "repeticao": 7
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "jaeger",
+   "condicao": "degraus",
+   "repeticao": 7
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "75pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "zipkin",
+   "condicao": "fixo",
+   "repeticao": 7
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "50pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "jaeger",
+   "condicao": "50usuarios",
+   "repeticao": 7
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "75pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "loki",
+   "condicao": "degraus",
+   "repeticao": 7
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "1milhao",
+   "repeticao": 7
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "100mil",
+   "repeticao": 7
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "victoriametrics",
+   "condicao": "degraus",
+   "repeticao": 7
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "elasticsearch",
+   "condicao": "degraus",
+   "repeticao": 7
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "25pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "prometheus",
+   "condicao": "50usuarios",
+   "repeticao": 7
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "victoriametrics",
+   "condicao": "50usuarios",
+   "repeticao": 7
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "50pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "1milhao",
+   "repeticao": 7
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "50pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "100mil",
+   "repeticao": 7
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "25pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "elasticsearch",
+   "condicao": "fixo",
+   "repeticao": 7
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "loki",
+   "condicao": "fixo",
+   "repeticao": 7
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "75pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "25pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "25pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "50pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "zipkin",
+   "condicao": "50usuarios",
+   "repeticao": 7
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "elasticsearch",
+   "condicao": "50usuarios",
+   "repeticao": 7
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "50pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "25pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "25pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "zipkin",
+   "condicao": "degraus",
+   "repeticao": 7
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "75pct",
+   "repeticao": 7
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "500mil",
+   "repeticao": 7
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "loki",
+   "condicao": "fixo",
+   "repeticao": 8
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "jaeger",
+   "condicao": "50usuarios",
+   "repeticao": 8
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "500mil",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "25pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "elasticsearch",
+   "condicao": "fixo",
+   "repeticao": 8
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "zipkin",
+   "condicao": "50usuarios",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "75pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "victoriametrics",
+   "condicao": "50usuarios",
+   "repeticao": 8
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "jaeger",
+   "condicao": "degraus",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "25pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "50pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "zipkin",
+   "condicao": "fixo",
+   "repeticao": 8
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "victoriametrics",
+   "condicao": "degraus",
+   "repeticao": 8
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "500mil",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "75pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "50pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "75pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "50pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "elasticsearch",
+   "condicao": "50usuarios",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "25pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "25pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "25pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "100mil",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "75pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "zipkin",
+   "condicao": "degraus",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "75pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "50pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "loki",
+   "condicao": "50usuarios",
+   "repeticao": 8
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "jaeger",
+   "condicao": "fixo",
+   "repeticao": 8
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "1milhao",
+   "repeticao": 8
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "loki",
+   "condicao": "degraus",
+   "repeticao": 8
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "100mil",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "75pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "50pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "elasticsearch",
+   "condicao": "degraus",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "50pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "25pct",
+   "repeticao": 8
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "1milhao",
+   "repeticao": 8
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "prometheus",
+   "condicao": "50usuarios",
+   "repeticao": 8
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "prometheus",
+   "condicao": "degraus",
+   "repeticao": 8
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "75pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "1milhao",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "25pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "elasticsearch",
+   "condicao": "degraus",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "75pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "1milhao",
+   "repeticao": 9
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "elasticsearch",
+   "condicao": "fixo",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "75pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "jaeger",
+   "condicao": "degraus",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "50pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "victoriametrics",
+   "condicao": "50usuarios",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "50pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "50pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "25pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "75pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "zipkin",
+   "condicao": "degraus",
+   "repeticao": 9
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "500mil",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "50pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "jaeger",
+   "condicao": "50usuarios",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "50pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "25pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "25pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "prometheus",
+   "condicao": "50usuarios",
+   "repeticao": 9
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "500mil",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "25pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "loki",
+   "condicao": "degraus",
+   "repeticao": 9
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "loki",
+   "condicao": "fixo",
+   "repeticao": 9
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "zipkin",
+   "condicao": "50usuarios",
+   "repeticao": 9
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "100mil",
+   "repeticao": 9
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "zipkin",
+   "condicao": "fixo",
+   "repeticao": 9
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "loki",
+   "condicao": "50usuarios",
+   "repeticao": 9
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "victoriametrics",
+   "condicao": "degraus",
+   "repeticao": 9
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "jaeger",
+   "condicao": "fixo",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "50pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "75pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "25pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "75pct",
+   "repeticao": 9
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "prometheus",
+   "condicao": "degraus",
+   "repeticao": 9
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "100mil",
+   "repeticao": 9
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "elasticsearch",
+   "condicao": "50usuarios",
+   "repeticao": 9
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "25pct",
+   "repeticao": 10
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "50pct",
+   "repeticao": 10
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "prometheus",
+   "condicao": "50usuarios",
+   "repeticao": 10
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "75pct",
+   "repeticao": 10
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "loki",
+   "condicao": "fixo",
+   "repeticao": 10
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "500mil",
+   "repeticao": 10
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "loki",
+   "condicao": "50usuarios",
+   "repeticao": 10
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "zipkin",
+   "condicao": "degraus",
+   "repeticao": 10
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "75pct",
+   "repeticao": 10
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "100mil",
+   "repeticao": 10
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "75pct",
+   "repeticao": 10
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "25pct",
+   "repeticao": 10
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "75pct",
+   "repeticao": 10
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "75pct",
+   "repeticao": 10
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "50pct",
+   "repeticao": 10
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "100mil",
+   "repeticao": 10
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "75pct",
+   "repeticao": 10
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "50pct",
+   "repeticao": 10
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "jaeger",
+   "condicao": "25pct",
+   "repeticao": 10
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "victoriametrics",
+   "condicao": "degraus",
+   "repeticao": 10
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "victoriametrics",
+   "condicao": "1milhao",
+   "repeticao": 10
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "elasticsearch",
+   "condicao": "fixo",
+   "repeticao": 10
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "prometheus",
+   "condicao": "50pct",
+   "repeticao": 10
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "500mil",
+   "repeticao": 10
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "elasticsearch",
+   "condicao": "degraus",
+   "repeticao": 10
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "zipkin",
+   "condicao": "50usuarios",
+   "repeticao": 10
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "prometheus",
+   "condicao": "degraus",
+   "repeticao": 10
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "zipkin",
+   "condicao": "fixo",
+   "repeticao": 10
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "loki",
+   "condicao": "25pct",
+   "repeticao": 10
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "50pct",
+   "repeticao": 10
+  },
+  {
+   "experimento": "cardinalidade",
+   "ferramenta": "prometheus",
+   "condicao": "1milhao",
+   "repeticao": 10
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "jaeger",
+   "condicao": "degraus",
+   "repeticao": 10
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "victoriametrics",
+   "condicao": "50usuarios",
+   "repeticao": 10
+  },
+  {
+   "experimento": "saturacao",
+   "ferramenta": "loki",
+   "condicao": "degraus",
+   "repeticao": 10
+  },
+  {
+   "experimento": "consulta",
+   "ferramenta": "jaeger",
+   "condicao": "fixo",
+   "repeticao": 10
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "elasticsearch",
+   "condicao": "50usuarios",
+   "repeticao": 10
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "elasticsearch",
+   "condicao": "25pct",
+   "repeticao": 10
+  },
+  {
+   "experimento": "realista",
+   "ferramenta": "jaeger",
+   "condicao": "50usuarios",
+   "repeticao": 10
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "victoriametrics",
+   "condicao": "25pct",
+   "repeticao": 10
+  },
+  {
+   "experimento": "ingestao",
+   "ferramenta": "zipkin",
+   "condicao": "50pct",
+   "repeticao": 10
+  }
+ ]
+}

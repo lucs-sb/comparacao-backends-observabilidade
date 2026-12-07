@@ -1,0 +1,245 @@
+{
+  "execucao": {
+    "experimento": "realista",
+    "par": "metricas",
+    "ferramenta": "prometheus",
+    "condicao": "50usuarios",
+    "repeticao": 9,
+    "aquecimento_s": 120,
+    "medir_disco": true,
+    "demo": true
+  },
+  "versoes": {
+    "ES_VERSION": "9.5.5",
+    "LOKI_VERSION": "3.7.8",
+    "PROM_VERSION": "v3.13.3",
+    "VM_VERSION": "v1.154.0",
+    "JAEGER_VERSION": "2.21.0",
+    "ZIPKIN_VERSION": "3.6.1",
+    "OTELCOL_VERSION": "0.159.0",
+    "AVALANCHE_VERSION": "v0.7.0",
+    "TELEMETRYGEN_VERSION": "v0.159.0",
+    "DEMO_VERSION": "3.1.0",
+    "FLOG_IMAGE": "mingrammer/flog@sha256:44180f8610fab7d4c29ff233a79e19cf28bd425c1737aa59c72c1f66613fdf41",
+    "LOCUST_VERSION": "2.46.7",
+    "CADVISOR_VERSION": "v0.55.1",
+    "DEMO_TAG": "3.1.0"
+  },
+  "disco_vazio_kib": 32,
+  "inicio_carga": 1793691295.8919368,
+  "fim_carga": 1793692020.9717152,
+  "enviados": 110707,
+  "falhas_collector": 0,
+  "armazenados": 6335,
+  "espera_acomodacao_s": 0,
+  "disco_final_kib": 1300,
+  "disco_liquido_kib": 1268,
+  "disco_estavel": true,
+  "espera_disco_s": 31,
+  "disco_por_pasta_kib": {
+    "chunks_head": 132,
+    "lock": 0,
+    "queries.active": 20,
+    "wal": 1144
+  },
+  "recursos_backend": {
+    "prometheus-prometheus-1": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.3,
+      "memoria_mediana_mib": 114.8,
+      "memoria_max_mib": 118.0
+    }
+  },
+  "recursos_demo": {
+    "accounting": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.5,
+      "memoria_mediana_mib": 201.8,
+      "memoria_max_mib": 206.0
+    },
+    "ad": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 1.4,
+      "memoria_mediana_mib": 336.7,
+      "memoria_max_mib": 345.8
+    },
+    "agent": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 15.7,
+      "memoria_mediana_mib": 274.1,
+      "memoria_max_mib": 303.1
+    },
+    "astronomy-db": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 5.3,
+      "memoria_mediana_mib": 95.5,
+      "memoria_max_mib": 100.1
+    },
+    "cart": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 1.4,
+      "memoria_mediana_mib": 110.8,
+      "memoria_max_mib": 114.2
+    },
+    "checkout": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.8,
+      "memoria_mediana_mib": 25.2,
+      "memoria_max_mib": 33.4
+    },
+    "currency": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 1.0,
+      "memoria_mediana_mib": 25.2,
+      "memoria_max_mib": 30.1
+    },
+    "email": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 2.0,
+      "memoria_mediana_mib": 89.7,
+      "memoria_max_mib": 96.9
+    },
+    "flagd": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 1.5,
+      "memoria_mediana_mib": 129.1,
+      "memoria_max_mib": 134.5
+    },
+    "flagd-ui": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.7,
+      "memoria_mediana_mib": 169.0,
+      "memoria_max_mib": 174.3
+    },
+    "fraud-detection": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.8,
+      "memoria_mediana_mib": 310.8,
+      "memoria_max_mib": 318.8
+    },
+    "frontend": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 16.8,
+      "memoria_mediana_mib": 183.6,
+      "memoria_max_mib": 185.8
+    },
+    "frontend-proxy": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 6.2,
+      "memoria_mediana_mib": 86.9,
+      "memoria_max_mib": 91.6
+    },
+    "image-provider": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.9,
+      "memoria_mediana_mib": 26.4,
+      "memoria_max_mib": 27.9
+    },
+    "kafka": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 2.3,
+      "memoria_mediana_mib": 652.7,
+      "memoria_max_mib": 660.4
+    },
+    "load-generator": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 169.4,
+      "memoria_mediana_mib": 2581.8,
+      "memoria_max_mib": 3067.6
+    },
+    "mcp": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.1,
+      "memoria_mediana_mib": 171.6,
+      "memoria_max_mib": 171.9
+    },
+    "otel-collector": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 4.0,
+      "memoria_mediana_mib": 291.1,
+      "memoria_max_mib": 296.0
+    },
+    "payment": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 11.2,
+      "memoria_mediana_mib": 122.1,
+      "memoria_max_mib": 158.5
+    },
+    "product-catalog": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 4.2,
+      "memoria_mediana_mib": 24.6,
+      "memoria_max_mib": 37.2
+    },
+    "quote": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 1.1,
+      "memoria_mediana_mib": 40.8,
+      "memoria_max_mib": 46.4
+    },
+    "recommendation": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 3.7,
+      "memoria_mediana_mib": 76.4,
+      "memoria_max_mib": 80.4
+    },
+    "shipping": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.7,
+      "memoria_mediana_mib": 18.4,
+      "memoria_max_mib": 22.5
+    },
+    "telemetry-docs": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.6,
+      "memoria_mediana_mib": 23.7,
+      "memoria_max_mib": 28.3
+    },
+    "valkey-cart": {
+      "amostras": 626,
+      "duracao_s": 625.0,
+      "cpu_pct": 0.7,
+      "memoria_mediana_mib": 13.9,
+      "memoria_max_mib": 18.5
+    }
+  },
+  "locust": {
+    "usuarios": 50,
+    "requisicoes": 7692,
+    "falhas": 0,
+    "taxa_falhas": 0.0,
+    "requisicoes_por_s": 10.7,
+    "erros": []
+  },
+  "telemetria_recebida": {
+    "log_records": 147069,
+    "spans": 495436,
+    "metric_points": 86233
+  },
+  "bytes_por_item": 11.73
+}

@@ -1,0 +1,18 @@
+{
+  "repeticoes": 30,
+  "incompleto": false,
+  "medianas_por_bloco": [
+    {
+      "filtro_rotulo": 129.743,
+      "busca_textual": 137.104
+    },
+    {
+      "filtro_rotulo": 128.602,
+      "busca_textual": 135.712
+    },
+    {
+      "filtro_rotulo": 128.184,
+      "busca_textual": 135.325
+    }
+  ]
+}
