@@ -107,6 +107,7 @@ Cada execução segue o mesmo roteiro, definido em `orquestrador/execucao.py`:
 ├── monitoramento/cadvisor/  compose do cAdvisor
 ├── scripts/
 │   ├── gerar_logs_consulta.py   arquivos de logs do experimento de consulta
+│   ├── exportar_cloudwatch.py   métricas das instâncias no CloudWatch
 │   └── piloto/              análises usadas para calibrar os parâmetros
 ├── analise/                 análise estatística, tabelas e figuras dos resultados
 ├── versoes.env              versões fixadas de todas as ferramentas

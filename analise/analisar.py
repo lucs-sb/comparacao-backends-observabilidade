@@ -12,21 +12,33 @@ Lê o resumo.json de cada execução dos cinco experimentos e gera:
 - analise/tabelas/verificacao.csv: as execuções que merecem atenção antes da análise.
 
 A unidade de análise é a execução. Em cada par, a primeira ferramenta é a referência: Loki,
-Prometheus e Jaeger. As duas ferramentas são comparadas pelo teste de Mann-Whitney bilateral,
-com nível de significância de 5% e sem correção para comparações múltiplas. O tamanho do
-efeito é a razão entre as medianas, a da ferramenta comparada dividida pela da referência.
-Uma razão de 2 significa que a comparada teve o dobro do valor da referência. O intervalo de
-confiança de 95% da razão vem de reamostragem (bootstrap), sem supor uma distribuição para
-os dados. A figura resumo.pdf reúne as principais razões de todos os experimentos.
+Prometheus e Jaeger. O experimento foi executado em blocos aleatorizados: o bloco n tem a
+repetição n de todas as combinações, então a repetição n da referência e a da comparada
+formam um par. As duas ferramentas são comparadas pelo teste de Wilcoxon dos postos
+sinalizados, bilateral, sobre as diferenças de cada par, com nível de significância de 5%. O
+p-valor é exato: os sinais das diferenças são permutados em todas as combinações possíveis,
+o que vale também com empates, e as diferenças nulas ficam de fora. Com 10 pares, o menor
+p-valor possível é 2/1024, cerca de 0,002. Não há correção para comparações múltiplas. O
+tamanho do efeito é a razão entre as medianas, a
+da ferramenta comparada dividida pela da referência. Uma razão de 2 significa que a comparada
+teve o dobro do valor da referência. O intervalo de confiança de 95% da razão vem de
+reamostragem (bootstrap) dos blocos, sem supor uma distribuição para os dados. A figura
+resumo.pdf reúne as principais razões de todos os experimentos.
+
+Também gera a tabela de custos (finops), com os preços da AWS definidos abaixo, e, quando
+existe resultados/infraestrutura/cloudwatch.csv, a tabela de uso da infraestrutura durante
+as saturações (infraestrutura).
 
 Requer as bibliotecas de requirements-analise.txt. Para testar sem os resultados reais, gere
 dados simulados com analise/simular.py.
 """
 import argparse
 import csv
+import itertools
 import json
 import statistics
 import sys
+from datetime import datetime
 from pathlib import Path
 
 import matplotlib
@@ -35,7 +47,6 @@ matplotlib.use("Agg")   # gera arquivos sem precisar de tela
 import matplotlib.pyplot as plt   # noqa: E402
 import numpy as np   # noqa: E402
 from matplotlib.ticker import FuncFormatter, LogLocator   # noqa: E402
-from scipy.stats import mannwhitneyu   # noqa: E402
 
 # ---------------------------------------------------------------- definições
 
@@ -61,7 +72,28 @@ CONSULTAS = {"logs": (("filtro_rotulo", "Filtro por rótulo"),
 ALFA = 0.05
 REAMOSTRAGENS = 10_000   # reamostragens do bootstrap para o intervalo da razão
 RESUMO = []              # comparações escolhidas para a figura-resumo
+AVISOS = []              # comparações com blocos faltando, listadas no fim da análise
+BLOCOS = 10              # repetições esperadas de cada combinação
 LARGURA = 6.3   # polegadas, cerca de 16 cm, a largura da área de texto
+
+# Preços sob demanda da AWS em us-east-1, consultados em dezembro de 2026, e capacidade das
+# instâncias. A instância 1 é dedicada ao backend, e a 2, ao Collector e à Demo.
+INSTANCIAS = {"backend": {"tipo": "m7a.xlarge", "preco_hora": 0.23184, "vcpus": 4,
+                          "memoria_mib": 16 * 1024},
+              "collector": {"tipo": "m7a.2xlarge", "preco_hora": 0.46368, "vcpus": 8,
+                            "memoria_mib": 32 * 1024}}
+PRECO_GP3 = 0.08   # dólares por GiB por mês de volume gp3
+BILHAO = 1e9       # os custos são dados por bilhão de itens
+
+# Limites da infraestrutura nas saturações: o volume gp3 no padrão e a banda de EBS da
+# m7a.xlarge sem rajada. As métricas do CloudWatch são médias de 5 minutos.
+LIMITE_GP3_MIB_S = 125
+LIMITE_GP3_IOPS = 3000
+# A banda de EBS da m7a.xlarge sem rajada é de 1.250 Mbps (cerca de 149 MiB/s) e 6.000 IOPS,
+# acima dos limites do gp3, então é o gp3 que limita o disco. A banda da instância fica
+# conferida pelos saldos de rajada (EBSByteBalance% e EBSIOBalance%), que ficam no CSV.
+LIMITE_REDE_MIB_S = 1.562e9 / 8 / 2**20   # banda base de rede da m7a.xlarge
+PERIODO_CLOUDWATCH = 300
 
 
 def cor(ferramenta):
@@ -135,23 +167,50 @@ def estilo():
 def carregar(raiz):
     """Todos os resumos, agrupados por experimento.
 
-    Cada item traz a pasta da execução e o conteúdo do resumo.json. As pastas que começam
-    com _ (falhas e registros do rodar.py) ficam de fora.
+    Cada item traz a pasta da execução e o conteúdo do resumo.json. Só as pastas dos cinco
+    experimentos são lidas, e as que começam com _ (falhas e execuções descartadas) ficam de
+    fora.
     """
     execucoes = {}
-    for arquivo in sorted(Path(raiz).glob("*/*/*/*/rep*/resumo.json")):
+    for arquivo in sorted(arquivo for experimento in ESPERADO
+                          for arquivo in Path(raiz).glob(f"{experimento}/*/*/*/rep*/resumo.json")):
         if any(parte.startswith("_") for parte in arquivo.parts):
             continue
         resumo = json.loads(arquivo.read_text())
         e = resumo["execucao"]
         execucoes.setdefault(e["experimento"], []).append({"pasta": arquivo.parent, **resumo})
+    # cada combinação tem uma única execução por repetição. Duas com a mesma chave fariam
+    # uma sobrescrever a outra no pareamento, então a análise para
+    vistas = {}
+    for lista in execucoes.values():
+        for r in lista:
+            e = r["execucao"]
+            chave = (e["experimento"], e["ferramenta"], e["condicao"], e["repeticao"])
+            if chave in vistas:
+                sys.exit(f"execução repetida {chave}: {vistas[chave]} e {r['pasta']}")
+            vistas[chave] = r["pasta"]
     return execucoes
 
 
 def filtrar(execucoes, ferramenta, condicao=None):
-    """Execuções de uma ferramenta, opcionalmente numa condição."""
-    return [r for r in execucoes if r["execucao"]["ferramenta"] == ferramenta
-            and (condicao is None or r["execucao"]["condicao"] == condicao)]
+    """Execuções de uma ferramenta, opcionalmente numa condição, em ordem de repetição."""
+    return sorted((r for r in execucoes if r["execucao"]["ferramenta"] == ferramenta
+                   and (condicao is None or r["execucao"]["condicao"] == condicao)),
+                  key=lambda r: r["execucao"]["repeticao"])
+
+
+def por_repeticao(execucoes, funcao):
+    """Valor de cada execução, indexado pela repetição, que é também o número do bloco.
+
+    As execuções em que funcao devolve None ficam de fora. Os valores indexados permitem
+    parear a referência e a comparada pelo bloco na comparação.
+    """
+    valores = {}
+    for r in execucoes:
+        valor = funcao(r)
+        if valor is not None:
+            valores[r["execucao"]["repeticao"]] = valor
+    return valores
 
 
 def cpu(resumo, chave="recursos_backend"):
@@ -163,8 +222,18 @@ def cpu(resumo, chave="recursos_backend"):
 
 
 def memoria(resumo, chave="recursos_backend"):
-    """Memória mediana somada dos contêineres, em MiB."""
+    """Memória mediana somada dos contêineres, em MiB.
+
+    No Jaeger e no Zipkin, soma as medianas do servidor e do Elasticsearch. A soma das
+    medianas não é, em geral, a mediana da soma, mas, recalculada leitura a leitura nos
+    arquivos de recursos, a diferença ficou abaixo de 0,5% nas execuções do experimento.
+    """
     return sum(v["memoria_mediana_mib"] for v in resumo.get(chave, {}).values())
+
+
+def disco_por_item(resumo):
+    """Bytes em disco por item no cenário realista, ou None se a execução não mediu."""
+    return resumo.get("bytes_por_item") or None
 
 
 def mediana(valores):
@@ -179,16 +248,19 @@ def quartis(valores):
 # ---------------------------------------------------------------- comparação e tabelas
 
 def intervalo_razao(referencia, comparada, confianca=0.95):
-    """Intervalo de confiança da razão entre as medianas, por bootstrap de percentis.
+    """Intervalo de confiança da razão entre as medianas, por bootstrap de blocos.
 
-    Sorteia, com reposição, novas amostras de cada ferramenta do mesmo tamanho das originais
-    e calcula a razão das medianas em cada sorteio. Os percentis 2,5 e 97,5 dessas razões
-    formam o intervalo de 95%. A semente fixa faz o resultado ser o mesmo a cada execução.
+    referencia e comparada são listas pareadas: a posição i das duas vem do mesmo bloco.
+    Cada sorteio escolhe, com reposição, tantos blocos quantos existem, leva os dois valores
+    de cada bloco sorteado e calcula a razão entre as medianas. Os percentis 2,5 e 97,5
+    dessas razões formam o intervalo de 95%. A semente fixa faz o resultado ser o mesmo a
+    cada execução.
     """
     sorteio = np.random.default_rng(0)
     a, b = np.asarray(referencia, float), np.asarray(comparada, float)
-    ma = np.median(sorteio.choice(a, (REAMOSTRAGENS, len(a))), axis=1)
-    mb = np.median(sorteio.choice(b, (REAMOSTRAGENS, len(b))), axis=1)
+    blocos = sorteio.integers(0, len(a), (REAMOSTRAGENS, len(a)))
+    ma = np.median(a[blocos], axis=1)
+    mb = np.median(b[blocos], axis=1)
     validas = ma != 0
     razoes = mb[validas] / ma[validas]
     if not len(razoes):
@@ -197,19 +269,58 @@ def intervalo_razao(referencia, comparada, confianca=0.95):
     return tuple(np.percentile(razoes, [cauda, 100 - cauda]))
 
 
+def wilcoxon_exato(referencia, comparada):
+    """p-valor bilateral exato do teste de Wilcoxon dos postos sinalizados.
+
+    As diferenças nulas ficam de fora (o tratamento de Wilcoxon), e os empates recebem o
+    posto médio. A distribuição da estatística vem da enumeração de todas as combinações de
+    sinais das diferenças restantes, então o p-valor é exato também com empates e não
+    depende da versão do SciPy. Com 10 pares, são 1.024 combinações.
+    """
+    diferencas = [b - a for a, b in zip(referencia, comparada) if b != a]
+    if not diferencas:
+        return float("nan")
+    ordem = sorted(range(len(diferencas)), key=lambda i: abs(diferencas[i]))
+    postos = [0.0] * len(diferencas)
+    i = 0
+    while i < len(ordem):   # posto médio para valores absolutos iguais
+        j = i
+        while j + 1 < len(ordem) and abs(diferencas[ordem[j + 1]]) == abs(diferencas[ordem[i]]):
+            j += 1
+        for k in range(i, j + 1):
+            postos[ordem[k]] = (i + j) / 2 + 1
+        i = j + 1
+    total = sum(postos)
+    positiva = sum(p for p, d in zip(postos, diferencas) if d > 0)
+    observada = min(positiva, total - positiva)
+    extremas = sum(1 for sinais in itertools.product((False, True), repeat=len(postos))
+                   if min(w := sum(p for p, s in zip(postos, sinais) if s), total - w)
+                   <= observada + 1e-9)
+    return extremas / 2 ** len(postos)
+
+
 def comparar(referencia, comparada):
-    """Medianas, razão com intervalo de 95% e p-valor do Mann-Whitney entre as duas listas."""
-    linha = {"mediana_referencia": mediana(referencia), "mediana_comparada": mediana(comparada),
+    """Medianas, razão com intervalo de 95% e p-valor do Wilcoxon pareado pelo bloco.
+
+    referencia e comparada são dicionários de repetição para valor (por_repeticao). As
+    medianas, o teste e o intervalo usam só os blocos presentes nas duas ferramentas.
+    """
+    blocos = sorted(set(referencia) & set(comparada))
+    a = [referencia[k] for k in blocos]
+    b = [comparada[k] for k in blocos]
+    # as medianas usam os mesmos blocos do teste e do intervalo
+    linha = {"mediana_referencia": mediana(a), "mediana_comparada": mediana(b),
              "n_referencia": len(referencia), "n_comparada": len(comparada),
+             "n_pares": len(blocos),
              "razao": float("nan"), "ic_inferior": float("nan"), "ic_superior": float("nan"),
              "p": float("nan")}
     if linha["mediana_referencia"]:
         linha["razao"] = linha["mediana_comparada"] / linha["mediana_referencia"]
-        if len(referencia) >= 2 and len(comparada) >= 2:
-            linha["ic_inferior"], linha["ic_superior"] = intervalo_razao(referencia, comparada)
-    # com todos os valores iguais nas duas listas, o teste não se aplica
-    if len(referencia) >= 2 and len(comparada) >= 2 and len(set(referencia + comparada)) > 1:
-        linha["p"] = mannwhitneyu(comparada, referencia, alternative="two-sided").pvalue
+        if len(blocos) >= 2:
+            linha["ic_inferior"], linha["ic_superior"] = intervalo_razao(a, b)
+    # com todas as diferenças nulas, o teste não se aplica
+    if len(blocos) >= 2:
+        linha["p"] = wilcoxon_exato(a, b)
     return linha
 
 
@@ -237,6 +348,10 @@ class Tabela:
         linha = {"par": par, "comparacao": f"{NOME[b]} / {NOME[a]}", "condicao": condicao,
                  "medida": medida, "casas": casas, "nota": nota,
                  **comparar(referencia, comparada)}
+        if linha["n_pares"] < BLOCOS:
+            AVISOS.append(f"{self.nome}: {NOME_PAR[par]}, {condicao} {medida} com "
+                          f"{linha['n_pares']} pares ({linha['n_referencia']} e "
+                          f"{linha['n_comparada']} execuções)")
         self.linhas.append(linha)
         if resumo:
             RESUMO.append({**linha, "rotulo": resumo})
@@ -245,7 +360,7 @@ class Tabela:
         """Grava o CSV com os números brutos e o .tex com o ambiente tabular formatado."""
         campos = ["par", "comparacao", "condicao", "medida", "mediana_referencia",
                   "mediana_comparada", "razao", "ic_inferior", "ic_superior", "p",
-                  "n_referencia", "n_comparada", "nota"]
+                  "n_referencia", "n_comparada", "n_pares", "nota"]
         with open(pasta / f"{self.nome}.csv", "w", newline="") as arquivo:
             saida = csv.DictWriter(arquivo, fieldnames=campos, extrasaction="ignore")
             saida.writeheader()
@@ -338,6 +453,21 @@ def salvar(figura, pasta, nome):
 
 # ---------------------------------------------------------------- saturação
 
+def limite_inferior(execucoes, ferramentas):
+    """Nota "a" quando a maioria das saturações de alguma ferramenta parou antes do backend.
+
+    Isso acontece quando o gerador chegou ao limite (gerador_limitado) ou o Collector
+    recusou dados com o backend ainda em dia (recusado). Nesses casos, a vazão máxima é só um
+    limite inferior da capacidade do backend.
+    """
+    for f in ferramentas:
+        paradas = [(r.get("saturacao") or {}).get("parada") for r in filtrar(execucoes, f)]
+        limitadas = sum(p in ("gerador_limitado", "recusado") for p in paradas)
+        if paradas and limitadas > len(paradas) / 2:
+            return "a"
+    return ""
+
+
 def ler_degraus(resumo):
     """Taxa pedida e aceita de cada degrau, lidas no degraus.csv da execução."""
     arquivo = resumo["pasta"] / "degraus.csv"
@@ -356,7 +486,7 @@ def saturacao(execucoes, figuras, tabelas):
         maximo = 0
         vazoes = {}
         for f in ferramentas:
-            vazoes[f] = []
+            vazoes[f] = {}
             for r in filtrar(execucoes, f):
                 degraus = ler_degraus(r)
                 if degraus:
@@ -371,7 +501,7 @@ def saturacao(execucoes, figuras, tabelas):
                                   markeredgecolor="white", markeredgewidth=0.5, zorder=4)
                 vazao = (r.get("saturacao") or {}).get("vazao_maxima")
                 if vazao is not None:
-                    vazoes[f].append(vazao)
+                    vazoes[f][r["execucao"]["repeticao"]] = vazao
         eixo.plot([0, maximo * 1.05], [0, maximo * 1.05], color=CINZA, linewidth=0.7,
                   linestyle="--", zorder=0)   # diagonal: tudo o que foi pedido foi aceito
         eixo.set_xlim(0, maximo * 1.05)
@@ -382,9 +512,7 @@ def saturacao(execucoes, figuras, tabelas):
             eixo.set_ylabel("Taxa aceita")
         eixo_brasileiro(eixo)
         legenda_par(eixo, par)
-        # a comparada do par de métricas parou por limite do gerador: só limite inferior
-        paradas = [(r.get("saturacao") or {}).get("parada") for r in filtrar(execucoes, ferramentas[1])]
-        nota = "a" if paradas and paradas.count("gerador_limitado") > len(paradas) / 2 else ""
+        nota = limite_inferior(execucoes, ferramentas)
         tabela.comparar(par, f"Vazão máxima ({ITEM[par]})", vazoes[ferramentas[0]],
                         vazoes[ferramentas[1]], casas=0, nota=nota,
                         resumo="Vazão máxima (maior é melhor)" + (", limite inferior" if nota else ""))
@@ -427,19 +555,22 @@ def ingestao(execucoes, figuras, tabelas):
             ra, rb = filtrar(execucoes, a, f"{n}pct"), filtrar(execucoes, b, f"{n}pct")
             nivel = f"{n}%"
             destaque = n == NIVEIS[-1]   # o nível mais alto entra na figura-resumo
-            tabela.comparar(par, "CPU (%)", [cpu(r) for r in ra],
-                            [cpu(r) for r in rb], nivel,
-                            resumo=destaque and f"CPU do backend, ingestão a {n}%")
-            tabela.comparar(par, "Memória (MiB)", [memoria(r) for r in ra],
-                            [memoria(r) for r in rb], nivel, casas=0,
+            tabela.comparar(par, "CPU (%)", por_repeticao(ra, cpu), por_repeticao(rb, cpu),
+                            nivel, resumo=destaque and f"CPU do backend, ingestão a {n}%")
+            tabela.comparar(par, "Memória (MiB)", por_repeticao(ra, memoria),
+                            por_repeticao(rb, memoria), nivel, casas=0,
                             resumo=destaque and f"Memória do backend, ingestão a {n}%")
             if par != "metricas":
-                tabela.comparar(par, "CPU do Collector (%)",
-                                [cpu(r, "recursos_collector") for r in ra],
-                                [cpu(r, "recursos_collector") for r in rb], nivel)
-                tabela.comparar(par, "CPU somada (%)",
-                                [cpu(r) + cpu(r, "recursos_collector") for r in ra],
-                                [cpu(r) + cpu(r, "recursos_collector") for r in rb], nivel,
+                def coletor(r):
+                    return cpu(r, "recursos_collector")
+
+                def somada(r):
+                    return cpu(r) + cpu(r, "recursos_collector")
+
+                tabela.comparar(par, "CPU do Collector (%)", por_repeticao(ra, coletor),
+                                por_repeticao(rb, coletor), nivel)
+                tabela.comparar(par, "CPU somada (%)", por_repeticao(ra, somada),
+                                por_repeticao(rb, somada), nivel,
                                 resumo=destaque and f"CPU com o Collector, ingestão a {n}%")
     salvar(figura, figuras, "ingestao_recursos")
     tabela.gravar(tabelas)
@@ -509,15 +640,18 @@ def cardinalidade(execucoes, figuras, tabelas):
         ra, rb = filtrar(execucoes, a, nome), filtrar(execucoes, b, nome)
         rotulo = NOME_PATAMAR[series]
         maior = series == PATAMARES[-1][1]   # o maior patamar entra na figura-resumo
-        tabela.comparar("metricas", "CPU (%)", [cpu(r) for r in ra], [cpu(r) for r in rb],
+        tabela.comparar("metricas", "CPU (%)", por_repeticao(ra, cpu), por_repeticao(rb, cpu),
                         rotulo, resumo=maior and f"CPU, cardinalidade de {rotulo}")
-        tabela.comparar("metricas", "Memória (MiB)", [memoria(r) for r in ra],
-                        [memoria(r) for r in rb], rotulo, casas=0,
+        tabela.comparar("metricas", "Memória (MiB)", por_repeticao(ra, memoria),
+                        por_repeticao(rb, memoria), rotulo, casas=0,
                         resumo=maior and f"Memória, cardinalidade de {rotulo}")
+
         # memória por série: quanto cada série ativa custa ao backend
-        tabela.comparar("metricas", "Bytes por série",
-                        [memoria(r) * 2**20 / series for r in ra],
-                        [memoria(r) * 2**20 / series for r in rb], rotulo, casas=0)
+        def por_serie(r, series=series):
+            return memoria(r) * 2**20 / series
+
+        tabela.comparar("metricas", "Bytes por série", por_repeticao(ra, por_serie),
+                        por_repeticao(rb, por_serie), rotulo, casas=0)
     salvar(figura, figuras, "cardinalidade")
     tabela.gravar(tabelas)
 
@@ -543,15 +677,21 @@ def realista(execucoes, figuras, tabelas):
                 eixo.set_ylabel(medida)
             eixo_brasileiro(eixo, x=False)
         ra, rb = filtrar(execucoes, ferramentas[0]), filtrar(execucoes, ferramentas[1])
-        tabela.comparar(par, "CPU (%)", [cpu(r) for r in ra], [cpu(r) for r in rb],
+        tabela.comparar(par, "CPU (%)", por_repeticao(ra, cpu), por_repeticao(rb, cpu),
                         resumo="CPU, cenário realista")
-        tabela.comparar(par, "Memória (MiB)", [memoria(r) for r in ra],
-                        [memoria(r) for r in rb], casas=0, resumo="Memória, cenário realista")
-        tabela.comparar(par, "Disco por item (bytes)",
-                        [r["bytes_por_item"] for r in ra if r.get("bytes_por_item")],
-                        [r["bytes_por_item"] for r in rb if r.get("bytes_por_item")],
-                        casas=2 if par == "metricas" else 0,
+        tabela.comparar(par, "Memória (MiB)", por_repeticao(ra, memoria),
+                        por_repeticao(rb, memoria), casas=0, resumo="Memória, cenário realista")
+        tabela.comparar(par, "Disco por item (bytes)", por_repeticao(ra, disco_por_item),
+                        por_repeticao(rb, disco_por_item), casas=2 if par == "metricas" else 0,
                         resumo="Disco por item, cenário realista")
+
+        # o Collector da Demo converte os dados para o backend avaliado. No par de métricas, o
+        # exportador é o mesmo para os dois, e esta linha confere que o custo dele também é
+        def coletor_demo(r):
+            return (r.get("recursos_demo") or {}).get("otel-collector", {}).get("cpu_pct")
+
+        tabela.comparar(par, "CPU do Collector (%)", por_repeticao(ra, coletor_demo),
+                        por_repeticao(rb, coletor_demo))
     salvar(figura, figuras, "realista_recursos")
     tabela.gravar(tabelas)
 
@@ -587,13 +727,17 @@ def consulta(execucoes, figuras, tabelas):
         a, b = PARES[par]
         posicoes, rotulos = [], []
         for i, (chave, rotulo) in enumerate(consultas):
-            grupos = [[r["consultas"][chave]["mediana_ms"] for r in filtrar(execucoes, f)
-                       if chave in r.get("consultas", {})] for f in (a, b)]
-            caixas(eixo, grupos, [3 * i, 3 * i + 1], [cor(a), cor(b)])
+            def tempo(r, medida, chave=chave):
+                return (r.get("consultas") or {}).get(chave, {}).get(medida)
+
+            grupos = [por_repeticao(filtrar(execucoes, f), lambda r: tempo(r, "mediana_ms"))
+                      for f in (a, b)]
+            caixas(eixo, [list(g.values()) for g in grupos], [3 * i, 3 * i + 1],
+                   [cor(a), cor(b)])
             posicoes.append(3 * i + 0.5)
             rotulos.append(rotulo)
-            p95 = [[r["consultas"][chave]["p95_ms"] for r in filtrar(execucoes, f)
-                    if chave in r.get("consultas", {})] for f in (a, b)]
+            p95 = [por_repeticao(filtrar(execucoes, f), lambda r: tempo(r, "p95_ms"))
+                   for f in (a, b)]
             tabela.comparar(par, "Mediana (ms)", grupos[0], grupos[1], rotulo,
                             resumo=(f"Consulta: {rotulo.lower()}" if par == "logs"
                                     else f"Busca por {rotulo.lower()}"))
@@ -609,6 +753,194 @@ def consulta(execucoes, figuras, tabelas):
         legenda_par(eixo, par, abaixo=True)
     salvar(figura, figuras, "consultas")
     tabela.gravar(tabelas)
+
+
+# ---------------------------------------------------------------- custos (FinOps)
+
+def fracao_dominante(resumo, chave, instancia):
+    """Fração da instância ocupada pelos contêineres, pelo recurso dominante.
+
+    É a maior entre a fração da CPU e a da memória, como na alocação por recurso dominante:
+    um backend que reserva metade da memória ocupa metade da instância, mesmo usando pouca
+    CPU, porque essa memória não pode ser usada por outro serviço.
+    """
+    dados = INSTANCIAS[instancia]
+    return max(cpu(resumo, chave) / (100 * dados["vcpus"]),
+               memoria(resumo, chave) / dados["memoria_mib"])
+
+
+def custo_ingestao(resumo, parte):
+    """Custo por bilhão de itens na ingestão, pela fração dominante de cada instância.
+
+    parte é backend, collector ou total. A taxa é a entregue ao backend no nível de carga.
+    """
+    taxa = (resumo.get("carga") or {}).get("entregue")
+    if not taxa:
+        return None
+    custo_hora = 0.0
+    if parte in ("backend", "total"):
+        custo_hora += (fracao_dominante(resumo, "recursos_backend", "backend")
+                       * INSTANCIAS["backend"]["preco_hora"])
+    if parte in ("collector", "total"):
+        if not resumo.get("recursos_collector"):
+            return None   # sem a medida do Collector, a execução fica de fora, e não com zero
+        custo_hora += (fracao_dominante(resumo, "recursos_collector", "collector")
+                       * INSTANCIAS["collector"]["preco_hora"])
+    return custo_hora / (taxa * 3600) * BILHAO
+
+
+def finops(execucoes, tabelas):
+    """Tabela de custos por bilhão de itens, a partir dos preços sob demanda da AWS.
+
+    Três situações, em dólares por bilhão de itens:
+    - vazão máxima: o preço da instância do backend dividido pela vazão máxima da saturação,
+      ou seja, o menor custo de ingestão que a instância permite;
+    - 75% de S: a fração da instância usada pelo backend e pelo Collector, pelo recurso
+      dominante, dividida pela taxa entregue. Mede o custo do que cada ferramenta consome
+      com a mesma carga, com o custo da conversão no Collector à parte;
+    - cenário realista: o disco por item multiplicado pelo preço do gp3, por mês de
+      retenção.
+    """
+    tabela = Tabela("finops", "Situação")
+    preco = INSTANCIAS["backend"]["preco_hora"]
+    for par, (a, b) in PARES.items():
+        saturacoes = execucoes.get("saturacao", [])
+
+        def unitario(r):
+            vazao = (r.get("saturacao") or {}).get("vazao_maxima")
+            return preco / (vazao * 3600) * BILHAO if vazao else None
+
+        nota = limite_inferior(saturacoes, (a, b))
+        tabela.comparar(par, "Backend", por_repeticao(filtrar(saturacoes, a), unitario),
+                        por_repeticao(filtrar(saturacoes, b), unitario), "Vazão máxima",
+                        casas=2, nota=nota)
+        ingestoes = execucoes.get("ingestao", [])
+        ra, rb = filtrar(ingestoes, a, "75pct"), filtrar(ingestoes, b, "75pct")
+        partes = (("Backend", "backend"),) if par == "metricas" else (
+            ("Backend", "backend"), ("Collector", "collector"), ("Total", "total"))
+        for rotulo, parte in partes:
+            tabela.comparar(par, rotulo, por_repeticao(ra, lambda r: custo_ingestao(r, parte)),
+                            por_repeticao(rb, lambda r: custo_ingestao(r, parte)),
+                            "75% de S", casas=2)
+
+        def armazenamento(r):
+            item = disco_por_item(r)
+            return item * BILHAO / 2**30 * PRECO_GP3 if item else None
+
+        realistas = execucoes.get("realista", [])
+        tabela.comparar(par, "Disco por mês", por_repeticao(filtrar(realistas, a), armazenamento),
+                        por_repeticao(filtrar(realistas, b), armazenamento),
+                        "Realista", casas=2)
+    tabela.gravar(tabelas)
+
+
+# ---------------------------------------------------------------- infraestrutura
+
+def ler_cloudwatch(arquivo):
+    """Séries do CloudWatch: (instância, métrica) para {início do período: valor}."""
+    series = {}
+    with open(arquivo) as f:
+        for l in csv.DictReader(f):
+            instante = datetime.fromisoformat(l["instante"]).timestamp()
+            series.setdefault((l["instancia"], l["metrica"]), {})[instante] = float(l["valor"])
+    return series
+
+
+def infraestrutura(execucoes, raiz, tabelas):
+    """Uso do disco, da rede e da CPU das instâncias durante cada saturação.
+
+    Lê resultados/infraestrutura/cloudwatch.csv, exportado do CloudWatch com médias de 5
+    minutos. Para cada saturação, pega os períodos inteiros dentro da carga e guarda o maior
+    valor de cada medida, como fração do limite correspondente: 125 MiB/s e 3.000 IOPS do
+    volume gp3, a banda base de rede da m7a.xlarge e 100% de CPU. As métricas de um mesmo
+    período são combinadas pelo instante, e não pela posição. A tabela traz, por ferramenta,
+    a mediana desses máximos nas 10 repetições e, entre parênteses, o maior deles. Mostra se
+    alguma parte da infraestrutura chegou ao limite antes do backend, o que faria a vazão
+    máxima medir a infraestrutura, e não a ferramenta. Uma média de 5 minutos abaixo do
+    limite não descarta picos mais curtos dentro dos degraus de 3 minutos.
+    """
+    arquivo = Path(raiz) / "infraestrutura" / "cloudwatch.csv"
+    if not arquivo.exists():
+        print(f"sem {arquivo}, tabela de infraestrutura não gerada")
+        return
+    series = ler_cloudwatch(arquivo)
+
+    def janela(instancia, metrica, inicio, fim):
+        """{início do período: valor} dos períodos inteiros dentro da carga."""
+        return {t: v for t, v in series.get((instancia, metrica), {}).items()
+                if t >= inicio - 60 and t + PERIODO_CLOUDWATCH <= fim + 60}
+
+    def taxa(instancia, metricas, inicio, fim):
+        """Soma das métricas em cada período presente em todas, dividida pela duração."""
+        colunas = [janela(instancia, m, inicio, fim) for m in metricas]
+        instantes = set.intersection(*(set(c) for c in colunas))
+        return [sum(c[t] for c in colunas) / PERIODO_CLOUDWATCH for t in sorted(instantes)]
+
+    # chave, rótulo no LaTeX (None fica só no CSV) e se o extremo é o maior ou o menor valor
+    medidas = (("disco_mib_s", None, max), ("disco_pct", "Disco", max),
+               ("iops", None, max), ("iops_pct", "IOPS", max),
+               ("rede_mib_s", None, max), ("rede_pct", "Rede", max),
+               ("cpu_1", "CPU 1", max), ("cpu_2", "CPU 2", max), ("cpu_3", "CPU 3", max),
+               ("saldo_ebs", None, min))
+    linhas = []
+    for par, ferramentas in PARES.items():
+        for f in ferramentas:
+            maximos = {chave: [] for chave, _, _ in medidas}
+            for r in filtrar(execucoes.get("saturacao", []), f):
+                inicio, fim = r["inicio_carga"], r["fim_carga"]
+                disco = taxa("1-backends", ("EBSReadBytes", "EBSWriteBytes"), inicio, fim)
+                iops = taxa("1-backends", ("EBSReadOps", "EBSWriteOps"), inicio, fim)
+                rede = taxa("1-backends", ("NetworkIn",), inicio, fim)
+                cpus = [list(janela(i, "CPUUtilization", inicio, fim).values())
+                        for i in ("1-backends", "2-collector-demo", "3-orquestrador")]
+                saldos = (list(janela("1-backends", "EBSByteBalance%", inicio, fim).values())
+                          + list(janela("1-backends", "EBSIOBalance%", inicio, fim).values()))
+                if not (disco and iops and rede and all(cpus) and saldos):
+                    continue   # saturação sem nenhum período inteiro de 5 minutos
+                maximos["disco_mib_s"].append(max(disco) / 2**20)
+                maximos["disco_pct"].append(max(disco) / 2**20 / LIMITE_GP3_MIB_S * 100)
+                maximos["iops"].append(max(iops))
+                maximos["iops_pct"].append(max(iops) / LIMITE_GP3_IOPS * 100)
+                maximos["rede_mib_s"].append(max(rede) / 2**20)
+                maximos["rede_pct"].append(max(rede) / 2**20 / LIMITE_REDE_MIB_S * 100)
+                for n, valores in enumerate(cpus, start=1):
+                    maximos[f"cpu_{n}"].append(max(valores))
+                maximos["saldo_ebs"].append(min(saldos))
+            if maximos["disco_mib_s"]:
+                linha = {"par": par, "ferramenta": f, "execucoes": len(maximos["disco_mib_s"])}
+                for chave, _, extremo in medidas:
+                    linha[chave] = mediana(maximos[chave])
+                    linha[f"{chave}_extremo"] = extremo(maximos[chave])
+                linhas.append(linha)
+    if not linhas:
+        return
+    campos = ["par", "ferramenta", "execucoes"] + [c for chave, _, _ in medidas
+                                                   for c in (chave, f"{chave}_extremo")]
+    with open(tabelas / "infraestrutura.csv", "w", newline="") as saida:
+        escrita = csv.DictWriter(saida, fieldnames=campos)
+        escrita.writeheader()
+        escrita.writerows(linhas)
+    # no LaTeX, as porcentagens do limite: a mediana dos máximos e, entre parênteses, o maior
+    colunas = [(chave, rotulo) for chave, rotulo, _ in medidas if rotulo]
+    texto = ["{\\setlength{\\tabcolsep}{3.5pt}",
+             "\\begin{tabular}{l" + "r" * len(colunas) + "}", "\\toprule",
+             " & ".join(["Ferramenta"] + [f"{rotulo} (\\%)" for _, rotulo in colunas])
+             + " \\\\", "\\midrule"]
+    anterior = None
+    for linha in linhas:
+        if anterior is not None and linha["par"] != anterior:
+            texto.append("\\midrule")
+        anterior = linha["par"]
+        celulas = [NOME[linha["ferramenta"]]] + [
+            f"{numero(linha[c], 0)} ({numero(linha[c + '_extremo'], 0)})" for c, _ in colunas]
+        texto.append(" & ".join(celulas) + " \\\\")
+    texto += ["\\bottomrule", "\\end{tabular}}", ""]
+    (tabelas / "infraestrutura.tex").write_text("\n".join(texto))
+    for instancia in ("1-backends", "2-collector-demo", "3-orquestrador"):
+        saldos = [v for m in ("EBSByteBalance%", "EBSIOBalance%")
+                  for v in series.get((instancia, m), {}).values()]
+        if saldos:
+            print(f"menor saldo de EBS em todo o experimento, {instancia}: {numero(min(saldos), 0)}%")
 
 
 # ---------------------------------------------------------------- figura-resumo
@@ -719,6 +1051,10 @@ def verificacao(execucoes, tabelas):
         print(f"  {experimento:<14} {len(lista):>4} execuções, {len(grupos)} de {combinacoes} "
               f"combinações, de {repeticoes[0]} a {repeticoes[-1]} repetições cada")
     print(f"{len(problemas)} execuções com avisos, ver verificacao.csv")
+    for aviso in AVISOS:
+        print(f"aviso de pareamento: {aviso}")
+    if not AVISOS:
+        print(f"todas as comparações com {BLOCOS} pares completos")
 
 
 # ---------------------------------------------------------------- principal
@@ -742,6 +1078,8 @@ def main():
     for experimento, funcao in etapas.items():
         if experimento in execucoes:
             funcao(execucoes[experimento], figuras, tabelas)
+    finops(execucoes, tabelas)
+    infraestrutura(execucoes, args.resultados, tabelas)
     resumo(figuras)
     verificacao(execucoes, tabelas)
     print(f"tabelas em {tabelas} e figuras em {figuras}")
