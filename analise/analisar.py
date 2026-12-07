@@ -221,6 +221,11 @@ def cpu(resumo, chave="recursos_backend"):
     return sum(v["cpu_pct"] or 0 for v in resumo.get(chave, {}).values())
 
 
+def nucleos(resumo, chave="recursos_backend"):
+    """CPU somada dos contêineres, em núcleos: 2,5 equivale a dois núcleos e meio."""
+    return cpu(resumo, chave) / 100
+
+
 def memoria(resumo, chave="recursos_backend"):
     """Memória mediana somada dos contêineres, em MiB.
 
@@ -327,15 +332,20 @@ def comparar(referencia, comparada):
 class Tabela:
     """Linhas de comparação entre as ferramentas de cada par, gravadas em CSV e em LaTeX.
 
-    No LaTeX, a primeira coluna traz só o nome do par, para a tabela caber na largura do
-    texto. A legenda da tabela na monografia deve dizer que a referência é Loki, Prometheus
-    e Jaeger, e a comparada, Elasticsearch, VictoriaMetrics e Zipkin.
+    No LaTeX, cada par começa com uma linha com o nome do par e das duas ferramentas, acima
+    das colunas das medianas. A da esquerda é a referência (Loki, Prometheus e Jaeger), e a
+    da direita, a comparada. A razão é a da direita dividida pela da esquerda.
     """
 
-    def __init__(self, nome, coluna_condicao=None):
-        """nome é o nome dos arquivos, e coluna_condicao o título da coluna de condição."""
+    def __init__(self, nome, coluna_condicao=None, so_condicao=None):
+        """nome é o nome dos arquivos, e coluna_condicao o título da coluna de condição.
+
+        so_condicao, quando dada, limita o .tex às linhas dessa condição, sem a coluna de
+        condição. O CSV traz sempre todas as linhas.
+        """
         self.nome = nome
         self.coluna_condicao = coluna_condicao
+        self.so_condicao = so_condicao
         self.linhas = []
 
     def comparar(self, par, medida, referencia, comparada, condicao="", casas=1, nota="",
@@ -366,21 +376,30 @@ class Tabela:
             saida.writeheader()
             saida.writerows(self.linhas)
 
-        condicao = self.coluna_condicao is not None
-        cabecalho = (["Par"] + ([self.coluna_condicao] if condicao else [])
-                     + ["Medida", "Referência", "Comparada", "Razão (intervalo de 95\\%)",
-                        "p-valor"])
-        colunas = "l" + ("l" if condicao else "") + "l" + "rr" + "c" + "r"
+        linhas = [l for l in self.linhas
+                  if self.so_condicao is None or l["condicao"] == self.so_condicao]
+        condicao = self.coluna_condicao is not None and self.so_condicao is None
+        vazias = [""] if condicao else []
+        colunas = ("l" if condicao else "") + "l" + "rr" + "c" + "r"
+        # a razão é a coluna da direita dividida pela da esquerda, como diz o cabeçalho
+        razao_titulo = "\\shortstack{Razão, direita $\\div$ esquerda\\\\(intervalo de 95\\%)}"
         # o espaço entre colunas menor que o padrão (6pt) faz as tabelas caberem em 16 cm
         texto = ["{\\setlength{\\tabcolsep}{3.5pt}", f"\\begin{{tabular}}{{{colunas}}}",
                  "\\toprule",
-                 " & ".join(cabecalho) + " \\\\", "\\midrule"]
-        anterior = None
-        for linha in self.linhas:
-            primeira = linha["par"] != anterior   # o nome da comparação só na primeira linha
-            if anterior is not None and primeira:
+                 " & ".join(([self.coluna_condicao] if condicao else [])
+                            + ["Medida", "\\multicolumn{2}{c}{Mediana}", razao_titulo,
+                               "p-valor"]) + " \\\\"]
+        anterior_par, anterior_condicao = None, None
+        for linha in linhas:
+            if linha["par"] != anterior_par:
+                # cada par começa com uma linha com o nome do par e das duas ferramentas
+                a, b = PARES[linha["par"]]
                 texto.append("\\midrule")
-            anterior = linha["par"]
+                texto.append(" & ".join(vazias + [f"\\textbf{{{NOME_PAR[linha['par']]}}}",
+                                                  f"\\textbf{{{NOME[a]}}}",
+                                                  f"\\textbf{{{NOME[b]}}}", "", ""])
+                             + " \\\\")
+                anterior_par, anterior_condicao = linha["par"], None
             significativo = not np.isnan(linha["p"]) and linha["p"] < ALFA
             razao = numero(linha["razao"], 2)
             p = "--" if np.isnan(linha["p"]) else valor_p(linha["p"])
@@ -391,8 +410,13 @@ class Tabela:
                           f"{numero(linha['ic_superior'], 2)})")
             medida = latex(linha["medida"]) + (f"\\textsuperscript{{{linha['nota']}}}"
                                                if linha["nota"] else "")
-            celulas = ([NOME_PAR[linha["par"]] if primeira else ""]
-                       + ([latex(linha["condicao"])] if condicao else [])
+            # a condição só aparece quando muda, para a tabela ficar mais limpa
+            celula_condicao = []
+            if condicao:
+                mudou = linha["condicao"] != anterior_condicao
+                celula_condicao = [latex(linha["condicao"]) if mudou else ""]
+                anterior_condicao = linha["condicao"]
+            celulas = (celula_condicao
                        + [medida, numero(linha["mediana_referencia"], linha["casas"]),
                           numero(linha["mediana_comparada"], linha["casas"]), razao, p])
             texto.append(" & ".join(celulas) + " \\\\")
@@ -524,10 +548,11 @@ def saturacao(execucoes, figuras, tabelas):
 
 def ingestao(execucoes, figuras, tabelas):
     """Linhas de CPU e memória por nível, barras de backend e Collector e a tabela."""
-    tabela = Tabela("ingestao", "Nível")
+    # no LaTeX, só o nível mais alto: os três níveis estão na figura e no CSV
+    tabela = Tabela("ingestao", "Nível", so_condicao=f"{NIVEIS[-1]}%")
     figura, eixos = paineis(2, 3, 4.4)
     for coluna, (par, ferramentas) in enumerate(PARES.items()):
-        for linha, (medida, funcao, divisor) in enumerate((("CPU (%)", cpu, 1),
+        for linha, (medida, funcao, divisor) in enumerate((("CPU (núcleos)", cpu, 100),
                                                             ("Memória (GiB)", memoria, 1024))):
             eixo = eixos[linha][coluna]
             for f in ferramentas:
@@ -555,22 +580,23 @@ def ingestao(execucoes, figuras, tabelas):
             ra, rb = filtrar(execucoes, a, f"{n}pct"), filtrar(execucoes, b, f"{n}pct")
             nivel = f"{n}%"
             destaque = n == NIVEIS[-1]   # o nível mais alto entra na figura-resumo
-            tabela.comparar(par, "CPU (%)", por_repeticao(ra, cpu), por_repeticao(rb, cpu),
-                            nivel, resumo=destaque and f"CPU do backend, ingestão a {n}%")
+            tabela.comparar(par, "CPU (núcleos)", por_repeticao(ra, nucleos),
+                            por_repeticao(rb, nucleos), nivel, casas=2,
+                            resumo=destaque and f"CPU do backend, ingestão a {n}%")
             tabela.comparar(par, "Memória (MiB)", por_repeticao(ra, memoria),
                             por_repeticao(rb, memoria), nivel, casas=0,
                             resumo=destaque and f"Memória do backend, ingestão a {n}%")
             if par != "metricas":
                 def coletor(r):
-                    return cpu(r, "recursos_collector")
+                    return nucleos(r, "recursos_collector")
 
                 def somada(r):
-                    return cpu(r) + cpu(r, "recursos_collector")
+                    return nucleos(r) + nucleos(r, "recursos_collector")
 
-                tabela.comparar(par, "CPU do Collector (%)", por_repeticao(ra, coletor),
-                                por_repeticao(rb, coletor), nivel)
-                tabela.comparar(par, "CPU somada (%)", por_repeticao(ra, somada),
-                                por_repeticao(rb, somada), nivel,
+                tabela.comparar(par, "CPU do Collector (núcleos)", por_repeticao(ra, coletor),
+                                por_repeticao(rb, coletor), nivel, casas=2)
+                tabela.comparar(par, "CPU somada (núcleos)", por_repeticao(ra, somada),
+                                por_repeticao(rb, somada), nivel, casas=2,
                                 resumo=destaque and f"CPU com o Collector, ingestão a {n}%")
     salvar(figura, figuras, "ingestao_recursos")
     tabela.gravar(tabelas)
@@ -585,7 +611,7 @@ def ingestao_collector(execucoes, figuras, nivel=75):
     """
     figura, eixos = paineis(1, 4, 2.3)
     pares = [p for p in PARES if p != "metricas"]
-    medidas = (("CPU (%)", cpu, 1), ("Memória (GiB)", memoria, 1024))
+    medidas = (("CPU (núcleos)", cpu, 100), ("Memória (GiB)", memoria, 1024))
     for indice, (par, (medida, funcao, divisor)) in enumerate(
             [(p, m) for p in pares for m in medidas]):
         eixo = eixos[0][indice]
@@ -618,7 +644,7 @@ def cardinalidade(execucoes, figuras, tabelas):
     figura, eixos = paineis(1, 2, 2.4)
     a, b = PARES["metricas"]
     x = [series / 1e3 for _, series in PATAMARES]
-    for eixo, (medida, funcao, divisor) in zip(eixos[0], (("CPU (%)", cpu, 1),
+    for eixo, (medida, funcao, divisor) in zip(eixos[0], (("CPU (núcleos)", cpu, 100),
                                                            ("Memória (GiB)", memoria, 1024))):
         for f in (a, b):
             valores = [[funcao(r) / divisor for r in filtrar(execucoes, f, nome)]
@@ -640,8 +666,9 @@ def cardinalidade(execucoes, figuras, tabelas):
         ra, rb = filtrar(execucoes, a, nome), filtrar(execucoes, b, nome)
         rotulo = NOME_PATAMAR[series]
         maior = series == PATAMARES[-1][1]   # o maior patamar entra na figura-resumo
-        tabela.comparar("metricas", "CPU (%)", por_repeticao(ra, cpu), por_repeticao(rb, cpu),
-                        rotulo, resumo=maior and f"CPU, cardinalidade de {rotulo}")
+        tabela.comparar("metricas", "CPU (núcleos)", por_repeticao(ra, nucleos),
+                        por_repeticao(rb, nucleos), rotulo, casas=2,
+                        resumo=maior and f"CPU, cardinalidade de {rotulo}")
         tabela.comparar("metricas", "Memória (MiB)", por_repeticao(ra, memoria),
                         por_repeticao(rb, memoria), rotulo, casas=0,
                         resumo=maior and f"Memória, cardinalidade de {rotulo}")
@@ -663,7 +690,7 @@ def realista(execucoes, figuras, tabelas):
     tabela = Tabela("realista")
     figura, eixos = paineis(2, 3, 4.4)
     for coluna, (par, ferramentas) in enumerate(PARES.items()):
-        for linha, (medida, funcao, divisor) in enumerate((("CPU (%)", cpu, 1),
+        for linha, (medida, funcao, divisor) in enumerate((("CPU (núcleos)", cpu, 100),
                                                             ("Memória (GiB)", memoria, 1024))):
             eixo = eixos[linha][coluna]
             grupos = [[funcao(r) / divisor for r in filtrar(execucoes, f)] for f in ferramentas]
@@ -677,8 +704,8 @@ def realista(execucoes, figuras, tabelas):
                 eixo.set_ylabel(medida)
             eixo_brasileiro(eixo, x=False)
         ra, rb = filtrar(execucoes, ferramentas[0]), filtrar(execucoes, ferramentas[1])
-        tabela.comparar(par, "CPU (%)", por_repeticao(ra, cpu), por_repeticao(rb, cpu),
-                        resumo="CPU, cenário realista")
+        tabela.comparar(par, "CPU (núcleos)", por_repeticao(ra, nucleos),
+                        por_repeticao(rb, nucleos), casas=3, resumo="CPU, cenário realista")
         tabela.comparar(par, "Memória (MiB)", por_repeticao(ra, memoria),
                         por_repeticao(rb, memoria), casas=0, resumo="Memória, cenário realista")
         tabela.comparar(par, "Disco por item (bytes)", por_repeticao(ra, disco_por_item),
@@ -688,10 +715,11 @@ def realista(execucoes, figuras, tabelas):
         # o Collector da Demo converte os dados para o backend avaliado. No par de métricas, o
         # exportador é o mesmo para os dois, e esta linha confere que o custo dele também é
         def coletor_demo(r):
-            return (r.get("recursos_demo") or {}).get("otel-collector", {}).get("cpu_pct")
+            valor = (r.get("recursos_demo") or {}).get("otel-collector", {}).get("cpu_pct")
+            return valor / 100 if valor is not None else None
 
-        tabela.comparar(par, "CPU do Collector (%)", por_repeticao(ra, coletor_demo),
-                        por_repeticao(rb, coletor_demo))
+        tabela.comparar(par, "CPU do Collector (núcleos)", por_repeticao(ra, coletor_demo),
+                        por_repeticao(rb, coletor_demo), casas=3)
     salvar(figura, figuras, "realista_recursos")
     tabela.gravar(tabelas)
 
