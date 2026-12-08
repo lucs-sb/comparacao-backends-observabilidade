@@ -4,8 +4,8 @@ Nos pares de logs e de traces, um telemetrygen por serviço envia ao Collector, 
 entregue é lida nos contadores do Collector. No par de métricas, vários avalanche enviam
 direto ao backend por escrita remota, e a taxa é lida nos contadores do próprio backend.
 
-Os geradores rodam em segundo plano, como contêineres da instância 3, e são removidos pelo
-nome ao fim de cada carga. As leituras de CPU da instância 3 mostram se foi o gerador, e não
+Os geradores rodam em segundo plano, como contêineres da instância 1, e são removidos pelo
+nome ao fim de cada carga. As leituras de CPU da instância 1 mostram se foi o gerador, e não
 o backend, que deixou de acompanhar a taxa pedida.
 """
 import csv
@@ -172,7 +172,7 @@ def ler_backend(ferramenta):
 
 
 def cpu_geradores():
-    """Tempo de CPU acumulado dos contêineres do avalanche, lido no cAdvisor da instância 3."""
+    """Tempo de CPU acumulado dos contêineres do avalanche, lido no cAdvisor da instância 1."""
     try:
         leitura = ler(HOST_CARGA)
     except requests.RequestException:
@@ -223,7 +223,7 @@ def encerrar(processos, espera=30):
             processo.kill()
 
 
-# ---------------------------------------------------------------- instância 3 e amostras
+# ---------------------------------------------------------------- instância 1 e amostras
 
 def cpu_instancia():
     """Tempo ocupado e total de todos os núcleos desta máquina, lidos em /proc/stat.
@@ -241,7 +241,7 @@ def cpu_instancia():
 
 
 def pct_instancia(inicio, fim):
-    """CPU ocupada da instância 3 entre duas leituras de cpu_instancia, em porcentagem."""
+    """CPU ocupada da instância 1 entre duas leituras de cpu_instancia, em porcentagem."""
     if not inicio or not fim or fim[1] <= inicio[1]:
         return None
     return (fim[0] - inicio[0]) / (fim[1] - inicio[1]) * 100

@@ -8,7 +8,7 @@ dele. A execução para no primeiro degrau que não for ok, e a vazão máxima �
 - saturado: o backend não acompanhou, por falhas, fila cheia, entrega abaixo do recebido ou
   respostas lentas que seguraram o gerador;
 - recusado: o Collector recusou dados com o backend em dia;
-- gerador_limitado: a taxa não foi atingida porque a instância 3 chegou ao limite de CPU.
+- gerador_limitado: a taxa não foi atingida porque a instância 1 chegou ao limite de CPU.
   Nesse caso, a vazão máxima é só um limite inferior da capacidade do backend.
 
 Em logs e traces, a carga passa pelo Collector e as taxas são lidas nos contadores dele. Em
@@ -40,7 +40,7 @@ from medicao import Medicao, subir_cadvisor
 
 ACOMODACAO = 10     # segundos ignorados no início e no fim de cada degrau
 REGIME = 60         # segundos finais do degrau em que as taxas são medidas
-LIMITE_GERADOR = 0.9  # fração da CPU da instância 3 a partir da qual o gerador é o limite
+LIMITE_GERADOR = 0.9  # fração da CPU da instância 1 a partir da qual o gerador é o limite
 
 
 def _regime(amostras):
@@ -59,7 +59,7 @@ def _regime(amostras):
 def avaliar(amostras, alvo, cpu_instancia=None):
     """Classifica um degrau de logs ou traces pelas leituras do Collector feitas durante ele.
 
-    alvo é a taxa pedida e cpu_instancia a CPU da instância 3 no degrau. Falhas e recusas
+    alvo é a taxa pedida e cpu_instancia a CPU da instância 1 no degrau. Falhas e recusas
     contam no degrau inteiro, e as taxas, só no último minuto. Devolve as taxas, as
     contagens e o estado do degrau.
     """
@@ -88,9 +88,9 @@ def avaliar(amostras, alvo, cpu_instancia=None):
     elif aceita < c.TOLERANCIA * alvo:
         # Abaixo do alvo sem fila cheia nem falhas. O exportador do Elasticsearch bloqueia
         # quando a fila enche, em vez de descartar, e esse bloqueio volta até o gerador,
-        # que passa a enviar menos. Só conta como limite do gerador com a instância 3 cheia.
+        # que passa a enviar menos. Só conta como limite do gerador com a instância 1 cheia.
         if cpu_instancia is None or cpu_instancia >= 100 * LIMITE_GERADOR:
-            estado = "gerador_limitado"    # a instância 3 não produziu a taxa pedida
+            estado = "gerador_limitado"    # a instância 1 não produziu a taxa pedida
         else:
             estado = "saturado"            # o backend segurou o Collector, que segurou o gerador
     else:
@@ -100,6 +100,8 @@ def avaliar(amostras, alvo, cpu_instancia=None):
         "falhas": int(falhas), "recusados": int(recusados),
         "fila_inicio": round(filas[0]), "fila_fim": round(filas[-1]),
         "capacidade_fila": round(capacidade),
+        # o nome da chave vem da numeração antiga das instâncias, em que a de carga era a 3, e
+        # foi mantido para coincidir com os resultados já publicados
         "cpu_instancia3_pct": round(cpu_instancia) if cpu_instancia is not None else None,
         "estado": estado,
     }
@@ -157,7 +159,7 @@ def rodar_degraus(par, taxas, duracao, pasta):
             arquivo.flush()
             print(f"    aceita {resultado['aceita']}, enviada {resultado['enviada']}, "
                   f"fila {resultado['fila_inicio']} para {resultado['fila_fim']}, "
-                  f"instância 3 {resultado['cpu_instancia3_pct']}%: "
+                  f"instância 1 {resultado['cpu_instancia3_pct']}%: "
                   f"{resultado['estado']}", flush=True)
             if resultado["estado"] != "ok":
                 break
@@ -184,7 +186,7 @@ def avaliar_metricas(amostras, alvo, cpu_gerador, cpu_instancia, encerrados):
 
     O avalanche espera cada envio terminar antes do próximo, então um backend lento reduz a
     taxa em vez de acumular fila. Quando a taxa fica abaixo do alvo, a CPU do gerador separa
-    os dois casos: perto do limite da instância 3, quem não acompanhou foi o gerador. A
+    os dois casos: perto do limite da instância 1, quem não acompanhou foi o gerador. A
     medida vale tanto pelos contêineres do avalanche quanto pela instância inteira, que inclui
     o tráfego de rede tratado pelo sistema.
     """
@@ -202,7 +204,7 @@ def avaliar_metricas(amostras, alvo, cpu_gerador, cpu_instancia, encerrados):
         estado = "saturado"            # o backend recusou envios ou não gravou o que recebeu
     elif aceita < c.TOLERANCIA * alvo:
         if gerador_no_limite:
-            estado = "gerador_limitado"    # a instância 3 não produziu a taxa pedida
+            estado = "gerador_limitado"    # a instância 1 não produziu a taxa pedida
         else:
             estado = "saturado"            # o backend respondeu devagar e segurou o gerador
     else:
@@ -222,7 +224,7 @@ def rodar_degraus_metricas(ferramenta, taxas, duracao, pasta):
 
     A taxa de cada degrau vira um intervalo de envio do avalanche, com as 100 mil séries
     fixas. Os geradores são removidos ao fim de cada degrau, e a CPU deles é lida no cAdvisor
-    da instância 3 para separar a saturação do backend do limite do gerador.
+    da instância 1 para separar a saturação do backend do limite do gerador.
     """
     c.baixar_avalanche()
     degraus = []
@@ -272,7 +274,7 @@ def rodar_degraus_metricas(ferramenta, taxas, duracao, pasta):
             print(f"    aceita {resultado['aceita']}, gravada {resultado['gravada']}, "
                   f"erros {resultado['erros']}, esperas {resultado['esperas_insercao']}, "
                   f"CPU do gerador {resultado['cpu_gerador_pct']}%, "
-                  f"instância 3 {resultado['cpu_instancia3_pct']}%: "
+                  f"instância 1 {resultado['cpu_instancia3_pct']}%: "
                   f"{resultado['estado']}", flush=True)
             if resultado["estado"] != "ok":
                 break
@@ -292,7 +294,7 @@ def executar_saturacao(ferramenta, experimento, condicao, repeticao, taxas, dura
     def carga():
         """Os degraus do par, com a CPU dos geradores medida nas métricas."""
         if par == "metricas":
-            # o cAdvisor da instância 3 mede o gerador, que é quem separa saturação de limite
+            # o cAdvisor da instância 1 mede o gerador, que é quem separa saturação de limite
             subir_cadvisor(HOST_CARGA)
             with Medicao(execucao.pasta / "recursos_gerador.csv", HOST_CARGA):
                 conclusao.update(rodar_degraus_metricas(ferramenta, taxas, duracao,

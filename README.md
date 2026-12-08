@@ -18,17 +18,17 @@ Os critérios comparados são o consumo de CPU e de memória, a vazão máxima, 
 
 ## Arquitetura
 
-O experimento roda em três instâncias EC2 na mesma região da AWS. O orquestrador, na instância 3, comanda o Docker das outras duas por SSH.
+O experimento roda em três instâncias EC2 na mesma região da AWS. O orquestrador, na instância 1, comanda o Docker das outras duas por SSH.
 
 | Instância | Tipo | Papel |
 |---|---|---|
-| 1 | m7a.xlarge | backend avaliado e o Elasticsearch, quando usado |
+| 1 | m7a.xlarge | orquestrador e geradores de carga |
 | 2 | m7a.2xlarge | OpenTelemetry Collector ou OpenTelemetry Demo |
-| 3 | m7a.xlarge | orquestrador e geradores de carga |
+| 3 | m7a.xlarge | backend avaliado e o Elasticsearch, quando usado |
 
 ```mermaid
 flowchart LR
-    subgraph I3["Instância 3"]
+    subgraph I1["Instância 1"]
         O[orquestrador]
         T[telemetrygen]
         A[avalanche]
@@ -38,7 +38,7 @@ flowchart LR
         C[Collector isolado]
         D[OpenTelemetry Demo<br/>com o Collector dela]
     end
-    subgraph I1["Instância 1"]
+    subgraph I3["Instância 3"]
         B[backend avaliado]
     end
     T -- "logs e traces (OTLP)" --> C
@@ -46,8 +46,8 @@ flowchart LR
     D -- "telemetria real" --> B
     A -- "métricas (remote write)" --> B
     L -- consultas --> B
-    O -. "Docker por SSH" .-> I1
     O -. "Docker por SSH" .-> I2
+    O -. "Docker por SSH" .-> I3
 ```
 
 A carga chega ao backend por três caminhos:
@@ -84,7 +84,7 @@ Cada execução segue o mesmo roteiro, definido em `orquestrador/execucao.py`:
 ## Estrutura do repositório
 
 ```
-├── orquestrador/            scripts dos experimentos, executados na instância 3
+├── orquestrador/            scripts dos experimentos, executados na instância 1
 │   ├── rodar.py             experimento completo, em blocos aleatorizados e com retomada
 │   ├── saturacao.py         saturação em degraus (e rampa, usada no piloto)
 │   ├── ingestao.py          ingestão a 25%, 50% e 75% de S
@@ -139,9 +139,9 @@ Todas as versões estão fixadas em `versoes.env`.
 
 ### Pré-requisitos
 
-- Três instâncias com Ubuntu, nos tipos da tabela de arquitetura, na mesma VPC, com os volumes de disco gp3. A instância 1 precisa de um volume de dados de pelo menos 50 GiB.
+- Três instâncias com Ubuntu, nos tipos da tabela de arquitetura, na mesma VPC, com os volumes de disco gp3. A instância 3 precisa de um volume de dados de pelo menos 50 GiB.
 - Docker com o plugin compose nas três.
-- Acesso por SSH, com chave e o usuário `ubuntu`, da instância 3 para as instâncias 1 e 2.
+- Acesso por SSH, com chave e o usuário `ubuntu`, da instância 1 para as instâncias 2 e 3.
 - O repositório clonado em `~/comparacao-backends-observabilidade` **nas três instâncias**, sempre na mesma versão. Os arquivos de configuração montados nos contêineres são lidos do disco da instância onde o contêiner roda.
 
 ### Preparação
@@ -153,7 +153,7 @@ git clone <endereço do repositório> ~/comparacao-backends-observabilidade
 docker network create tcc
 ```
 
-Na instância 3:
+Na instância 1:
 
 ```
 cd ~/comparacao-backends-observabilidade
@@ -166,7 +166,7 @@ O `ambiente.env` também define os limites de memória dos backends e do Collect
 
 ### Verificação do ambiente
 
-Antes do experimento, confira que cada backend recebe e guarda os dados corretamente. A partir da pasta `orquestrador`, na instância 3:
+Antes do experimento, confira que cada backend recebe e guarda os dados corretamente. A partir da pasta `orquestrador`, na instância 1:
 
 ```
 python verificar.py --lista          # casos disponíveis
@@ -206,10 +206,10 @@ python realista.py execucao jaeger --usuarios 50
 python consultas.py zipkin
 ```
 
-Os resultados ficam só na instância 3. Copie-os ao fim de cada dia de execução, a partir do computador de análise:
+Os resultados ficam só na instância 1. Copie-os ao fim de cada dia de execução, a partir do computador de análise:
 
 ```
-rsync -az ubuntu@<IP público da instância 3>:~/comparacao-backends-observabilidade/resultados/ ./resultados/
+rsync -az ubuntu@<IP público da instância 1>:~/comparacao-backends-observabilidade/resultados/ ./resultados/
 ```
 
 ### Arquivos de resultados
@@ -219,13 +219,13 @@ Cada execução grava uma pasta em `resultados/<experimento>/<par>/<ferramenta>/
 | Arquivo | Conteúdo |
 |---|---|
 | `resumo.json` | resumo da execução, gravado por último |
-| `recursos_backend.csv` | CPU e memória dos contêineres da instância 1, a cada segundo |
+| `recursos_backend.csv` | CPU e memória dos contêineres da instância 3, a cada segundo |
 | `recursos_collector.csv` ou `recursos_demo.csv` | o mesmo na instância 2 |
-| `recursos_gerador.csv` | o mesmo na instância 3, nas métricas |
+| `recursos_gerador.csv` | o mesmo na instância 1, nas métricas |
 | `amostras.csv` | contadores do Collector ou do backend, a cada 5 segundos |
 | `degraus.csv` e `saturacao.json` | taxas e estado de cada degrau, e a vazão máxima (saturação) |
 | `tempos.csv` e `aquecimento.csv` | tempo de cada consulta medida e das consultas de aquecimento |
-| `conteineres/` | logs dos contêineres da instância 1 |
+| `conteineres/` | logs dos contêineres da instância 3 |
 | `*.log` | saída dos geradores e do Locust |
 
 Principais campos do `resumo.json`:

@@ -11,7 +11,7 @@ script mede as duas consultas a cada 2 segundos, junto com o número de blocos d
 
 Assim fica visível em que estado cada tempo foi medido e quanto tempo a transição leva.
 
-Uso, na instância 3, a partir da raiz do repositório, com o rodar.py parado:
+Uso, na instância 1, a partir da raiz do repositório, com o rodar.py parado:
     .venv/bin/python scripts/piloto/diagnostico_loki.py
 Grava resultados/diagnostico-loki.csv.
 """

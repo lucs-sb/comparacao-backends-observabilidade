@@ -124,7 +124,7 @@ def esperar(backend, ferramenta, esperado, limite=1800):
 # ---------------------------------------------------------------- consultas
 
 def rodar_locust(pasta, ferramenta):
-    """Roda o Locust com um usuário e o arquivo de consultas do par, na instância 3.
+    """Roda o Locust com um usuário e o arquivo de consultas do par, na instância 1.
 
     Os parâmetros vão por variáveis de ambiente, incluindo o número exato de itens que cada
     consulta deve devolver, e a pasta da execução é montada para receber os tempos. O Locust

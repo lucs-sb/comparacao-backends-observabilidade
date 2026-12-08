@@ -64,6 +64,8 @@ def resumir_carga(amostras, alvo, inicio, metricas, cpu_instancia, encerrados=0,
         "entregue": round(_taxa(amostras, entregue, desde) or 0),
         "entregue_ultimo_minuto": round(_taxa(amostras, entregue, final) or 0),
         "itens_entregues": round(b[entregue] - a[entregue]),
+        # o nome da chave vem da numeração antiga das instâncias, em que a de carga era a 3, e
+        # foi mantido para coincidir com os resultados já publicados
         "cpu_instancia3_pct": round(cpu_instancia) if cpu_instancia is not None else None,
     }
     if metricas:

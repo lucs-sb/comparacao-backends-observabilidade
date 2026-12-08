@@ -19,11 +19,12 @@ sinalizados, bilateral, sobre as diferenças de cada par, com nível de signific
 p-valor é exato: os sinais das diferenças são permutados em todas as combinações possíveis,
 o que vale também com empates, e as diferenças nulas ficam de fora. Com 10 pares, o menor
 p-valor possível é 2/1024, cerca de 0,002. Não há correção para comparações múltiplas. O
-tamanho do efeito é a razão entre as medianas, a
-da ferramenta comparada dividida pela da referência. Uma razão de 2 significa que a comparada
-teve o dobro do valor da referência. O intervalo de confiança de 95% da razão vem de
-reamostragem (bootstrap) dos blocos, sem supor uma distribuição para os dados. A figura
-resumo.pdf reúne as principais razões de todos os experimentos.
+tamanho do efeito é a razão de Hodges-Lehmann pareada: em cada bloco, a ferramenta
+comparada dividida pela referência, resumida pelo estimador de Hodges-Lehmann sobre o
+logaritmo dessas divisões. Uma razão de 2 significa que a comparada teve o dobro do valor da
+referência. O intervalo de confiança de 95% da razão é exato, tirado da distribuição do
+próprio teste de Wilcoxon, sem sorteio. A figura resumo.pdf reúne as principais razões de
+todos os experimentos.
 
 Também gera a tabela de custos (finops), com os preços da AWS definidos abaixo, e, quando
 existe resultados/infraestrutura/cloudwatch.csv, a tabela de uso da infraestrutura durante
@@ -70,14 +71,13 @@ CONSULTAS = {"logs": (("filtro_rotulo", "Filtro por rótulo"),
                         ("busca_atributo", "Atributo"),
                         ("busca_identificador", "Identificador"))}
 ALFA = 0.05
-REAMOSTRAGENS = 10_000   # reamostragens do bootstrap para o intervalo da razão
 RESUMO = []              # comparações escolhidas para a figura-resumo
 AVISOS = []              # comparações com blocos faltando, listadas no fim da análise
 BLOCOS = 10              # repetições esperadas de cada combinação
 LARGURA = 6.3   # polegadas, cerca de 16 cm, a largura da área de texto
 
 # Preços sob demanda da AWS em us-east-1, consultados em dezembro de 2026, e capacidade das
-# instâncias. A instância 1 é dedicada ao backend, e a 2, ao Collector e à Demo.
+# instâncias. A instância 3 é dedicada ao backend, e a 2, ao Collector e à Demo.
 INSTANCIAS = {"backend": {"tipo": "m7a.xlarge", "preco_hora": 0.23184, "vcpus": 4,
                           "memoria_mib": 16 * 1024},
               "collector": {"tipo": "m7a.2xlarge", "preco_hora": 0.46368, "vcpus": 8,
@@ -94,6 +94,11 @@ LIMITE_GP3_IOPS = 3000
 # conferida pelos saldos de rajada (EBSByteBalance% e EBSIOBalance%), que ficam no CSV.
 LIMITE_REDE_MIB_S = 1.562e9 / 8 / 2**20   # banda base de rede da m7a.xlarge
 PERIODO_CLOUDWATCH = 300
+# Papel de cada instância, pela numeração da monografia: 1 é a de carga e controle, 2 a do
+# Collector e da Demo e 3 a dos backends. No cloudwatch.csv, cada instância é reconhecida
+# pelo papel contido no nome dado na exportação, como 3-backends, e não pelo número, porque
+# a exportação do experimento usou a numeração antiga do repositório (1-backends).
+PAPEIS_CLOUDWATCH = {1: "orquestrador", 2: "collector", 3: "backends"}
 
 
 def cor(ferramenta):
@@ -252,26 +257,46 @@ def quartis(valores):
 
 # ---------------------------------------------------------------- comparação e tabelas
 
-def intervalo_razao(referencia, comparada, confianca=0.95):
-    """Intervalo de confiança da razão entre as medianas, por bootstrap de blocos.
+def distribuicao_postos(n):
+    """Probabilidade de cada soma de postos positivos no teste de Wilcoxon com n pares.
 
-    referencia e comparada são listas pareadas: a posição i das duas vem do mesmo bloco.
-    Cada sorteio escolhe, com reposição, tantos blocos quantos existem, leva os dois valores
-    de cada bloco sorteado e calcula a razão entre as medianas. Os percentis 2,5 e 97,5
-    dessas razões formam o intervalo de 95%. A semente fixa faz o resultado ser o mesmo a
-    cada execução.
+    Sem empates, cada um dos 2^n arranjos de sinais tem a mesma probabilidade. A contagem
+    das somas é feita por convolução, posto a posto.
     """
-    sorteio = np.random.default_rng(0)
+    contagem = np.zeros(n * (n + 1) // 2 + 1)
+    contagem[0] = 1
+    for posto in range(1, n + 1):
+        contagem[posto:] = contagem[posto:] + contagem[:-posto].copy()
+    return contagem / 2 ** n
+
+
+def hodges_lehmann(referencia, comparada, confianca=0.95):
+    """Razão de Hodges-Lehmann pareada e o seu intervalo de confiança exato.
+
+    referencia e comparada são listas pareadas: a posição i das duas vem do mesmo bloco. Em
+    cada bloco, toma o logaritmo da divisão da comparada pela referência. A estimativa é a
+    mediana das médias de Walsh, as médias de todos os pares dessas diferenças, incluindo
+    cada uma com ela mesma (55 com 10 blocos). O intervalo vai da c-ésima menor à c-ésima
+    maior média de Walsh, com c tirado da distribuição exata do teste de Wilcoxon, de modo
+    que a cobertura seja de pelo menos 95% (95,1% com 10 blocos). Os três valores voltam
+    para a escala de razão pela exponencial. O logaritmo exige valores positivos, e sem
+    blocos suficientes para a confiança pedida o intervalo fica vazio.
+    """
     a, b = np.asarray(referencia, float), np.asarray(comparada, float)
-    blocos = sorteio.integers(0, len(a), (REAMOSTRAGENS, len(a)))
-    ma = np.median(a[blocos], axis=1)
-    mb = np.median(b[blocos], axis=1)
-    validas = ma != 0
-    razoes = mb[validas] / ma[validas]
-    if not len(razoes):
-        return float("nan"), float("nan")
-    cauda = (1 - confianca) / 2 * 100
-    return tuple(np.percentile(razoes, [cauda, 100 - cauda]))
+    vazio = (float("nan"),) * 3
+    if not len(a) or (a <= 0).any() or (b <= 0).any():
+        return vazio
+    diferencas = np.log(b / a)
+    n = len(diferencas)
+    walsh = np.sort([(diferencas[i] + diferencas[j]) / 2
+                     for i in range(n) for j in range(i, n)])
+    estimativa = float(np.exp(np.median(walsh)))
+    # c é o maior valor com P(soma <= c - 1) <= (1 - confiança) / 2
+    acumulada = np.cumsum(distribuicao_postos(n))
+    c = int(np.searchsorted(acumulada, (1 - confianca) / 2 + 1e-12, side="right"))
+    if c == 0:
+        return estimativa, float("nan"), float("nan")
+    return estimativa, float(np.exp(walsh[c - 1])), float(np.exp(walsh[len(walsh) - c]))
 
 
 def wilcoxon_exato(referencia, comparada):
@@ -305,7 +330,7 @@ def wilcoxon_exato(referencia, comparada):
 
 
 def comparar(referencia, comparada):
-    """Medianas, razão com intervalo de 95% e p-valor do Wilcoxon pareado pelo bloco.
+    """Medianas, razão de Hodges-Lehmann com intervalo de 95% e p-valor do Wilcoxon pareado.
 
     referencia e comparada são dicionários de repetição para valor (por_repeticao). As
     medianas, o teste e o intervalo usam só os blocos presentes nas duas ferramentas.
@@ -319,10 +344,8 @@ def comparar(referencia, comparada):
              "n_pares": len(blocos),
              "razao": float("nan"), "ic_inferior": float("nan"), "ic_superior": float("nan"),
              "p": float("nan")}
-    if linha["mediana_referencia"]:
-        linha["razao"] = linha["mediana_comparada"] / linha["mediana_referencia"]
-        if len(blocos) >= 2:
-            linha["ic_inferior"], linha["ic_superior"] = intervalo_razao(a, b)
+    if blocos:
+        linha["razao"], linha["ic_inferior"], linha["ic_superior"] = hodges_lehmann(a, b)
     # com todas as diferenças nulas, o teste não se aplica
     if len(blocos) >= 2:
         linha["p"] = wilcoxon_exato(a, b)
@@ -334,7 +357,7 @@ class Tabela:
 
     No LaTeX, cada par começa com uma linha com o nome do par e das duas ferramentas, acima
     das colunas das medianas. A da esquerda é a referência (Loki, Prometheus e Jaeger), e a
-    da direita, a comparada. A razão é a da direita dividida pela da esquerda.
+    da direita, a comparada. A razão de Hodges-Lehmann é a da direita dividida pela da esquerda.
     """
 
     def __init__(self, nome, coluna_condicao=None, so_condicao=None):
@@ -382,7 +405,8 @@ class Tabela:
         vazias = [""] if condicao else []
         colunas = ("l" if condicao else "") + "l" + "rr" + "c" + "r"
         # a razão é a coluna da direita dividida pela da esquerda, como diz o cabeçalho
-        razao_titulo = "\\shortstack{Razão, direita $\\div$ esquerda\\\\(intervalo de 95\\%)}"
+        razao_titulo = ("\\shortstack{Razão de Hodges-Lehmann,\\\\direita $\\div$ esquerda\\\\"
+                        "(intervalo de 95\\%)}")
         # o espaço entre colunas menor que o padrão (6pt) faz as tabelas caberem em 16 cm
         texto = ["{\\setlength{\\tabcolsep}{3.5pt}", f"\\begin{{tabular}}{{{colunas}}}",
                  "\\toprule",
@@ -865,12 +889,15 @@ def finops(execucoes, tabelas):
 # ---------------------------------------------------------------- infraestrutura
 
 def ler_cloudwatch(arquivo):
-    """Séries do CloudWatch: (instância, métrica) para {início do período: valor}."""
+    """Séries do CloudWatch: (número da instância, métrica) para {início do período: valor}."""
     series = {}
     with open(arquivo) as f:
         for l in csv.DictReader(f):
+            numeros = [n for n, papel in PAPEIS_CLOUDWATCH.items() if papel in l["instancia"]]
+            if len(numeros) != 1:
+                sys.exit(f"instância sem papel reconhecível no cloudwatch.csv: {l['instancia']}")
             instante = datetime.fromisoformat(l["instante"]).timestamp()
-            series.setdefault((l["instancia"], l["metrica"]), {})[instante] = float(l["valor"])
+            series.setdefault((numeros[0], l["metrica"]), {})[instante] = float(l["valor"])
     return series
 
 
@@ -885,7 +912,9 @@ def infraestrutura(execucoes, raiz, tabelas):
     a mediana desses máximos nas 10 repetições e, entre parênteses, o maior deles. Mostra se
     alguma parte da infraestrutura chegou ao limite antes do backend, o que faria a vazão
     máxima medir a infraestrutura, e não a ferramenta. Uma média de 5 minutos abaixo do
-    limite não descarta picos mais curtos dentro dos degraus de 3 minutos.
+    limite não descarta picos mais curtos dentro dos degraus de 3 minutos. As colunas de CPU
+    seguem a numeração da monografia: 1 é a instância de carga e controle, 2 a do Collector
+    e 3 a do backend.
     """
     arquivo = Path(raiz) / "infraestrutura" / "cloudwatch.csv"
     if not arquivo.exists():
@@ -916,13 +945,13 @@ def infraestrutura(execucoes, raiz, tabelas):
             maximos = {chave: [] for chave, _, _ in medidas}
             for r in filtrar(execucoes.get("saturacao", []), f):
                 inicio, fim = r["inicio_carga"], r["fim_carga"]
-                disco = taxa("1-backends", ("EBSReadBytes", "EBSWriteBytes"), inicio, fim)
-                iops = taxa("1-backends", ("EBSReadOps", "EBSWriteOps"), inicio, fim)
-                rede = taxa("1-backends", ("NetworkIn",), inicio, fim)
-                cpus = [list(janela(i, "CPUUtilization", inicio, fim).values())
-                        for i in ("1-backends", "2-collector-demo", "3-orquestrador")]
-                saldos = (list(janela("1-backends", "EBSByteBalance%", inicio, fim).values())
-                          + list(janela("1-backends", "EBSIOBalance%", inicio, fim).values()))
+                disco = taxa(3, ("EBSReadBytes", "EBSWriteBytes"), inicio, fim)
+                iops = taxa(3, ("EBSReadOps", "EBSWriteOps"), inicio, fim)
+                rede = taxa(3, ("NetworkIn",), inicio, fim)
+                # CPU das instâncias 1, 2 e 3, na ordem da monografia
+                cpus = [list(janela(n, "CPUUtilization", inicio, fim).values()) for n in (1, 2, 3)]
+                saldos = (list(janela(3, "EBSByteBalance%", inicio, fim).values())
+                          + list(janela(3, "EBSIOBalance%", inicio, fim).values()))
                 if not (disco and iops and rede and all(cpus) and saldos):
                     continue   # saturação sem nenhum período inteiro de 5 minutos
                 maximos["disco_mib_s"].append(max(disco) / 2**20)
@@ -964,11 +993,11 @@ def infraestrutura(execucoes, raiz, tabelas):
         texto.append(" & ".join(celulas) + " \\\\")
     texto += ["\\bottomrule", "\\end{tabular}}", ""]
     (tabelas / "infraestrutura.tex").write_text("\n".join(texto))
-    for instancia in ("1-backends", "2-collector-demo", "3-orquestrador"):
+    for n in PAPEIS_CLOUDWATCH:
         saldos = [v for m in ("EBSByteBalance%", "EBSIOBalance%")
-                  for v in series.get((instancia, m), {}).values()]
+                  for v in series.get((n, m), {}).values()]
         if saldos:
-            print(f"menor saldo de EBS em todo o experimento, {instancia}: {numero(min(saldos), 0)}%")
+            print(f"menor saldo de EBS em todo o experimento, instância {n}: {numero(min(saldos), 0)}%")
 
 
 # ---------------------------------------------------------------- figura-resumo
@@ -1023,7 +1052,7 @@ def resumo(figuras):
         eixo.annotate(texto, xy=(1, 0), xycoords=("data", "axes fraction"),
                       xytext=(deslocamento, -20), textcoords="offset points",
                       ha=alinhamento, va="top", fontsize=8, color=CINZA)
-    eixo.set_xlabel("Razão entre as medianas (comparada / referência), com intervalo de 95%",
+    eixo.set_xlabel("Razão de Hodges-Lehmann (comparada / referência), com intervalo de 95%",
                     labelpad=18)
     salvar(figura, figuras, "resumo")
 

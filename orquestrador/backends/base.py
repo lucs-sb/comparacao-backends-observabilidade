@@ -1,6 +1,6 @@
 """Operações comuns a todos os backends.
 
-Cada backend tem uma pasta em backends/ com o compose.yaml que o sobe na instância 1. A
+Cada backend tem uma pasta em backends/ com o compose.yaml que o sobe na instância 3. A
 classe Backend sobe, remove e mede o volume de qualquer um deles. As subclasses definem o
 endereço, a verificação de saúde e as operações que mudam de uma ferramenta para outra: como
 contar os itens guardados e como forçar a gravação dos dados em disco.
@@ -23,7 +23,7 @@ class Backend:
     def __init_subclass__(cls, **kwargs):
         """Ajusta o endereço de cada subclasse quando ela é definida."""
         super().__init_subclass__(**kwargs)
-        # As classes escrevem o endereço com localhost, trocado aqui pelo IP da instância 1 na AWS
+        # As classes escrevem o endereço com localhost, trocado aqui pelo IP da instância 3 na AWS
         if "url" in cls.__dict__:
             cls.url = cls.url.replace("localhost", HOST_BACKEND)
 
@@ -33,7 +33,7 @@ class Backend:
         return {}
 
     def _compose(self, *args):
-        """Roda docker compose na pasta do backend, na instância 1."""
+        """Roda docker compose na pasta do backend, na instância 3."""
         pasta = RAIZ / "backends" / self.pasta
         subprocess.run(
             ["docker", "compose", "--env-file", str(ARQUIVO_VERSOES),

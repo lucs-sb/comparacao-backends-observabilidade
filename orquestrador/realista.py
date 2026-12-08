@@ -204,7 +204,7 @@ def piloto_usuarios(ferramenta, niveis, passo):
     classe, _ = FERRAMENTAS[ferramenta]
     backend = classe()
     nucleos = None
-    print(f"preparando: {ferramenta} na instância 1 e a Demo na instância 2", flush=True)
+    print(f"preparando: {ferramenta} na instância 3 e a Demo na instância 2", flush=True)
     collector.parar()
     parar_demo()
     backend.limpar()

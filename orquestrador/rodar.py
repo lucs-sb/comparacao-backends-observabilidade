@@ -23,7 +23,7 @@ Opções:
     --blocos        roda só os blocos indicados
     --horas         não inicia nenhuma execução depois de N horas, para dividir o
                     experimento em dias. A execução em andamento termina normalmente
-    --desligar      ao final, desliga as instâncias 1 e 2 e depois a própria instância 3
+    --desligar      ao final, desliga as instâncias 2 e 3 e depois a própria instância 1
     --plano         mostra o plano, o que já foi feito e o tempo estimado, sem executar
 """
 import argparse
@@ -61,7 +61,7 @@ SERIES = {100_000: "100mil", 500_000: "500mil", 1_000_000: "1milhao"}
 # Centro dos degraus da saturação, que vão de 50% a 150% deste valor, em itens por segundo.
 # Elasticsearch, Jaeger e Prometheus vêm do piloto em degraus. Loki e Zipkin ficam no meio
 # das faixas encontradas nas rampas, para que a saturação caia dentro dos degraus. O
-# VictoriaMetrics fica no limite do que a instância 3 consegue gerar e para no degrau
+# VictoriaMetrics fica no limite do que a instância 1 consegue gerar e para no degrau
 # classificado como gerador_limitado, o que dá um limite inferior da capacidade.
 ESTIMATIVAS = {"elasticsearch": 58_500, "loki": 120_000, "jaeger": 16_500,
                "zipkin": 48_000, "prometheus": 638_000, "victoriametrics": 2_100_000}
@@ -235,7 +235,7 @@ def rodar_processo(e, registro):
 
 
 def guardar_conteineres(e):
-    """Guarda os logs dos contêineres da instância 1 e diz se algum esgotou a memória."""
+    """Guarda os logs dos contêineres da instância 3 e diz se algum esgotou a memória."""
     if not NA_AWS:
         return []
     ambiente = docker_em(HOST_BACKEND)
@@ -308,7 +308,7 @@ def executar_uma(e, registro):
 
 
 def desligar(registro):
-    """Desliga as instâncias 1 e 2 e, um minuto depois, a própria instância 3."""
+    """Desliga as instâncias 2 e 3 e, um minuto depois, a própria instância 1."""
     registro.linha("desligando as instâncias 1, 2 e 3")
     for host in (HOST_BACKEND, HOST_DEMO):
         subprocess.run(["ssh", f"ubuntu@{host}", "sudo shutdown -h now"], capture_output=True)

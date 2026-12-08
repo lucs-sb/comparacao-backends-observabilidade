@@ -6,7 +6,11 @@ pela análise (tabela de infraestrutura).
 
 Uso:
     python3 exportar_cloudwatch.py 2026-10-30T22:00:00Z 2026-11-04T06:00:00Z \\
-        1-backends=i-... 2-collector-demo=i-... 3-orquestrador=i-...
+        1-orquestrador=i-... 2-collector-demo=i-... 3-backends=i-...
+
+Os nomes são livres, mas a análise reconhece cada instância pelo papel no nome: orquestrador,
+collector ou backends. A exportação do experimento usou a numeração antiga do repositório
+(1-backends, 2-collector-demo e 3-orquestrador), e a análise lê os dois formatos.
 
 Os IDs das instâncias encerradas estão no histórico de eventos do CloudTrail, que guarda 90
 dias. O CloudWatch guarda os pontos de 5 minutos por 63 dias, então a exportação precisa ser

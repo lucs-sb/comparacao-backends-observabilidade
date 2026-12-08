@@ -83,7 +83,7 @@ class Execucao:
 
 
 def esvaziar_cache():
-    """Esvazia o cache de disco das instâncias 1 e 2. No MacBook, não faz nada.
+    """Esvazia o cache de disco das instâncias 2 e 3. No MacBook, não faz nada.
 
     Sem isso, os dados de uma execução anterior que ficaram na memória do sistema poderiam
     acelerar a seguinte. O sync grava o que está pendente, e o drop_caches libera o cache.

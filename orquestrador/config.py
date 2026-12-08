@@ -5,8 +5,8 @@ instâncias lidos de ambiente.env e as funções que fazem um comando docker ou 
 rodar na instância certa.
 
 O mesmo código roda em dois ambientes. Sem o arquivo ambiente.env, tudo fica na máquina
-local, como no MacBook usado no desenvolvimento. Com ele, o orquestrador roda na instância 3
-da AWS e comanda o Docker das instâncias 1 (backends) e 2 (Collector e Demo) por SSH.
+local, como no MacBook usado no desenvolvimento. Com ele, o orquestrador roda na instância 1
+da AWS e comanda o Docker das instâncias 3 (backends) e 2 (Collector e Demo) por SSH.
 """
 import os
 import subprocess
@@ -46,15 +46,15 @@ VERSOES = _ler(ARQUIVO_VERSOES)
 # A presença de IP_BACKEND no ambiente.env indica a execução na AWS.
 AMBIENTE = _ler(ARQUIVO_AMBIENTE)
 NA_AWS = "IP_BACKEND" in AMBIENTE
-HOST_BACKEND = AMBIENTE.get("IP_BACKEND", "localhost")   # instância 1
+HOST_BACKEND = AMBIENTE.get("IP_BACKEND", "localhost")   # instância 3
 HOST_DEMO = AMBIENTE.get("IP_DEMO", "localhost")         # instância 2
-HOST_CARGA = AMBIENTE.get("IP_CARGA", "localhost")       # instância 3, onde roda o orquestrador
+HOST_CARGA = AMBIENTE.get("IP_CARGA", "localhost")       # instância 1, onde roda o orquestrador
 
 
 def docker_em(host):
     """Variáveis de ambiente para que os comandos docker atuem na instância indicada.
 
-    Na AWS, DOCKER_HOST aponta para o Docker da instância remota por SSH. Na instância 3, que
+    Na AWS, DOCKER_HOST aponta para o Docker da instância remota por SSH. Na instância 1, que
     é a própria máquina do orquestrador, o Docker local é usado. As variáveis do ambiente.env
     também são repassadas, porque os arquivos compose leem delas os limites de memória.
     """
@@ -69,7 +69,7 @@ def arquivos_compose(pasta):
 
     Na AWS, acrescenta o compose.aws.yml da pasta, quando existir. Esses arquivos só contêm
     o que muda entre as máquinas, como os nomes dos backends apontando para o IP privado da
-    instância 1.
+    instância 3.
     """
     arquivos = ["-f", "compose.yaml"]
     if NA_AWS and (pasta / "compose.aws.yml").exists():
