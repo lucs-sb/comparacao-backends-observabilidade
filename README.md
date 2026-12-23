@@ -81,6 +81,67 @@ Cada execução segue o mesmo roteiro, definido em `orquestrador/execucao.py`:
 5. **descarga:** força o backend a gravar os dados, conta o que ficou armazenado e, no cenário realista, mede o disco
 6. **exportação:** resume as medidas e grava o `resumo.json`, que marca a execução como concluída
 
+## Resultados
+
+Os números abaixo são as medianas das 10 repetições de cada ferramenta. A razão é a estimativa de Hodges-Lehmann da divisão entre a ferramenta comparada e a de referência (Loki, Prometheus ou Jaeger), com o intervalo de confiança de 95% entre parênteses. Razão abaixo de 1 indica valor menor que o da referência. As tabelas completas são geradas pelo `analisar.py` em `analise/tabelas/`.
+
+![Razão de Hodges-Lehmann das principais comparações](docs/figuras/resumo.png)
+
+### Logs: Loki e Elasticsearch
+
+| Medida | Loki | Elasticsearch | Razão (IC 95%) |
+|---|---|---|---|
+| Vazão máxima (logs/s) | 94.600ᵃ | 65.248 | 0,69 (0,67–0,71) |
+| CPU a 75% de S (núcleos) | 1,25 | 2,10 | 1,68 (1,67–1,69) |
+| Memória a 75% de S (GiB) | 1,08 | 6,77 | 6,27 (6,23–6,32) |
+| CPU do Collector a 75% de S (núcleos) | 0,30 | 0,51 | 1,70 (1,69–1,71) |
+| Disco por registro, cenário realista (bytes) | 66 | 348 | 5,25 (4,93–5,27) |
+| Consulta com filtro por rótulo (ms) | 10,0 | 125,2 | 12,35 (3,38–12,69) |
+| Consulta com busca textual (ms) | 151,4 | 134,7 | 0,89 (0,87–0,91) |
+| Custo a 75% de S, backend e Collector (US$ por bilhão de logs) | 0,57 | 0,97 | 1,68 (1,67–1,69) |
+
+O Loki foi superior em quase todos os critérios. O Elasticsearch foi mais rápido apenas na busca textual, por margem pequena, e a indexação completa do conteúdo não compensou o seu custo no volume avaliado.
+
+### Métricas: Prometheus e VictoriaMetrics
+
+| Medida | Prometheus | VictoriaMetrics | Razão (IC 95%) |
+|---|---|---|---|
+| Vazão máxima (amostras/s) | 636.698 | 1.583.928ᵇ | 2,36 (2,23–2,49) |
+| CPU a 75% de S (núcleos) | 2,77 | 0,76 | 0,27 (0,27–0,28) |
+| Memória a 75% de S (GiB) | 0,77 | 0,24 | 0,31 (0,31–0,32) |
+| Memória com 1 milhão de séries (GiB) | 2,72 | 0,68 | 0,25 (0,24–0,26) |
+| Disco por amostra, cenário realista (bytes) | 11,8 | 25,2 | 2,13 (2,07–2,19) |
+| Custo a 75% de S, backend (US$ por bilhão de amostras) | 0,093 | 0,026 | 0,27 (0,27–0,28) |
+
+O VictoriaMetrics foi superior em vazão, CPU e memória, também com 1 milhão de séries. A desvantagem no disco vale só para o início do armazenamento. Em execuções de 12 minutos, 88% do disco do Prometheus ainda era o WAL, e, no VictoriaMetrics, o índice das cerca de 6.400 séries pesou mais do que pesaria com uma retenção longa.
+
+### Traces: Jaeger e Zipkin
+
+| Medida | Jaeger | Zipkin | Razão (IC 95%) |
+|---|---|---|---|
+| Vazão máxima (spans/s) | 18.140 | 33.592 | 1,85 (1,80–1,94) |
+| CPU do backend a 75% de S (núcleos) | 1,60 | 1,16 | 0,73 (0,72–0,74) |
+| Memória a 75% de S (GiB) | 5,19 | 6,97 | 1,35 (1,34–1,36) |
+| CPU do Collector a 75% de S (núcleos) | 0,12 | 0,37 | 3,08 (3,06–3,10) |
+| CPU do backend e do Collector a 75% de S (núcleos) | 1,72 | 1,53 | 0,89 (0,88–0,90) |
+| Disco por span, cenário realista (bytes) | 1.189 | 581 | 0,50 (0,48–0,52) |
+| Busca por serviço (ms) | 71,5 | 31,5 | 0,44 (0,43–0,45) |
+| Busca por atributo (ms) | 9,4 | 8,1 | 0,85 (0,82–0,89) |
+| Busca por identificador (ms) | 2,6 | 3,2 | 1,19 (1,13–1,23) |
+| Custo a 75% de S, backend e Collector (US$ por bilhão de spans) | 2,23 | 2,76 | 1,23 (1,22–1,25) |
+
+Nenhuma ferramenta foi superior em todos os critérios. O Zipkin suportou mais carga, ocupou menos disco e respondeu mais rápido às buscas por serviço e por atributo. Em contrapartida, ocupou mais memória, triplicou a CPU do Collector, que converte os spans para o formato do Zipkin, e, na saturação, esgotou a memória em 9 das 10 repetições e perdeu de 2,2% a 3,7% dos spans em 8. O Jaeger, que recebe OTLP sem conversão, custou menos com a mesma carga e, sobrecarregado, apenas reduziu a taxa aceita.
+
+ᵃ Limite inferior: a saturação parou no Collector, que chegou perto do limite de memória e passou a recusar dados antes de o Loki atingir o seu limite.
+ᵇ Provável limite inferior: a saturação parou com o gerador de métricas perto do limite de CPU da instância 1 e com o VictoriaMetrics sem erros.
+
+### Limitações
+
+- Todas as ferramentas rodaram em um único nó, com a configuração padrão e apenas os ajustes descritos nos arquivos de configuração. Outras configurações ou a execução em cluster podem alterar as diferenças.
+- Nos experimentos sintéticos, o telemetrygen repete o mesmo conteúdo em todos os itens, e os traces não têm eventos nem chamadas entre serviços.
+- As execuções de 12 minutos não alcançam a compactação de longo prazo, o que limita as conclusões sobre disco, principalmente nas métricas.
+- Os custos são estimativas com os preços sob demanda de us-east-1 e servem para comparar as ferramentas, e não para prever uma fatura.
+
 ## Estrutura do repositório
 
 ```
