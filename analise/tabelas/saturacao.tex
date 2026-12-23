@@ -1,0 +1,15 @@
+{\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrcr}
+\toprule
+Medida & \multicolumn{2}{c}{Mediana} & \shortstack{Razão de Hodges-Lehmann,\\direita $\div$ esquerda\\(intervalo de 95\%)} & p-valor \\
+\midrule
+\textbf{Logs} & \textbf{Loki} & \textbf{Elasticsearch} &  &  \\
+Vazão máxima (logs/s)\textsuperscript{a} & 94.600 & 65.248 & \textbf{0,69} (0,67 a 0,71) & \textbf{0,002} \\
+\midrule
+\textbf{Métricas} & \textbf{Prometheus} & \textbf{VictoriaMetrics} &  &  \\
+Vazão máxima (amostras/s) & 636.698 & 1.583.928 & \textbf{2,36} (2,23 a 2,49) & \textbf{0,002} \\
+\midrule
+\textbf{Traces} & \textbf{Jaeger} & \textbf{Zipkin} &  &  \\
+Vazão máxima (spans/s) & 18.140 & 33.592 & \textbf{1,85} (1,80 a 1,94) & \textbf{0,002} \\
+\bottomrule
+\end{tabular}}

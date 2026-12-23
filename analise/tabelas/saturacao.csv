@@ -1,0 +1,4 @@
+par,comparacao,condicao,medida,mediana_referencia,mediana_comparada,razao,ic_inferior,ic_superior,p,n_referencia,n_comparada,n_pares,nota
+logs,Elasticsearch / Loki,,Vazão máxima (logs/s),94599.5,65247.5,0.689129758426861,0.6683634130418371,0.7104424176767385,0.001953125,10,10,10,a
+metricas,VictoriaMetrics / Prometheus,,Vazão máxima (amostras/s),636698.5,1583928.0,2.3569048894450697,2.230169967792776,2.4891928306893876,0.001953125,10,10,10,
+traces,Zipkin / Jaeger,,Vazão máxima (spans/s),18140.0,33592.5,1.8516507978711616,1.796874081943784,1.9408319598422699,0.001953125,10,10,10,

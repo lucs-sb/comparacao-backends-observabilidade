@@ -1,0 +1,20 @@
+{\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrcr}
+\toprule
+Consulta & Medida & \multicolumn{2}{c}{Mediana} & \shortstack{Razão de Hodges-Lehmann,\\direita $\div$ esquerda\\(intervalo de 95\%)} & p-valor \\
+\midrule
+ & \textbf{Logs} & \textbf{Loki} & \textbf{Elasticsearch} &  &  \\
+Filtro por rótulo & Mediana (ms) & 10,0 & 125,2 & \textbf{12,35} (3,38 a 12,69) & \textbf{0,004} \\
+ & Percentil 95 (ms) & 10,9 & 126,2 & \textbf{11,34} (3,25 a 11,80) & \textbf{0,004} \\
+Busca textual & Mediana (ms) & 151,4 & 134,7 & \textbf{0,89} (0,87 a 0,91) & \textbf{0,002} \\
+ & Percentil 95 (ms) & 155,3 & 136,0 & \textbf{0,88} (0,86 a 0,90) & \textbf{0,002} \\
+\midrule
+ & \textbf{Traces} & \textbf{Jaeger} & \textbf{Zipkin} &  &  \\
+Serviço & Mediana (ms) & 71,5 & 31,5 & \textbf{0,44} (0,43 a 0,45) & \textbf{0,002} \\
+ & Percentil 95 (ms) & 79,4 & 33,0 & \textbf{0,42} (0,40 a 0,44) & \textbf{0,002} \\
+Atributo & Mediana (ms) & 9,4 & 8,1 & \textbf{0,85} (0,82 a 0,89) & \textbf{0,002} \\
+ & Percentil 95 (ms) & 10,1 & 9,4 & \textbf{0,90} (0,85 a 0,93) & \textbf{0,002} \\
+Identificador & Mediana (ms) & 2,6 & 3,2 & \textbf{1,19} (1,13 a 1,23) & \textbf{0,002} \\
+ & Percentil 95 (ms) & 2,9 & 3,8 & \textbf{1,31} (1,22 a 1,38) & \textbf{0,002} \\
+\bottomrule
+\end{tabular}}

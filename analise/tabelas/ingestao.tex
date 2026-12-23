@@ -1,0 +1,22 @@
+{\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrcr}
+\toprule
+Medida & \multicolumn{2}{c}{Mediana} & \shortstack{Razão de Hodges-Lehmann,\\direita $\div$ esquerda\\(intervalo de 95\%)} & p-valor \\
+\midrule
+\textbf{Logs} & \textbf{Loki} & \textbf{Elasticsearch} &  &  \\
+CPU (núcleos) & 1,25 & 2,10 & \textbf{1,68} (1,67 a 1,69) & \textbf{0,002} \\
+Memória (MiB) & 1.107 & 6.936 & \textbf{6,27} (6,23 a 6,32) & \textbf{0,002} \\
+CPU do Collector (núcleos) & 0,30 & 0,51 & \textbf{1,70} (1,69 a 1,71) & \textbf{0,002} \\
+CPU somada (núcleos) & 1,55 & 2,61 & \textbf{1,68} (1,67 a 1,69) & \textbf{0,002} \\
+\midrule
+\textbf{Métricas} & \textbf{Prometheus} & \textbf{VictoriaMetrics} &  &  \\
+CPU (núcleos) & 2,77 & 0,76 & \textbf{0,27} (0,27 a 0,28) & \textbf{0,002} \\
+Memória (MiB) & 789 & 245 & \textbf{0,31} (0,31 a 0,32) & \textbf{0,002} \\
+\midrule
+\textbf{Traces} & \textbf{Jaeger} & \textbf{Zipkin} &  &  \\
+CPU (núcleos) & 1,60 & 1,16 & \textbf{0,73} (0,72 a 0,74) & \textbf{0,002} \\
+Memória (MiB) & 5.312 & 7.140 & \textbf{1,35} (1,34 a 1,36) & \textbf{0,002} \\
+CPU do Collector (núcleos) & 0,12 & 0,37 & \textbf{3,08} (3,06 a 3,10) & \textbf{0,002} \\
+CPU somada (núcleos) & 1,72 & 1,53 & \textbf{0,89} (0,88 a 0,90) & \textbf{0,002} \\
+\bottomrule
+\end{tabular}}

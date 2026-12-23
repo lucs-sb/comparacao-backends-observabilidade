@@ -1,0 +1,24 @@
+{\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrcr}
+\toprule
+Medida & \multicolumn{2}{c}{Mediana} & \shortstack{Razão de Hodges-Lehmann,\\direita $\div$ esquerda\\(intervalo de 95\%)} & p-valor \\
+\midrule
+\textbf{Logs} & \textbf{Loki} & \textbf{Elasticsearch} &  &  \\
+CPU (núcleos) & 0,029 & 0,033 & \textbf{1,10} (1,07 a 1,25) & \textbf{0,002} \\
+Memória (MiB) & 234 & 7.011 & \textbf{29,94} (29,57 a 30,27) & \textbf{0,002} \\
+Disco por item (bytes) & 66 & 348 & \textbf{5,25} (4,93 a 5,27) & \textbf{0,002} \\
+CPU do Collector (núcleos) & 0,048 & 0,044 & \textbf{0,91} (0,90 a 0,92) & \textbf{0,002} \\
+\midrule
+\textbf{Métricas} & \textbf{Prometheus} & \textbf{VictoriaMetrics} &  &  \\
+CPU (núcleos) & 0,003 & 0,003 & 1,00 (0,82 a 1,00) & 0,500 \\
+Memória (MiB) & 113 & 70 & \textbf{0,62} (0,60 a 0,63) & \textbf{0,002} \\
+Disco por item (bytes) & 11,76 & 25,18 & \textbf{2,13} (2,07 a 2,19) & \textbf{0,002} \\
+CPU do Collector (núcleos) & 0,040 & 0,040 & 1,00 (0,99 a 1,01) & 1,000 \\
+\midrule
+\textbf{Traces} & \textbf{Jaeger} & \textbf{Zipkin} &  &  \\
+CPU (núcleos) & 0,188 & 0,158 & \textbf{0,84} (0,81 a 0,87) & \textbf{0,002} \\
+Memória (MiB) & 5.013 & 7.060 & \textbf{1,41} (1,40 a 1,42) & \textbf{0,002} \\
+Disco por item (bytes) & 1.189 & 581 & \textbf{0,50} (0,48 a 0,52) & \textbf{0,002} \\
+CPU do Collector (núcleos) & 0,060 & 0,073 & \textbf{1,22} (1,21 a 1,24) & \textbf{0,002} \\
+\bottomrule
+\end{tabular}}

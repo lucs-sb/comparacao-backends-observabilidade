@@ -1,0 +1,25 @@
+{\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrcr}
+\toprule
+Situação & Medida & \multicolumn{2}{c}{Mediana} & \shortstack{Razão de Hodges-Lehmann,\\direita $\div$ esquerda\\(intervalo de 95\%)} & p-valor \\
+\midrule
+ & \textbf{Logs} & \textbf{Loki} & \textbf{Elasticsearch} &  &  \\
+Vazão máxima & Backend\textsuperscript{a} & 0,68 & 0,99 & \textbf{1,45} (1,41 a 1,50) & \textbf{0,002} \\
+75\% de S & Backend & 0,46 & 0,78 & \textbf{1,68} (1,67 a 1,69) & \textbf{0,002} \\
+ & Collector & 0,11 & 0,19 & \textbf{1,70} (1,69 a 1,71) & \textbf{0,002} \\
+ & Total & 0,57 & 0,97 & \textbf{1,68} (1,67 a 1,69) & \textbf{0,002} \\
+Realista & Disco por mês & 4,95 & 25,96 & \textbf{5,25} (4,93 a 5,27) & \textbf{0,002} \\
+\midrule
+ & \textbf{Métricas} & \textbf{Prometheus} & \textbf{VictoriaMetrics} &  &  \\
+Vazão máxima & Backend & 0,10 & 0,04 & \textbf{0,42} (0,40 a 0,45) & \textbf{0,002} \\
+75\% de S & Backend & 0,09 & 0,03 & \textbf{0,27} (0,27 a 0,28) & \textbf{0,002} \\
+Realista & Disco por mês & 0,88 & 1,88 & \textbf{2,13} (2,07 a 2,19) & \textbf{0,002} \\
+\midrule
+ & \textbf{Traces} & \textbf{Jaeger} & \textbf{Zipkin} &  &  \\
+Vazão máxima & Backend & 3,55 & 1,92 & \textbf{0,54} (0,52 a 0,56) & \textbf{0,002} \\
+75\% de S & Backend & 2,08 & 2,27 & \textbf{1,09} (1,08 a 1,11) & \textbf{0,002} \\
+ & Collector & 0,16 & 0,49 & \textbf{3,08} (3,06 a 3,10) & \textbf{0,002} \\
+ & Total & 2,23 & 2,76 & \textbf{1,23} (1,22 a 1,25) & \textbf{0,002} \\
+Realista & Disco por mês & 88,57 & 43,30 & \textbf{0,50} (0,48 a 0,52) & \textbf{0,002} \\
+\bottomrule
+\end{tabular}}

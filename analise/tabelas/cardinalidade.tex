@@ -1,0 +1,17 @@
+{\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrcr}
+\toprule
+Séries & Medida & \multicolumn{2}{c}{Mediana} & \shortstack{Razão de Hodges-Lehmann,\\direita $\div$ esquerda\\(intervalo de 95\%)} & p-valor \\
+\midrule
+ & \textbf{Métricas} & \textbf{Prometheus} & \textbf{VictoriaMetrics} &  &  \\
+100 mil & CPU (núcleos) & 0,39 & 0,12 & \textbf{0,30} (0,30 a 0,31) & \textbf{0,002} \\
+ & Memória (MiB) & 474 & 162 & \textbf{0,35} (0,34 a 0,36) & \textbf{0,002} \\
+ & Bytes por série & 4.975 & 1.702 & \textbf{0,35} (0,34 a 0,36) & \textbf{0,002} \\
+500 mil & CPU (núcleos) & 0,48 & 0,13 & \textbf{0,27} (0,26 a 0,28) & \textbf{0,002} \\
+ & Memória (MiB) & 1.611 & 402 & \textbf{0,25} (0,24 a 0,26) & \textbf{0,002} \\
+ & Bytes por série & 3.379 & 843 & \textbf{0,25} (0,24 a 0,26) & \textbf{0,002} \\
+1 milhão & CPU (núcleos) & 0,53 & 0,13 & \textbf{0,24} (0,24 a 0,25) & \textbf{0,002} \\
+ & Memória (MiB) & 2.784 & 698 & \textbf{0,25} (0,24 a 0,26) & \textbf{0,002} \\
+ & Bytes por série & 2.919 & 732 & \textbf{0,25} (0,24 a 0,26) & \textbf{0,002} \\
+\bottomrule
+\end{tabular}}
